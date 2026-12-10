@@ -1118,6 +1118,217 @@ function getProfileById(id) {
   return loadProfiles().find((p) => p.id === id) || null;
 }
 
+// ===== vip-code.js =====
+// Thiên Thư v3.10.1 — Mã khôi phục VIP / Sao lưu 1 chạm (localStorage only, không máy chủ).
+// Mã VIP là chuỗi ngắn tự chứa dữ liệu lá số + trạng thái VIP, kèm mã kiểm tra 4 ký tự
+// để phát hiện gõ sai. Định dạng: TT1-YYYYMMDD-S|L-HH-M|F-YYYY-XXXX
+// (vd. TT1-19950315-S-00-M-2026-7K2Q). Tên đương số KHÔNG nằm trong mã (chỉ là nhãn hiển
+// thị) — khi khôi phục, người dùng nhập/xác nhận lại tên; bản .txt tải về có ghi đầy đủ tên.
+// Mã KHÔNG phải mật khẩu thanh toán: ứng dụng chạy tĩnh, không có máy chủ xác minh;
+// mã chỉ dùng để sao lưu/khôi phục lá số + trạng thái VIP trên thiết bị của chính người dùng.
+
+const VIP_CODE_KEY = 'thien_thu_v3_vip';
+const VIP_CODE_SALT = 'thien-thu-vip-v1';
+
+function vipChecksum(payload) {
+  let h = 0x811c9dc5;
+  const s = `${payload}|${VIP_CODE_SALT}`;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  const ALPH = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; // bỏ 0/O/1/I/L để tránh gõ nhầm
+  let out = '';
+  let v = h;
+  for (let i = 0; i < 4; i++) {
+    out += ALPH[v & 31];
+    v >>>= 5;
+  }
+  return out;
+}
+
+function encodeVipCode({ birthDate, calendarType, hourIdx, gender, viewYear }) {
+  const d = String(birthDate || '').replaceAll('-', '');
+  if (!/^\d{8}$/.test(d)) return '';
+  const y = Number(viewYear) || new Date().getFullYear();
+  const payload = `${d}-${calendarType === 'lunar' ? 'L' : 'S'}-${String(Number(hourIdx) || 0).padStart(2, '0')}-${gender === 'nu' ? 'F' : 'M'}-${y}`;
+  return `TT1-${payload}-${vipChecksum(payload)}`;
+}
+
+function decodeVipCode(raw) {
+  const code = String(raw || '').trim().toUpperCase().replace(/\s+/g, '');
+  const m = code.match(/^TT1-(\d{8})-([SL])-(\d{2})-([MF])-(\d{4})-([A-Z2-9]{4})$/);
+  if (!m) {
+    return { ok: false, error: 'Mã VIP không đúng định dạng. Mã có dạng TT1-19950315-S-00-M-2026-XXXX.' };
+  }
+  const [, d, cal, hh, g, y, cks] = m;
+  const payload = `${d}-${cal}-${hh}-${g}-${y}`;
+  if (vipChecksum(payload) !== cks) {
+    return { ok: false, error: 'Mã VIP không hợp lệ (sai mã kiểm tra) — bạn kiểm tra lại từng ký tự nhé.' };
+  }
+  return {
+    ok: true,
+    data: {
+      birthDate: `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)}`,
+      calendarType: cal === 'L' ? 'lunar' : 'solar',
+      hourIdx: Number(hh),
+      gender: g === 'F' ? 'nu' : 'nam',
+      viewYear: Number(y),
+    },
+  };
+}
+
+function loadVipState() {
+  try {
+    const raw = localStorage.getItem(VIP_CODE_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+function saveVipState(state) {
+  try {
+    localStorage.setItem(VIP_CODE_KEY, JSON.stringify(state));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function clearVipState() {
+  try {
+    localStorage.removeItem(VIP_CODE_KEY);
+  } catch {
+    // ignore storage errors
+  }
+}
+
+// Gói VIP "Tổng Quan 1 Năm" có hiệu lực trong năm xem hạn đã mua.
+function isVipStateActive(st) {
+  if (!st || !Number.isFinite(Number(st.viewYear))) return false;
+  return Number(st.viewYear) >= new Date().getFullYear();
+}
+
+// Khôi phục lá số + VIP từ mã. Trả về { ok, error?, profile?, vipActive?, viewYear?, data? }.
+function restoreFromVipCode(rawCode, displayName) {
+  const r = decodeVipCode(rawCode);
+  if (!r.ok) return r;
+  const d = r.data;
+  const name = String(displayName || '').trim() || 'Đương số (khôi phục từ mã VIP)';
+  // Dùng lại hồ sơ đã có cùng dữ liệu sinh (tránh tạo trùng khi khôi phục nhiều lần).
+  const existing = loadProfiles().find(
+    (p) =>
+      p.birthDate === d.birthDate &&
+      (p.calendarType || 'solar') === d.calendarType &&
+      Number(p.hourIdx) === d.hourIdx &&
+      p.gender === d.gender,
+  );
+  let profile = existing;
+  if (!existing) {
+    profile = upsertProfile({
+      name,
+      relation: 'Bản thân',
+      birthDate: d.birthDate,
+      calendarType: d.calendarType,
+      hourIdx: d.hourIdx,
+      gender: d.gender,
+      notes: 'Khôi phục từ Mã VIP Thiên Thư.',
+    });
+  } else if (name !== 'Đương số (khôi phục từ mã VIP)' && existing.name !== name) {
+    // Giữ tên người dùng vừa nhập khi khôi phục (tên không nằm trong mã, chỉ là nhãn).
+    const list = loadProfiles();
+    const idx = list.findIndex((p) => p.id === existing.id);
+    if (idx >= 0) {
+      list[idx] = { ...list[idx], name };
+      saveProfilesList(list);
+      profile = { ...existing, name };
+    }
+  }
+  setActiveProfileId(profile.id);
+  const vipActive = isVipStateActive({ viewYear: d.viewYear });
+  if (vipActive) {
+    saveVipState({
+      code: String(rawCode).trim().toUpperCase().replace(/\s+/g, ''),
+      viewYear: d.viewYear,
+      birthDate: d.birthDate,
+      calendarType: d.calendarType,
+      hourIdx: d.hourIdx,
+      gender: d.gender,
+      name: profile.name,
+      unlockedAt: new Date().toISOString(),
+    });
+  }
+  return { ok: true, profile, vipActive, viewYear: d.viewYear, data: d };
+}
+
+// Nội dung file .txt "Thẻ Mã VIP" (tải về khi mở khóa VIP).
+function buildVipCodeCardText(code, chartName, formState) {
+  const st = loadVipState();
+  const viewYear = (st && st.viewYear) || formState.viewYear || new Date().getFullYear();
+  const lines = [
+    'THIÊN THƯ — THẺ MÃ VIP (Sao lưu lá số)',
+    '========================================',
+    `Mã VIP: ${code}`,
+    `Đương số: ${chartName || 'Đương số'}`,
+    `Ngày sinh: ${formState.birthDate || ''} (${formState.calendarType === 'lunar' ? 'Âm lịch' : 'Dương lịch'}) · ${CANH_GIO[Number(formState.hourIdx) || 0]?.label || ''} · ${formState.gender === 'nu' ? 'Nữ' : 'Nam'}`,
+    `Gói VIP: Tổng Quan Tử Vi 1 Năm ${viewYear} — 50.000đ`,
+    `Hiệu lực VIP: tới 31/12/${viewYear}`,
+    '',
+    'Đổi máy hoặc xóa trình duyệt? Chỉ cần nhập lại Mã VIP để khôi phục trọn bộ lá số trong 1 năm.',
+    'Cách khôi phục: Mở Thiên Thư → tab Tử Vi hoặc Hồ sơ → nhập Mã VIP ở ô "Khôi phục bằng Mã VIP".',
+    'Lưu ý: Mã VIP chỉ lưu trên thiết bị của bạn, Thiên Thư không gửi dữ liệu lên máy chủ.',
+  ];
+  return lines.join('\n');
+}
+
+function downloadVipCodeCard() {
+  const st = loadVipState();
+  const code = (st && st.code) || (currentChart ? encodeVipCode({ ...currentFormState, viewYear: currentFormState.viewYear }) : '');
+  if (!code) {
+    showToast('Chưa có mã VIP — hãy mở khóa VIP trước.');
+    return;
+  }
+  const fs = st
+    ? { birthDate: st.birthDate, calendarType: st.calendarType, hourIdx: st.hourIdx, gender: st.gender, viewYear: st.viewYear }
+    : currentFormState;
+  const text = buildVipCodeCardText(code, (st && st.name) || (currentChart ? currentChart.name : currentFormState.name), fs);
+  const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'thien-thu-ma-vip.txt';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast('Đã tải Thẻ Mã VIP (.txt) — giữ kỹ mã để khôi phục khi đổi máy.');
+}
+
+async function copyTextToClipboard(text) {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    // fall through to legacy method
+  }
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 // ===== tuvi-data.js =====
 // Thiên Thư v3.0 — Complete 109-Star Tử Vi Đẩu Số Metadata (Nam Phái)
 
@@ -5517,6 +5728,9 @@ function renderHomeView(container, app) {
 function renderProfilesView(container, app) {
   const profiles = loadProfiles();
   const activeId = getActiveProfile()?.id || '';
+  // P0.3 — trạng thái VIP đã lưu (Mã VIP) trên thiết bị này
+  const vipState = loadVipState();
+  const vipStateActive = isVipStateActive(vipState);
 
   container.innerHTML = `
     <div class="page-header-bar">
@@ -5530,6 +5744,31 @@ function renderProfilesView(container, app) {
     <div class="privacy-banner" role="note">
       <strong>🔒 Cam kết quyền riêng tư:</strong> Toàn bộ hồ sơ gia đình và lá số chỉ được lưu cục bộ trên trình duyệt của thiết bị này (<code>localStorage</code>), <strong>không bao giờ gửi lên máy chủ bên ngoài</strong>. Bạn có thể xóa bất kỳ lúc nào.
     </div>
+
+    <section class="card section-gap" id="vip-restore-section">
+      <h2 style="font-size:20px;margin-bottom:8px;">🔑 Khôi phục bằng Mã VIP</h2>
+      <p style="margin:0 0 10px;font-size:13.5px;color:var(--ink-muted);line-height:1.6;">Đổi máy hoặc xóa trình duyệt? Chỉ cần nhập lại Mã VIP để khôi phục trọn bộ lá số trong 1 năm — không cần tài khoản, không gửi dữ liệu lên máy chủ.</p>
+      <div class="form-grid form-grid-4">
+        <div class="field" style="grid-column:span 2 / auto;">
+          <label for="pf-restore-code">Mã VIP</label>
+          <input id="pf-restore-code" type="text" placeholder="VD: TT1-19950315-S-00-M-2026-XXXX" autocomplete="off" spellcheck="false" style="text-transform:uppercase;" />
+        </div>
+        <div class="field" style="grid-column:span 2 / auto;">
+          <label for="pf-restore-name">Tên / Biệt danh (để đặt tên hồ sơ khôi phục)</label>
+          <input id="pf-restore-name" type="text" placeholder="VD: Nguyễn Văn A" />
+        </div>
+      </div>
+      <div class="btn-group" style="margin-top:12px;">
+        <button type="button" id="pf-restore-btn" class="btn btn-gold">Khôi phục lá số + VIP</button>
+        ${vipStateActive
+          ? `<button type="button" id="pf-vip-copy-btn" class="btn btn-outline btn-sm">📋 Sao chép Mã VIP hiện tại</button>
+        <button type="button" id="pf-vip-download-btn" class="btn btn-outline btn-sm">⬇ Tải Thẻ Mã VIP (.txt)</button>`
+          : ''}
+      </div>
+      ${vipStateActive
+        ? `<p style="margin:10px 0 0;font-size:13px;">✓ VIP đang kích hoạt trên thiết bị này — Mã VIP: <code>${escapeHtml(vipState.code)}</code> (hiệu lực tới 31/12/${vipState.viewYear}).</p>`
+        : ''}
+    </section>
 
     <section class="card section-gap">
       <h2 style="font-size:20px;margin-bottom:12px;">Thêm / Lưu Hồ Sơ Mới</h2>
@@ -5684,6 +5923,36 @@ function renderProfilesView(container, app) {
       }
     });
   });
+
+  // P0.3 — khôi phục bằng Mã VIP (tab Hồ sơ)
+  container.querySelector('#pf-restore-btn')?.addEventListener('click', () => {
+    const raw = container.querySelector('#pf-restore-code')?.value || '';
+    const name = container.querySelector('#pf-restore-name')?.value || '';
+    if (!raw.trim()) {
+      showToast('Bạn nhập Mã VIP vào ô trước nhé.');
+      return;
+    }
+    const r = restoreFromVipCode(raw, name);
+    if (!r.ok) {
+      showToast(r.error);
+      return;
+    }
+    if (r.vipActive) vipPaidUnlocked = true;
+    app.updateHeaderProfile();
+    showToast(
+      r.vipActive
+        ? `Đã khôi phục hồ sơ "${r.profile.name}" + VIP năm ${r.viewYear}.`
+        : `Đã khôi phục hồ sơ "${r.profile.name}". Mã VIP năm ${r.viewYear} đã hết hạn nên chỉ khôi phục hồ sơ (không mở VIP).`,
+    );
+    renderProfilesView(container, app);
+  });
+  container.querySelector('#pf-vip-copy-btn')?.addEventListener('click', async () => {
+    const code = loadVipState()?.code || '';
+    if (!code) return;
+    const ok = await copyTextToClipboard(code);
+    showToast(ok ? 'Đã sao chép Mã VIP.' : `Mã VIP của bạn: ${code}`);
+  });
+  container.querySelector('#pf-vip-download-btn')?.addEventListener('click', () => downloadVipCodeCard());
 }
 
 // ===== views-tuvi.js =====
@@ -5721,7 +5990,8 @@ let chartFitToScreen = true; // Mobile: bản đồ co vừa màn hình (theo th
 let activeTuViTab = 'banlaso'; // 'banlaso' | 'tongquan' | 'daihan' | 'vannam' | '12cung'
 let luuNienTableExpanded = false;
 let vipDemoUnlocked = false; // Demo miễn phí: chỉ Tháng 1 + 2 chủ đề đầu (mờ) — KHÔNG mở trọn bộ
-let vipPaidUnlocked = false; // Mở khóa trả phí 50.000đ qua modal ủng hộ — mở trọn bộ 12 tháng
+let vipPaidUnlocked = isVipStateActive(loadVipState()); // Mở khóa trả phí 50.000đ qua modal ủng hộ — mở trọn bộ 12 tháng; P0.3: khôi phục từ localStorage (Mã VIP) khi còn hạn
+let tuviFormManuallyExpanded = false; // P0.4: người dùng đã tự mở form khi đang xem hồ sơ đã lưu
 
 // Grid cell centers (col, row) for 4x4 chart SVG Tam Hợp / Xung Chiếu lines (viewBox 0 0 400 400)
 const GRID_CHI_COORDS = {
@@ -6105,6 +6375,32 @@ function renderMonthCardHTML(m) {
   `;
 }
 
+// P0.3 — Thẻ Mã VIP hiển thị sau khi mở khóa: mã khôi phục + sao chép + tải .txt.
+function renderVipCodeCardHTML(chart) {
+  const st = loadVipState();
+  const code =
+    (st && st.code) ||
+    encodeVipCode({
+      birthDate: currentFormState.birthDate,
+      calendarType: currentFormState.calendarType,
+      hourIdx: currentFormState.hourIdx,
+      gender: currentFormState.gender,
+      viewYear: chart.luuNien.viewYear,
+    });
+  if (!code) return '';
+  const expiry = `31/12/${chart.luuNien.viewYear}`;
+  return `
+    <div class="vip-code-card" style="text-align:left;">
+      <div style="font-size:12.5px;font-weight:700;color:var(--crimson);margin-bottom:4px;">🔑 Mã VIP của bạn — giữ kỹ để khôi phục</div>
+      <div class="vip-code-value">${escapeHtml(code)}</div>
+      <div style="font-size:12.5px;color:var(--ink-muted);margin:6px 0 10px;line-height:1.5;">Đổi máy hoặc xóa trình duyệt? Chỉ cần nhập lại Mã VIP để khôi phục trọn bộ lá số trong 1 năm (hiệu lực tới ${expiry}).</div>
+      <div class="btn-group" style="margin:0;">
+        <button id="vip-copy-code-btn" class="btn btn-outline btn-sm" type="button">📋 Sao chép mã</button>
+        <button id="vip-download-code-btn" class="btn btn-outline btn-sm" type="button">⬇ Tải Thẻ Mã VIP (.txt)</button>
+      </div>
+    </div>`;
+}
+
 function renderVipYearlySectionHTML(chart) {
   const vip = generateYearlyVipReport(chart);
   const firstMonth = vip.months[0];
@@ -6132,12 +6428,18 @@ function renderVipYearlySectionHTML(chart) {
             ${
               vipPaidUnlocked
                 ? `<span class="chip chip-gold" style="justify-content:center;padding:6px 12px;">✓ Đã mở khóa VIP — đang xem trọn bộ 1 năm</span>
-                   <button id="vip-lock-demo-btn" class="btn btn-subtle btn-sm" style="width:100%;">Thu về giao diện giới thiệu 50.000đ</button>`
+                   <button id="vip-lock-demo-btn" class="btn btn-subtle btn-sm" style="width:100%;">Thu về giao diện giới thiệu 50.000đ</button>
+                   ${renderVipCodeCardHTML(chart)}`
                 : vipDemoUnlocked
                   ? `<span class="chip chip-gold" style="justify-content:center;padding:6px 12px;">📖 Đang xem thử miễn phí — Tháng 1 Âm lịch</span>
                      <button id="vip-lock-demo-btn" class="btn btn-subtle btn-sm" style="width:100%;">Thu về giao diện giới thiệu 50.000đ</button>`
                   : `<button id="vip-upgrade-btn" class="btn btn-gold" style="width:100%;">✦ Mở Khóa Bản VIP 1 Năm · 50.000đ</button>
-                     <button id="vip-unlock-demo-btn" class="btn btn-outline-light btn-sm" style="width:100%;">📖 Đọc thử miễn phí</button>`
+                     <button id="vip-unlock-demo-btn" class="btn btn-outline-light btn-sm" style="width:100%;">📖 Đọc thử miễn phí</button>
+                     <div class="vip-restore-row">
+                       <input id="vip-restore-code" type="text" placeholder="Đã có Mã VIP? Nhập mã để khôi phục" autocomplete="off" spellcheck="false" />
+                       <button id="vip-restore-btn" class="btn btn-outline btn-sm" type="button">Khôi phục</button>
+                     </div>
+                     <div style="font-size:11.5px;color:var(--ink-muted);">Đổi máy hoặc xóa trình duyệt? Chỉ cần nhập lại Mã VIP để khôi phục trọn bộ lá số trong 1 năm.</div>`
             }
           </div>
         </div>
@@ -6461,7 +6763,7 @@ function renderMethodTransparencyHTML() {
       <div class="method-grid">
         <div class="method-item">
           <strong>Trường phái áp dụng</strong>
-          <p>Áp dụng hệ thống <strong>Tử Vi Đẩu Số Nam Phái</strong> phổ biến tại Việt Nam: an đủ <strong>109 sao</strong> (14 Chính tinh + 95 Phụ tinh), Tứ Hóa theo Thiên Can năm sinh, Tuần Không, Triệt Lộ, Đại hạn 10 năm theo Ngũ Hành Cục, Tiểu hạn theo Tam hợp năm sinh và 13 sao Lưu niên.</p>
+          <p>Áp dụng hệ thống <strong>Tử Vi Đẩu Số Nam Phái</strong> phổ biến tại Việt Nam: an đủ <strong>109 sao</strong> — <strong>14 Chính tinh</strong> (Tử Vi, Thiên Cơ, Thái Dương, Vũ Khúc, Thiên Đồng, Liêm Trinh, Thiên Phủ, Thái Âm, Tham Lang, Cự Môn, Thiên Tướng, Thiên Lương, Thất Sát, Phá Quân) + <strong>95 Phụ tinh</strong>, Tứ Hóa theo Thiên Can năm sinh, Tuần Không, Triệt Lộ, Đại hạn 10 năm theo Ngũ Hành Cục, Tiểu hạn theo Tam hợp năm sinh và 13 sao Lưu niên.</p>
         </div>
         <div class="method-item">
           <strong>Nguồn sách tham khảo</strong>
@@ -6965,6 +7267,7 @@ function openVipSupportModal(chart, onUnlockDemo) {
         <div style="font-size:12.5px;font-weight:700;color:var(--crimson);margin-bottom:6px;">Thông tin ủng hộ &amp; kích hoạt gói VIP (50.000đ):</div>
         <div style="font-size:13.5px;">• <strong>Gói:</strong> Tổng Quan Tử Vi 1 Năm (${chart.luuNien.viewYear}) — <strong>50.000 VNĐ</strong></div>
         <div style="font-size:13.5px;">• <strong>Nội dung chuyển khoản:</strong> <code>THIENTHU VIP ${chart.luuNien.viewYear}</code></div>
+        <div style="font-size:12.5px;color:var(--ink-muted);margin-top:4px;">Sau khi mở khóa, Thiên Thư cấp cho bạn một <strong>Mã VIP</strong> — lưu lại mã để khôi phục lá số + VIP khi đổi máy hoặc xóa trình duyệt.</div>
         <div style="font-size:12.5px;color:var(--ink-muted);margin-top:4px;">(Ứng dụng chạy tĩnh không máy chủ thanh toán tự động; chủ sở hữu có thể gắn mã VietQR thật tại đây khi triển khai chính thức.)</div>
       </div>
       <div class="btn-group" style="justify-content:flex-end;">
@@ -6983,6 +7286,17 @@ function openVipSupportModal(chart, onUnlockDemo) {
 function renderTuViView(container, app) {
   const profiles = loadProfiles();
 
+  // P0.4 — lá số đang xem có trùng với một hồ sơ đã lưu không (so theo dữ liệu sinh)?
+  const viewingSavedProfile =
+    profiles.find(
+      (p) =>
+        p.birthDate === currentFormState.birthDate &&
+        (p.calendarType || 'solar') === (currentFormState.calendarType || 'solar') &&
+        Number(p.hourIdx) === Number(currentFormState.hourIdx) &&
+        p.gender === currentFormState.gender,
+    ) || null;
+  const tuviFormCollapsed = !!viewingSavedProfile && !tuviFormManuallyExpanded;
+
   // Auto-render chart on first open so users immediately experience the VIP 109-star chart
   if (!currentChart) {
     buildChartFromState();
@@ -6998,39 +7312,41 @@ function renderTuViView(container, app) {
       <button class="inline-back-btn" data-nav="home">← Trang chủ</button>
     </div>
 
-    <section class="card vip-form-card">
+    ${profiles.length
+      ? `
+    <div class="saved-chart-bar" id="tuvi-saved-bar">
+      <div class="saved-chart-info">
+        📂 <strong>Đang xem: ${escapeHtml(currentChart ? currentChart.name : currentFormState.name || 'Đương số')}</strong>
+        ${viewingSavedProfile ? `<span style="color:var(--ink-muted);"> · Hồ sơ đã lưu (${escapeHtml(viewingSavedProfile.relation)})</span>` : `<span style="color:var(--ink-muted);"> · chưa lưu vào Hồ sơ</span>`}
+      </div>
+      <div class="btn-group" style="margin:0;">
+        <select id="tuvi-profile-picker" aria-label="Đổi hồ sơ">
+          <option value="">— Đổi hồ sơ —</option>
+          ${profiles.map((p) => `<option value="${escapeHtml(p.id)}" ${viewingSavedProfile && viewingSavedProfile.id === p.id ? 'selected' : ''}>${escapeHtml(p.name)} (${escapeHtml(p.relation)})</option>`).join('')}
+        </select>
+        <button type="button" id="tuvi-new-chart-btn" class="btn btn-outline btn-sm">+ Lập lá số mới</button>
+      </div>
+    </div>`
+      : ''}
+
+    <section class="card vip-form-card ${tuviFormCollapsed ? 'tuvi-form-collapsed' : ''}" id="tuvi-form-card">
       <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;">
         <h2 style="font-size:19px;margin:0;">Thông Tin An Sao Lá Số</h2>
         <div class="btn-group">
-          ${
-            profiles.length
-              ? `<select id="tuvi-profile-picker" aria-label="Chọn từ Hồ Sơ Gia Đình" style="padding:7px 10px;border-radius:6px;border:1px solid var(--gold-border);background:#fff;font-size:13.5px;">
-                  <option value="">— Chọn từ Hồ Sơ Gia Đình —</option>
-                  ${profiles.map((p) => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)} (${escapeHtml(p.relation)})</option>`).join('')}
-                </select>`
-              : ''
-          }
           <button type="button" id="tuvi-load-sample1995-btn" class="btn btn-outline btn-sm">✦ Mẫu 15/03/1995 (Tý)</button>
           <button type="button" id="tuvi-load-sample-btn" class="btn btn-gold btn-sm">✦ Xem lá số mẫu (1992)</button>
+          ${tuviFormCollapsed
+            ? `<button type="button" id="tuvi-toggle-form-btn" class="btn btn-outline btn-sm">✎ Sửa thông tin lá số</button>`
+            : `<button type="button" id="tuvi-toggle-form-btn" class="btn btn-subtle btn-sm">▾ Thu gọn form</button>`}
         </div>
       </div>
 
+      <div class="tuvi-form-body">
       <form id="tuvi-form">
         <div class="form-grid form-grid-4">
-          <div class="field">
-            <label for="tv-name">Họ tên đương số</label>
+          <div class="field" style="grid-column:span 2 / auto;">
+            <label for="tv-name">Tên / Biệt danh</label>
             <input id="tv-name" name="name" type="text" value="${escapeHtml(currentFormState.name)}" required placeholder="Nhập họ tên..." />
-          </div>
-          <div class="field">
-            <label for="tv-date">Ngày sinh</label>
-            <input id="tv-date" name="birthDate" type="date" value="${escapeHtml(currentFormState.birthDate)}" required min="1905-01-01" max="${getTodayLocal().iso}" />
-          </div>
-          <div class="field">
-            <label for="tv-cal">Loại lịch</label>
-            <select id="tv-cal" name="calendarType">
-              <option value="solar" ${currentFormState.calendarType === 'solar' ? 'selected' : ''}>Dương lịch</option>
-              <option value="lunar" ${currentFormState.calendarType === 'lunar' ? 'selected' : ''}>Âm lịch</option>
-            </select>
           </div>
           <div class="field">
             <label for="tv-gender">Giới tính</label>
@@ -7038,6 +7354,20 @@ function renderTuViView(container, app) {
               <option value="nam" ${currentFormState.gender === 'nam' ? 'selected' : ''}>Nam</option>
               <option value="nu" ${currentFormState.gender === 'nu' ? 'selected' : ''}>Nữ</option>
             </select>
+          </div>
+          <div class="field">
+            <label>Loại lịch</label>
+            <div class="seg-toggle" role="group" aria-label="Loại lịch">
+              <button type="button" data-cal="solar" class="${currentFormState.calendarType === 'solar' ? 'active' : ''}">Dương lịch</button>
+              <button type="button" data-cal="lunar" class="${currentFormState.calendarType === 'lunar' ? 'active' : ''}">Âm lịch</button>
+            </div>
+            <input type="hidden" id="tv-cal" name="calendarType" value="${escapeHtml(currentFormState.calendarType || 'solar')}" />
+            <div style="font-size:11.5px;color:var(--ink-muted);">Mặc định: Dương lịch — đa số chỉ nhớ ngày Dương.</div>
+          </div>
+          <div class="field" style="grid-column:span 2 / auto;">
+            <label for="tv-date">Ngày sinh</label>
+            <input id="tv-date" name="birthDate" type="date" value="${escapeHtml(currentFormState.birthDate)}" required min="1905-01-01" max="${getTodayLocal().iso}" />
+            <div class="cal-preview" id="tv-cal-preview" aria-live="polite"></div>
           </div>
           <div class="field" style="grid-column:span 2 / auto;">
             <label for="tv-hour">Giờ sinh (12 canh giờ)</label>
@@ -7048,30 +7378,37 @@ function renderTuViView(container, app) {
             </select>
           </div>
           <div class="field">
-            <label for="tv-clocktime">Giờ sinh theo đồng hồ</label>
-            <input id="tv-clocktime" name="clockTime" type="time" value="${escapeHtml(currentFormState.clockTime || '')}" />
-            <div style="font-size:11.5px;color:var(--ink-muted);margin-top:4px;">Giờ:phút trên giấy khai sinh (vd. 07:20). Chỉ dùng khi đã chọn Nơi sinh.</div>
-          </div>
-          <div class="field" style="grid-column:span 2 / auto;">
-            <label for="tv-birthplace">Nơi sinh — hiệu chỉnh giờ mặt trời thật</label>
-            <select id="tv-birthplace" name="birthplace">
-              <option value="">— Không hiệu chỉnh (dùng canh giờ đã chọn) —</option>
-              ${BIRTHPLACE_TABLE.map(
-                (p) => `<option value="${p.code}" ${currentFormState.birthplace === p.code ? 'selected' : ''}>${escapeHtml(p.province)} (${escapeHtml(p.capital)})</option>`
-              ).join('')}
-            </select>
-            <div id="tv-solar-hint" style="font-size:11.5px;color:var(--ink-muted);margin-top:4px;"></div>
-            <div style="font-size:11px;color:var(--ink-muted);margin-top:2px;">Áp dụng múi giờ UTC+7 (kinh tuyến 105°Đ). Người sinh ở miền Nam trước 1975 dùng UTC+8 nên kết quả có thể lệch 1 giờ.</div>
-          </div>
-          <div class="field">
             <label for="tv-view-year-input">Năm xem hạn</label>
             <input id="tv-view-year-input" name="viewYear" type="number" min="1920" max="2100" value="${currentFormState.viewYear}" />
           </div>
           <div class="field" style="justify-content:flex-end;">
             <button type="submit" id="tuvi-submit-btn" class="btn btn-primary" style="width:100%;">✦ Lập Lá Số</button>
           </div>
+          <details style="grid-column:1 / -1;">
+            <summary style="cursor:pointer;font-size:13px;font-weight:600;color:var(--crimson);">Hiệu chỉnh giờ mặt trời thật (tùy chọn)</summary>
+            <div class="form-grid form-grid-4" style="margin-top:10px;">
+              <div class="field" style="grid-column:span 2 / auto;">
+                <label for="tv-clocktime">Giờ sinh theo đồng hồ</label>
+                <input id="tv-clocktime" name="clockTime" type="time" value="${escapeHtml(currentFormState.clockTime || '')}" />
+                <div style="font-size:11.5px;color:var(--ink-muted);margin-top:4px;">Giờ:phút trên giấy khai sinh (vd. 07:20). Chỉ dùng khi đã chọn Nơi sinh.</div>
+              </div>
+              <div class="field" style="grid-column:span 2 / auto;">
+                <label for="tv-birthplace">Nơi sinh — hiệu chỉnh giờ mặt trời thật</label>
+                <select id="tv-birthplace" name="birthplace">
+                  <option value="">— Không hiệu chỉnh (dùng canh giờ đã chọn) —</option>
+                  ${BIRTHPLACE_TABLE.map(
+                    (p) => `<option value="${p.code}" ${currentFormState.birthplace === p.code ? 'selected' : ''}>${escapeHtml(p.province)} (${escapeHtml(p.capital)})</option>`
+                  ).join('')}
+                </select>
+                <div id="tv-solar-hint" style="font-size:11.5px;color:var(--ink-muted);margin-top:4px;"></div>
+                <div style="font-size:11px;color:var(--ink-muted);margin-top:2px;">Áp dụng múi giờ UTC+7 (kinh tuyến 105°Đ). Người sinh ở miền Nam trước 1975 dùng UTC+8 nên kết quả có thể lệch 1 giờ.</div>
+              </div>
+            </div>
+          </details>
         </div>
       </form>
+      </div>
+      <p class="tuvi-form-note" style="margin:12px 0 0;font-size:12.5px;color:var(--ink-muted);line-height:1.6;">✓ Thuật toán an sao <strong>Tử Vi Đẩu Số Nam Phái</strong>: an đủ <strong>109 sao — 14 Chính tinh</strong> (Tử Vi, Thiên Cơ, Thái Dương, Vũ Khúc, Thiên Đồng, Liêm Trinh, Thiên Phủ, Thái Âm, Tham Lang, Cự Môn, Thiên Tướng, Thiên Lương, Thất Sát, Phá Quân) + 95 Phụ tinh, Tứ Hóa, Tuần/Triệt. Đã kiểm chứng đủ 14/14 chính tinh trên nhiều lá số mẫu. Xem chi tiết ở mục “Minh bạch phương pháp” bên dưới lá số.</p>
     </section>
 
     <div id="tuvi-result-mount">
@@ -7289,8 +7626,28 @@ function renderTuViView(container, app) {
     // VIP Upgrade & Demo controls — demo CHỈ xem thử Tháng 1, trọn bộ chỉ mở qua modal 50.000đ
     const triggerPaidUnlock = () => {
       vipPaidUnlocked = true;
+      // P0.3 — cấp Mã VIP + lưu localStorage để khôi phục khi đổi máy / xóa trình duyệt.
+      const code = encodeVipCode({
+        birthDate: currentFormState.birthDate,
+        calendarType: currentFormState.calendarType,
+        hourIdx: currentFormState.hourIdx,
+        gender: currentFormState.gender,
+        viewYear: currentChart.luuNien.viewYear,
+      });
+      if (code) {
+        saveVipState({
+          code,
+          viewYear: currentChart.luuNien.viewYear,
+          birthDate: currentFormState.birthDate,
+          calendarType: currentFormState.calendarType,
+          hourIdx: currentFormState.hourIdx,
+          gender: currentFormState.gender,
+          name: currentChart.name,
+          unlockedAt: new Date().toISOString(),
+        });
+      }
       rerenderChartMount();
-      showToast('Đã mở khóa trọn bộ Tổng Quan Tử Vi 1 Năm (VIP).');
+      showToast('Đã mở khóa trọn bộ Tổng Quan Tử Vi 1 Năm (VIP). Mã VIP của bạn nằm ở thẻ Mã VIP bên dưới — nhớ lưu lại nhé.');
     };
     const triggerDemoPreview = () => {
       vipDemoUnlocked = true;
@@ -7377,6 +7734,43 @@ function renderTuViView(container, app) {
       app.updateHeaderProfile();
       showToast(`Đã lưu "${saved.name}" vào Hồ Sơ Gia Đình!`);
     });
+
+    // P0.3 — Mã VIP trong khu vực VIP: sao chép / tải thẻ / khôi phục bằng mã
+    mount.querySelector('#vip-copy-code-btn')?.addEventListener('click', async () => {
+      const code = loadVipState()?.code || '';
+      if (!code) return;
+      const ok = await copyTextToClipboard(code);
+      showToast(ok ? 'Đã sao chép Mã VIP.' : `Mã VIP của bạn: ${code}`);
+    });
+    mount.querySelector('#vip-download-code-btn')?.addEventListener('click', () => downloadVipCodeCard());
+    mount.querySelector('#vip-restore-btn')?.addEventListener('click', () => {
+      const raw = mount.querySelector('#vip-restore-code')?.value || '';
+      if (!raw.trim()) {
+        showToast('Bạn nhập Mã VIP vào ô trước nhé.');
+        return;
+      }
+      const r = restoreFromVipCode(raw, currentFormState.name || currentChart?.name || '');
+      if (!r.ok) {
+        showToast(r.error);
+        return;
+      }
+      if (r.vipActive) vipPaidUnlocked = true;
+      setTuViIncomingData({
+        birthDate: r.data.birthDate,
+        calendarType: r.data.calendarType,
+        hourIdx: r.data.hourIdx,
+        gender: r.data.gender,
+        name: r.profile.name,
+        viewYear: r.viewYear,
+      });
+      tuviFormManuallyExpanded = false;
+      renderTuViView(container, app);
+      showToast(
+        r.vipActive
+          ? `Đã khôi phục lá số "${r.profile.name}" + VIP năm ${r.viewYear}.`
+          : `Đã khôi phục lá số "${r.profile.name}". Mã VIP năm ${r.viewYear} đã hết hạn nên chỉ khôi phục lá số (không mở VIP).`,
+      );
+    });
   }
 
   // Form submission
@@ -7455,11 +7849,92 @@ function renderTuViView(container, app) {
     if (!id) return;
     const pf = loadProfiles().find((p) => p.id === id);
     if (pf) {
+      tuviFormManuallyExpanded = false; // P0.4: hồ sơ đã lưu vừa nạp → form thu gọn lại
       setTuViIncomingData(pf);
       renderTuViView(container, app);
       showToast(`Đã tải hồ sơ "${pf.name}".`);
     }
   });
+
+  // P0.2 — công tắc Dương/Âm lịch + quy đổi trực tiếp dưới ô ngày sinh
+  // (dùng sẵn convertSolar2Lunar / convertLunar2Solar của app, không viết lại)
+  const updateCalPreview = () => {
+    const prev = container.querySelector('#tv-cal-preview');
+    if (!prev) return;
+    const dateVal = container.querySelector('#tv-date')?.value || '';
+    const cal = container.querySelector('#tv-cal')?.value || 'solar';
+    const parsed = parseISODate(dateVal);
+    if (!parsed) {
+      prev.innerHTML = 'Chọn ngày sinh để xem quy đổi Dương – Âm ngay tại đây.';
+      return;
+    }
+    if (cal === 'solar') {
+      const l = convertSolar2Lunar(parsed.day, parsed.month, parsed.year, 7);
+      const cc = getCanChiYear(l.year);
+      prev.innerHTML = `Âm lịch tương ứng: <strong>${formatDateVN(l.day, l.month, l.year)}${l.leap ? ' (Nhuận)' : ''}</strong> · Năm <strong>${escapeHtml(cc.text)}</strong> (${escapeHtml(cc.napAm)}).`;
+    } else {
+      const s = convertLunar2Solar(parsed.day, parsed.month, parsed.year, false, 7);
+      if (!s) {
+        prev.innerHTML = 'Ngày âm lịch này không hợp lệ (kiểm tra lại tháng/ngày).';
+        return;
+      }
+      prev.innerHTML = `Dương lịch tương ứng: <strong>${formatDateVN(s.day, s.month, s.year)}</strong>.`;
+    }
+  };
+  const segToggle = container.querySelector('.seg-toggle');
+  if (segToggle && !segToggle.dataset.bound) {
+    segToggle.dataset.bound = '1';
+    segToggle.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-cal]');
+      if (!btn) return;
+      const hidden = container.querySelector('#tv-cal');
+      if (hidden) hidden.value = btn.dataset.cal;
+      segToggle.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b === btn));
+      updateCalPreview();
+      updateSolarHint();
+    });
+  }
+  const tuviFormEl = container.querySelector('#tuvi-form');
+  if (tuviFormEl && !tuviFormEl.dataset.calPreviewBound) {
+    tuviFormEl.dataset.calPreviewBound = '1';
+    tuviFormEl.addEventListener('input', updateCalPreview);
+    tuviFormEl.addEventListener('change', updateCalPreview);
+  }
+  updateCalPreview();
+
+  // P0.4 — thu gọn / mở form lập lá số
+  const toggleFormBtn = container.querySelector('#tuvi-toggle-form-btn');
+  if (toggleFormBtn && !toggleFormBtn.dataset.bound) {
+    toggleFormBtn.dataset.bound = '1';
+    toggleFormBtn.addEventListener('click', () => {
+      const card = container.querySelector('#tuvi-form-card');
+      const collapsed = card?.classList.toggle('tuvi-form-collapsed');
+      tuviFormManuallyExpanded = !collapsed;
+      toggleFormBtn.textContent = collapsed ? '✎ Sửa thông tin lá số' : '▾ Thu gọn form';
+    });
+  }
+
+  // P0.4 — lập lá số mới: dọn sạch tên + ngày, giữ mặc định Dương lịch, mở form
+  const newChartBtn = container.querySelector('#tuvi-new-chart-btn');
+  if (newChartBtn && !newChartBtn.dataset.bound) {
+    newChartBtn.dataset.bound = '1';
+    newChartBtn.addEventListener('click', () => {
+      tuviFormManuallyExpanded = true;
+      currentFormState = {
+        name: '',
+        birthDate: '',
+        calendarType: 'solar',
+        hourIdx: 0,
+        clockTime: '',
+        birthplace: '',
+        gender: 'nam',
+        viewYear: currentFormState.viewYear || 2026,
+        viewMonth: currentFormState.viewMonth || 1,
+      };
+      renderTuViView(container, app);
+      container.querySelector('#tv-name')?.focus();
+    });
+  }
 
   bindChartEvents();
 }
