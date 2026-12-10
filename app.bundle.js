@@ -6,9 +6,9 @@
 
 function yinyangSvg(sizeClass = 'yinyang-sm') {
   return `<svg class="yinyang-svg ${sizeClass}" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-    <circle cx="32" cy="32" r="30" stroke="#C9A86A" stroke-width="2.2" fill="#4A111B"/>
+    <circle cx="32" cy="32" r="30" stroke="#C6A66B" stroke-width="2.2" fill="#111C2E"/>
     <path d="M32 2 A30 30 0 0 1 32 62 A15 15 0 0 1 32 32 A15 15 0 0 0 32 2 Z" fill="#E6D1A3"/>
-    <circle cx="32" cy="17" r="4.2" fill="#4A111B"/>
+    <circle cx="32" cy="17" r="4.2" fill="#111C2E"/>
     <circle cx="32" cy="47" r="4.2" fill="#E6D1A3"/>
   </svg>`;
 }
@@ -781,8 +781,11 @@ const TU_28 = [
 ];
 
 function getNhiThapBatTu(jd) {
-  // Reference: 2000-01-01 (JD 2451545) is Hư (idx 10)
-  const idx = (((jd - 2451545 + 10) % 28) + 28) % 28;
+  // Công thức đã kiểm chứng 10/12/2026 (menhly/lichvannien/thientue/santajsc):
+  // (JDN + 11) % 28 với Giác = 0. VD: 10/12/2026 (JDN 2461385) -> Giác;
+  // 01/01/2026 (JDN 2461042) -> Tỉnh; 01/01/2000 (JDN 2451545) -> Vị.
+  // Công thức cũ (jd - 2451545 + 10) cho sai (10/12/2026 ra Quỷ thay vì Giác).
+  const idx = (((jd + 11) % 28) + 28) % 28;
   return TU_28[idx];
 }
 
@@ -2823,27 +2826,27 @@ function renderChartToCanvas(chart, options = {}) {
   canvas.height = H;
   const ctx = canvas.getContext('2d');
 
-  // Paper cream background (#F5EFE6)
-  ctx.fillStyle = '#F5EFE6';
+  // Paper cream background (#F7F4ED)
+  ctx.fillStyle = '#F7F4ED';
   ctx.fillRect(0, 0, W, H);
 
-  // Subtle decorative outer double border (maroon #6B1D2A + champagne gold #C9A86A)
-  ctx.strokeStyle = '#6B1D2A';
+  // Subtle decorative outer double border (navy #142238 + champagne gold #C6A66B)
+  ctx.strokeStyle = '#142238';
   ctx.lineWidth = 8;
   ctx.strokeRect(24, 24, W - 48, H - 48);
 
-  ctx.strokeStyle = '#C9A86A';
+  ctx.strokeStyle = '#C6A66B';
   ctx.lineWidth = 2.5;
   ctx.strokeRect(36, 36, W - 72, H - 72);
 
   // Header band
-  ctx.fillStyle = '#6B1D2A';
+  ctx.fillStyle = '#142238';
   ctx.fillRect(48, 48, W - 96, 108);
-  ctx.strokeStyle = '#C9A86A';
+  ctx.strokeStyle = '#C6A66B';
   ctx.lineWidth = 2;
   ctx.strokeRect(54, 54, W - 108, 96);
 
-  ctx.fillStyle = '#F5EFE6';
+  ctx.fillStyle = '#F7F4ED';
   ctx.font = 'bold 40px "Playfair Display", Georgia, serif';
   ctx.textAlign = 'center';
   ctx.fillText('THIÊN THƯ · LÁ SỐ TỬ VI ĐẨU SỐ', W / 2, 102);
@@ -2875,7 +2878,7 @@ function renderChartToCanvas(chart, options = {}) {
   // Draw outer grid border
   ctx.fillStyle = '#FBF8F2';
   ctx.fillRect(gridX, gridY, gridW, gridH);
-  ctx.strokeStyle = '#6B1D2A';
+  ctx.strokeStyle = '#142238';
   ctx.lineWidth = 3;
   ctx.strokeRect(gridX, gridY, gridW, gridH);
 
@@ -2901,7 +2904,7 @@ function renderChartToCanvas(chart, options = {}) {
     ctx.strokeRect(x, y, cellW, cellH);
 
     // Palace top bar
-    ctx.fillStyle = palace.isMenh ? '#6B1D2A' : '#EFE6D8';
+    ctx.fillStyle = palace.isMenh ? '#142238' : '#EFE6D8';
     ctx.fillRect(x + 1, y + 1, cellW - 2, 42);
 
     // Can Chi (left)
@@ -2912,18 +2915,18 @@ function renderChartToCanvas(chart, options = {}) {
 
     // Palace Name (center)
     ctx.textAlign = 'center';
-    ctx.fillStyle = palace.isMenh ? '#F5EFE6' : '#6B1D2A';
+    ctx.fillStyle = palace.isMenh ? '#F7F4ED' : '#142238';
     ctx.font = 'bold 20px "Playfair Display", Georgia, serif';
     const titleStr = palace.isThan && !palace.isMenh ? `${palace.name} (Thân)` : palace.isMenh && palace.isThan ? `${palace.name} · Thân` : palace.name;
     ctx.fillText(titleStr, x + cellW / 2, y + 28);
 
     // Đại Hạn age (right)
     ctx.textAlign = 'right';
-    ctx.fillStyle = palace.isMenh ? '#F5EFE6' : '#8E6B2E';
+    ctx.fillStyle = palace.isMenh ? '#F7F4ED' : '#8E6B2E';
     ctx.font = 'bold 16px "Be Vietnam Pro", system-ui, sans-serif';
     ctx.fillText(`${palace.daiVan.startAge}–${palace.daiVan.endAge}`, x + cellW - 10, y + 27);
 
-    // Chính Tinh (centered bold maroon)
+    // Chính Tinh (centered bold navy)
     let curY = y + 66;
     ctx.textAlign = 'center';
     if (palace.chinhTinh.length === 0) {
@@ -2933,7 +2936,7 @@ function renderChartToCanvas(chart, options = {}) {
       curY += 24;
     } else {
       palace.chinhTinh.forEach((s) => {
-        ctx.fillStyle = '#6B1D2A';
+        ctx.fillStyle = '#142238';
         ctx.font = 'bold 20px "Be Vietnam Pro", system-ui, sans-serif';
         ctx.fillText(`${s.name} (${s.brightness})`, x + cellW / 2, curY);
         curY += 25;
@@ -3001,9 +3004,9 @@ function renderChartToCanvas(chart, options = {}) {
     // Bottom badges: Tuần / Triệt & Active Lưu Niên / Transiting stars
     const badges = [];
     if (palace.tuan) badges.push({ text: 'TUẦN', bg: '#2C3E50', fg: '#FFF' });
-    if (palace.triet) badges.push({ text: 'TRIỆT', bg: '#6B1D2A', fg: '#FFF' });
+    if (palace.triet) badges.push({ text: 'TRIỆT', bg: '#142238', fg: '#FFF' });
     if (showLuuNien) {
-      if (ln.activeDaiVan.chiIdx === chi) badges.push({ text: 'ĐẠI HẠN', bg: '#C9A86A', fg: '#231A16' });
+      if (ln.activeDaiVan.chiIdx === chi) badges.push({ text: 'ĐẠI HẠN', bg: '#C6A66B', fg: '#231A16' });
       if (ln.tieuVanChi === chi) badges.push({ text: 'TIỂU HẠN', bg: '#7B5421', fg: '#FFF' });
       if (ln.luuThaiTueChi === chi) badges.push({ text: 'L.TUẾ', bg: '#4A5568', fg: '#FFF' });
       if (ln.luuNguyetChi === chi) badges.push({ text: `TH.${ln.viewMonth}`, bg: '#1F5C3A', fg: '#FFF' });
@@ -3039,12 +3042,12 @@ function renderChartToCanvas(chart, options = {}) {
 
   ctx.fillStyle = '#F7F1E5';
   ctx.fillRect(cx + 2, cy + 2, cw - 4, ch - 4);
-  ctx.strokeStyle = '#C9A86A';
+  ctx.strokeStyle = '#C6A66B';
   ctx.lineWidth = 3;
   ctx.strokeRect(cx + 12, cy + 12, cw - 24, ch - 24);
 
   ctx.textAlign = 'center';
-  ctx.fillStyle = '#6B1D2A';
+  ctx.fillStyle = '#142238';
   ctx.font = 'bold 34px "Playfair Display", Georgia, serif';
   ctx.fillText(chart.name, cx + cw / 2, cy + 68);
 
@@ -3053,7 +3056,7 @@ function renderChartToCanvas(chart, options = {}) {
   ctx.fillText(`${chart.amDuongLabel} · ${chart.cuc.name} · ${chart.banMenh.napAm}`, cx + cw / 2, cy + 102);
 
   // Thin gold divider
-  ctx.strokeStyle = '#C9A86A';
+  ctx.strokeStyle = '#C6A66B';
   ctx.lineWidth = 1.5;
   ctx.beginPath();
   ctx.moveTo(cx + 60, cy + 122);
@@ -3085,7 +3088,7 @@ function renderChartToCanvas(chart, options = {}) {
   let iy = cy + 164;
   infoLines.forEach(([label, val]) => {
     ctx.textAlign = 'left';
-    ctx.fillStyle = '#6B1D2A';
+    ctx.fillStyle = '#142238';
     ctx.font = 'bold 16.5px "Be Vietnam Pro", system-ui, sans-serif';
     ctx.fillText(label, cx + 40, iy);
 
@@ -3096,17 +3099,17 @@ function renderChartToCanvas(chart, options = {}) {
   });
 
   // Seal stamp in bottom-right of Thiên Bàn
-  ctx.strokeStyle = '#6B1D2A';
+  ctx.strokeStyle = '#142238';
   ctx.lineWidth = 2.5;
   ctx.strokeRect(cx + cw - 135, cy + ch - 115, 95, 76);
-  ctx.fillStyle = '#6B1D2A';
+  ctx.fillStyle = '#142238';
   ctx.textAlign = 'center';
   ctx.font = 'bold 20px "Playfair Display", Georgia, serif';
   ctx.fillText('THIÊN', cx + cw - 87, cy + ch - 82);
   ctx.fillText('THƯ', cx + cw - 87, cy + ch - 54);
 
   // Footer disclaimer strip
-  ctx.fillStyle = '#6B1D2A';
+  ctx.fillStyle = '#142238';
   ctx.textAlign = 'center';
   ctx.font = 'bold 18px "Playfair Display", Georgia, serif';
   ctx.fillText('THIÊN THƯ v3.0 · Ứng dụng Lịch Pháp & Tử Vi Văn Hóa Việt', W / 2, H - 62);
@@ -6076,11 +6079,11 @@ function renderTamHopSvgOverlay(selectedChi) {
   if (!p0 || !p1 || !p2 || !px) return '';
   return `
     <svg class="tuvi-tamhop-svg" viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true">
-      <polygon points="${p0.x},${p0.y} ${p1.x},${p1.y} ${p2.x},${p2.y}" fill="rgba(201,168,106,0.06)" stroke="#6B1D2A" stroke-width="1.6" stroke-opacity="0.45" />
+      <polygon points="${p0.x},${p0.y} ${p1.x},${p1.y} ${p2.x},${p2.y}" fill="rgba(201,168,106,0.06)" stroke="#142238" stroke-width="1.6" stroke-opacity="0.45" />
       <line x1="${p0.x}" y1="${p0.y}" x2="${px.x}" y2="${px.y}" stroke="#8E6B2E" stroke-width="1.4" stroke-dasharray="5 4" stroke-opacity="0.55" />
-      <circle cx="${p0.x}" cy="${p0.y}" r="4.5" fill="#6B1D2A" fill-opacity="0.7" />
-      <circle cx="${p1.x}" cy="${p1.y}" r="3.5" fill="#6B1D2A" fill-opacity="0.55" />
-      <circle cx="${p2.x}" cy="${p2.y}" r="3.5" fill="#6B1D2A" fill-opacity="0.55" />
+      <circle cx="${p0.x}" cy="${p0.y}" r="4.5" fill="#142238" fill-opacity="0.7" />
+      <circle cx="${p1.x}" cy="${p1.y}" r="3.5" fill="#142238" fill-opacity="0.55" />
+      <circle cx="${p2.x}" cy="${p2.y}" r="3.5" fill="#142238" fill-opacity="0.55" />
       <circle cx="${px.x}" cy="${px.y}" r="3.5" fill="#8E6B2E" fill-opacity="0.6" />
     </svg>
   `;

@@ -1,24 +1,26 @@
 /* ==========================================================================
    Thiên Thư v3.1 VIP — Editorial Vietnamese Astrology Atelier
-   Palette: Maroon #6B1D2A | Champagne Gold #C9A86A | Fine Cream #F5EFE6
+   Palette: Thiên Thư Universe — Navy #111C2E / #142238 | Champagne Gold #C6A66B | Ivory #F7F4ED
+   (đổi 10/12/2026: bỏ Maroon #6B1D2A cũ. Tên biến --crimson* giữ nguyên để
+   khỏi sửa hàng trăm chỗ dùng — giá trị của chúng giờ là navy.)
    Zero purple/blue AI tropes · Clear FACTS vs INTERPRETATION separation
    ========================================================================== */
 
 :root {
-  --crimson: #6B1D2A;
-  --crimson-dark: #4A111B;
-  --crimson-soft: #852536;
-  --crimson-tint: rgba(107, 29, 42, 0.065);
+  --crimson: #142238;
+  --crimson-dark: #111C2E;
+  --crimson-soft: #1E3252;
+  --crimson-tint: rgba(17, 28, 46, 0.065);
 
-  --gold: #C9A86A;
-  --gold-deep: #8E6B2E;
-  --gold-light: #E6D1A3;
-  --gold-border: rgba(201, 168, 106, 0.48);
+  --gold: #C6A66B;
+  --gold-deep: #9A7B3F;
+  --gold-light: #E3CFA0;
+  --gold-border: rgba(198, 166, 107, 0.48);
 
-  --paper: #F5EFE6;
-  --paper-card: #FBF8F2;
-  --paper-warm: #EFE6D8;
-  --paper-border: #D9CCB8;
+  --paper: #F7F4ED;
+  --paper-card: #FDFAF4;
+  --paper-warm: #F0EAD9;
+  --paper-border: #DCD2BC;
 
   /* FACTS (Calculation / Data) vs INTERPRETATION (Folk Reading) distinction */
   --facts-bg: #ECEEEB;
@@ -27,8 +29,8 @@
   --facts-accent: #3C4D47;
 
   --reading-bg: #FBF8F1;
-  --reading-border: #C9A86A;
-  --reading-accent: #6B1D2A;
+  --reading-border: #C6A66B;
+  --reading-accent: #142238;
 
   --ink: #241B17;
   --ink-muted: #5F5046;
@@ -47,9 +49,9 @@
   --radius-sm: 6px;
   --radius-md: 11px;
   --radius-lg: 16px;
-  --shadow-sm: 0 2px 10px rgba(45, 22, 18, 0.06);
-  --shadow-md: 0 8px 26px rgba(45, 22, 18, 0.10);
-  --shadow-vip: 0 12px 34px rgba(74, 17, 27, 0.16);
+  --shadow-sm: 0 2px 10px rgba(17, 28, 46, 0.06);
+  --shadow-md: 0 8px 26px rgba(17, 28, 46, 0.10);
+  --shadow-vip: 0 12px 34px rgba(17, 28, 46, 0.16);
 
   --header-h: 62px;
   --mobile-nav-h: 64px;
@@ -78,9 +80,9 @@ body {
   color: var(--ink);
   background-color: var(--paper);
   background-image:
-    radial-gradient(rgba(107, 29, 42, 0.022) 1px, transparent 0),
+    radial-gradient(rgba(17, 28, 46, 0.022) 1px, transparent 0),
     radial-gradient(rgba(142, 107, 46, 0.028) 1px, transparent 0),
-    linear-gradient(180deg, #F7F2EA 0%, #F1E9DC 100%);
+    linear-gradient(180deg, #F8F5EE 0%, #F3EEE1 100%);
   background-size: 30px 30px, 46px 46px, 100% 100%;
   background-position: 0 0, 15px 21px, 0 0;
   min-height: 100vh;
@@ -108,9 +110,11 @@ a {
 
 button, input, select, textarea {
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: 16px;
   color: var(--ink);
 }
+
+/* Ô nhập/select 16px để iOS không tự zoom khi focus (15px sẽ bị zoom). */
 
 button {
   cursor: pointer;
@@ -129,16 +133,16 @@ button {
 }
 
 /* ==========================================================================
-   Top Sticky Header & Navigation (VIP Maroon + Hairline Gold)
+   Top Sticky Header & Navigation (VIP Navy + Hairline Gold)
    ========================================================================== */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 60;
-  background: linear-gradient(180deg, #6B1D2A 0%, #52141F 100%);
+  background: linear-gradient(180deg, #142238 0%, #111C2E 100%);
   color: var(--paper);
   border-bottom: 1.5px solid var(--gold);
-  box-shadow: 0 4px 18px rgba(48, 10, 17, 0.28);
+  box-shadow: 0 4px 18px rgba(17, 28, 46, 0.28);
 }
 
 .header-inner {
@@ -177,7 +181,7 @@ button {
   height: 34px;
   border-radius: 7px;
   border: 1.5px solid var(--gold);
-  background: linear-gradient(145deg, rgba(201, 168, 106, 0.22), rgba(201, 168, 106, 0.06));
+  background: linear-gradient(145deg, rgba(198, 166, 107, 0.22), rgba(198, 166, 107, 0.06));
   box-shadow: inset 0 0 0 1px rgba(230, 209, 163, 0.22);
   display: grid;
   place-items: center;
@@ -281,7 +285,7 @@ button {
 }
 
 .desktop-nav button.active {
-  background: rgba(201, 168, 106, 0.22);
+  background: rgba(198, 166, 107, 0.22);
   border-color: var(--gold);
   color: var(--gold-light);
 }
@@ -293,7 +297,7 @@ button {
   padding: 5px 11px;
   border-radius: 999px;
   background: rgba(255, 249, 238, 0.11);
-  border: 1px solid rgba(201, 168, 106, 0.52);
+  border: 1px solid rgba(198, 166, 107, 0.52);
   color: #FFF9EE;
   font-size: 12.5px;
   max-width: 150px;
@@ -309,7 +313,7 @@ button {
 }
 
 .header-profile-pill:hover {
-  background: rgba(201, 168, 106, 0.25);
+  background: rgba(198, 166, 107, 0.25);
 }
 
 /* ==========================================================================
@@ -327,7 +331,7 @@ button {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
   padding: 4px 2px env(safe-area-inset-bottom, 4px);
-  box-shadow: 0 -4px 16px rgba(35, 10, 14, 0.28);
+  box-shadow: 0 -4px 16px rgba(17, 28, 46, 0.28);
 }
 
 @media (min-width: 960px) {
@@ -346,7 +350,7 @@ button {
   justify-content: center;
   gap: 2px;
   padding: 4px 2px;
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 500;
   border-radius: 6px;
   transition: color 0.15s, background 0.15s;
@@ -359,7 +363,7 @@ button {
 
 .mobile-tab-bar button.active {
   color: var(--gold-light);
-  background: rgba(201, 162, 39, 0.16);
+  background: rgba(198, 166, 107, 0.16);
 }
 
 /* ==========================================================================
@@ -462,7 +466,7 @@ button {
 .reading-box {
   background: var(--reading-bg);
   border: 1.5px solid var(--reading-border);
-  box-shadow: inset 0 0 0 3px rgba(201, 162, 39, 0.12), var(--shadow-sm);
+  box-shadow: inset 0 0 0 3px rgba(198, 166, 107, 0.12), var(--shadow-sm);
   border-radius: var(--radius-md);
   padding: 18px;
 }
@@ -476,8 +480,8 @@ button {
   text-transform: uppercase;
   letter-spacing: 0.07em;
   color: var(--crimson);
-  background: rgba(201, 162, 39, 0.22);
-  border: 1px solid rgba(201, 162, 39, 0.5);
+  background: rgba(198, 166, 107, 0.22);
+  border: 1px solid rgba(198, 166, 107, 0.5);
   padding: 3px 9px;
   border-radius: 4px;
   margin-bottom: 10px;
@@ -488,7 +492,8 @@ button {
   align-items: center;
   justify-content: center;
   gap: 7px;
-  padding: 10px 16px;
+  padding: 12px 16px;
+  min-height: 44px;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
   font-weight: 600;
@@ -501,7 +506,7 @@ button {
   background: linear-gradient(180deg, var(--crimson-soft) 0%, var(--crimson) 100%);
   color: #fff8e7;
   border-color: var(--crimson-dark);
-  box-shadow: 0 2px 8px rgba(109, 15, 26, 0.25);
+  box-shadow: 0 2px 8px rgba(17, 28, 46, 0.25);
 }
 
 .btn-primary:hover {
@@ -592,7 +597,7 @@ button {
 }
 
 .chip-gold {
-  background: rgba(201, 162, 39, 0.18);
+  background: rgba(198, 166, 107, 0.18);
   border-color: var(--gold);
   color: var(--gold-deep);
 }
@@ -652,14 +657,14 @@ button {
 .field textarea:focus {
   outline: none;
   border-color: var(--crimson);
-  box-shadow: 0 0 0 3px rgba(109, 15, 26, 0.12);
+  box-shadow: 0 0 0 3px rgba(17, 28, 46, 0.12);
 }
 
 /* ==========================================================================
    HOME DASHBOARD ("Khám Phá Hôm Nay")
    ========================================================================== */
 .hero-banner {
-  background: linear-gradient(135deg, var(--crimson) 0%, #580b14 68%, #47080f 100%);
+  background: linear-gradient(135deg, var(--crimson) 0%, #111C2E 68%, #0C1626 100%);
   color: var(--paper);
   border-radius: var(--radius-lg);
   border: 2px solid var(--gold);
@@ -673,7 +678,7 @@ button {
   content: '';
   position: absolute;
   inset: 7px;
-  border: 1px solid rgba(201, 162, 39, 0.35);
+  border: 1px solid rgba(198, 166, 107, 0.35);
   border-radius: 10px;
   pointer-events: none;
 }
@@ -991,7 +996,7 @@ button {
   justify-content: space-between;
   gap: 4px;
   padding-bottom: 5px;
-  border-bottom: 1px solid rgba(201, 162, 39, 0.45);
+  border-bottom: 1px solid rgba(198, 166, 107, 0.45);
   margin-bottom: 5px;
 }
 
@@ -1071,7 +1076,7 @@ button {
 .star-phu.tuhoa {
   font-weight: 700;
   color: #855809;
-  background: rgba(201, 162, 39, 0.18);
+  background: rgba(198, 166, 107, 0.18);
   padding: 0 3px;
   border-radius: 3px;
 }
@@ -1234,7 +1239,7 @@ button {
 /* Reading Chapters & Palace Essays */
 .chapter-card {
   padding: 16px 0;
-  border-bottom: 1px solid rgba(201, 162, 39, 0.35);
+  border-bottom: 1px solid rgba(198, 166, 107, 0.35);
 }
 
 .chapter-card:last-child {
@@ -1269,7 +1274,7 @@ button {
 
 .palace-essay-card {
   background: #fffdf7;
-  border: 1px solid rgba(201, 162, 39, 0.45);
+  border: 1px solid rgba(198, 166, 107, 0.45);
   border-radius: var(--radius-sm);
   padding: 14px;
   scroll-margin-top: 76px;
@@ -1277,7 +1282,7 @@ button {
 
 .palace-essay-card.highlighted {
   border: 2px solid var(--crimson);
-  box-shadow: 0 0 0 3px rgba(109, 15, 26, 0.12);
+  box-shadow: 0 0 0 3px rgba(17, 28, 46, 0.12);
 }
 
 .palace-essay-head {
@@ -1567,7 +1572,7 @@ button {
 
 .profile-card.active-profile {
   border-color: var(--gold);
-  box-shadow: inset 0 0 0 2px rgba(201, 162, 39, 0.18), var(--shadow-sm);
+  box-shadow: inset 0 0 0 2px rgba(198, 166, 107, 0.18), var(--shadow-sm);
 }
 
 .site-footer {
@@ -1584,8 +1589,8 @@ button {
   margin-top: 14px;
   padding: 10px 13px;
   border-radius: var(--radius-sm);
-  background: rgba(109, 15, 26, 0.05);
-  border: 1px dashed rgba(109, 15, 26, 0.25);
+  background: rgba(17, 28, 46, 0.05);
+  border: 1px dashed rgba(17, 28, 46, 0.25);
   font-size: 12.5px;
   color: var(--ink-muted);
 }
@@ -1725,7 +1730,7 @@ button {
   padding: 6px;
   border-radius: calc(var(--radius-md) + 4px);
   border: 1.5px solid var(--gold);
-  background: linear-gradient(180deg, rgba(201, 168, 106, 0.16), rgba(107, 29, 42, 0.05));
+  background: linear-gradient(180deg, rgba(198, 166, 107, 0.16), rgba(17, 28, 46, 0.05));
   box-shadow: var(--shadow-md);
 }
 
@@ -1749,8 +1754,8 @@ button {
 
 .star-phu.tuhoa {
   color: #7D5817;
-  background: rgba(201, 168, 106, 0.24);
-  border: 1px solid rgba(201, 168, 106, 0.45);
+  background: rgba(198, 166, 107, 0.24);
+  border: 1px solid rgba(198, 166, 107, 0.45);
   padding: 0 4px;
   border-radius: 3px;
 }
@@ -1813,12 +1818,12 @@ button {
   border-radius: var(--radius-lg);
   border: 2px solid var(--gold);
   background: #FBF8F1;
-  box-shadow: 0 0 0 4px rgba(201, 168, 106, 0.16), var(--shadow-vip);
+  box-shadow: 0 0 0 4px rgba(198, 166, 107, 0.16), var(--shadow-vip);
   overflow: hidden;
 }
 
 .vip-header-band {
-  background: linear-gradient(135deg, #6B1D2A 0%, #52131E 62%, #3D0D15 100%);
+  background: linear-gradient(135deg, #142238 0%, #111C2E 62%, #0C1626 100%);
   color: #FFF9EE;
   padding: 24px 20px;
   border-bottom: 2px solid var(--gold);
@@ -1832,7 +1837,7 @@ button {
   content: '';
   position: absolute;
   inset: 8px;
-  border: 1px solid rgba(201, 168, 106, 0.36);
+  border: 1px solid rgba(198, 166, 107, 0.36);
   border-radius: 10px;
   pointer-events: none;
 }
@@ -2082,7 +2087,7 @@ button {
   display: flex;
   align-items: flex-end;
   overflow: hidden;
-  border: 1px solid rgba(201, 168, 106, 0.3);
+  border: 1px solid rgba(198, 166, 107, 0.3);
 }
 
 .vip-bar-fill {
@@ -2092,7 +2097,7 @@ button {
 }
 
 .vip-bar-col.peak .vip-bar-fill {
-  background: linear-gradient(180deg, #D8B774 0%, #6B1D2A 100%);
+  background: linear-gradient(180deg, #D8B774 0%, #142238 100%);
 }
 
 .vip-bar-col.careful .vip-bar-fill {
@@ -2190,7 +2195,7 @@ button {
   align-items: flex-start;
   gap: 6px;
   padding-bottom: 7px;
-  border-bottom: 1px solid rgba(201, 168, 106, 0.35);
+  border-bottom: 1px solid rgba(198, 166, 107, 0.35);
 }
 
 .vip-month-title {
@@ -2238,7 +2243,7 @@ button {
 .vip-month-tip {
   font-size: 13px;
   color: var(--ink-muted);
-  background: rgba(201, 168, 106, 0.12);
+  background: rgba(198, 166, 107, 0.12);
   padding: 7px 10px;
   border-radius: 5px;
 }
@@ -2304,7 +2309,7 @@ button {
 }
 
 .vip-modal-banner {
-  background: linear-gradient(135deg, #6B1D2A, #4A111B);
+  background: linear-gradient(135deg, #142238, #111C2E);
   border: 1.5px solid var(--gold);
   border-radius: var(--radius-md);
   padding: 16px;
@@ -2315,7 +2320,7 @@ button {
   margin-top: 36px;
   padding: 22px 16px 32px;
   border-top: 1.5px solid var(--gold-border);
-  background: linear-gradient(180deg, transparent, rgba(107, 29, 42, 0.035));
+  background: linear-gradient(180deg, transparent, rgba(17, 28, 46, 0.035));
 }
 
 /* ==========================================================================
@@ -2449,7 +2454,7 @@ button {
   border: 1.5px solid var(--gold);
   border-radius: var(--radius-lg);
   padding: 20px 16px;
-  box-shadow: inset 0 0 0 3px rgba(201, 168, 106, 0.12), var(--shadow-md);
+  box-shadow: inset 0 0 0 3px rgba(198, 166, 107, 0.12), var(--shadow-md);
 }
 
 @media (min-width: 768px) {
@@ -2608,7 +2613,7 @@ button {
   font-weight: 600;
   color: var(--gold-deep);
   padding-top: 6px;
-  border-top: 1px dashed rgba(201, 168, 106, 0.45);
+  border-top: 1px dashed rgba(198, 166, 107, 0.45);
 }
 
 .color-benefit-text {
@@ -2885,7 +2890,7 @@ button {
 .should-do-search-wrap input:focus {
   outline: none;
   border-color: var(--crimson);
-  box-shadow: 0 0 0 3px rgba(107, 29, 42, 0.12);
+  box-shadow: 0 0 0 3px rgba(17, 28, 46, 0.12);
 }
 
 .activity-chips-row {
@@ -3045,7 +3050,7 @@ button {
 
 .activity-card.is-selected {
   border: 1.5px solid var(--crimson);
-  box-shadow: 0 0 0 2px rgba(107, 29, 42, 0.1);
+  box-shadow: 0 0 0 2px rgba(17, 28, 46, 0.1);
 }
 
 .activity-card-head {
@@ -3070,7 +3075,7 @@ button {
 }
 
 /* ==========================================================================
-   TƯƠNG HỢP ĐÔI & TAROT TÌNH CẢM BRIDGE (VIP Maroon · Gold · Cream)
+   TƯƠNG HỢP ĐÔI & TAROT TÌNH CẢM BRIDGE (VIP Navy · Gold · Ivory)
    ========================================================================== */
 .compat-reading-grid {
   display: grid;
@@ -3191,10 +3196,10 @@ button {
 
 @keyframes ttGoldGlow {
   0%, 100% {
-    box-shadow: 0 0 0 1px rgba(201, 168, 106, 0.35), 0 0 12px rgba(201, 168, 106, 0.14);
+    box-shadow: 0 0 0 1px rgba(198, 166, 107, 0.35), 0 0 12px rgba(198, 166, 107, 0.14);
   }
   50% {
-    box-shadow: 0 0 0 1.5px rgba(230, 209, 163, 0.65), 0 0 22px rgba(201, 168, 106, 0.30);
+    box-shadow: 0 0 0 1.5px rgba(230, 209, 163, 0.65), 0 0 22px rgba(198, 166, 107, 0.30);
   }
 }
 
@@ -3211,7 +3216,7 @@ button {
   height: 56px;
   opacity: 0.92;
   animation-duration: 34s;
-  filter: drop-shadow(0 0 10px rgba(201, 168, 106, 0.28));
+  filter: drop-shadow(0 0 10px rgba(198, 166, 107, 0.28));
 }
 
 .yinyang-svg.yinyang-sm {
@@ -3243,7 +3248,7 @@ button {
 .yinyang-img.yinyang-hero {
   width: 72px;
   height: 72px;
-  box-shadow: 0 0 0 2px rgba(201, 168, 106, 0.55), 0 0 14px rgba(201, 168, 106, 0.28);
+  box-shadow: 0 0 0 2px rgba(198, 166, 107, 0.55), 0 0 14px rgba(198, 166, 107, 0.28);
 }
 
 .hero-brand-medallion {
@@ -3286,7 +3291,7 @@ button {
 
 .color-swatch-card:hover .color-gem-swatch {
   transform: scale(1.05);
-  box-shadow: 0 4px 16px rgba(201, 168, 106, 0.42), inset 0 0 0 2px rgba(255, 255, 255, 0.42);
+  box-shadow: 0 4px 16px rgba(198, 166, 107, 0.42), inset 0 0 0 2px rgba(255, 255, 255, 0.42);
 }
 
 /* ==========================================================================
@@ -3400,7 +3405,7 @@ button {
   padding: 12px 14px;
   border-radius: var(--radius-sm);
   background: linear-gradient(180deg, #FFFCF5 0%, #FAF3E4 100%);
-  border: 1px solid rgba(201, 168, 106, 0.45);
+  border: 1px solid rgba(198, 166, 107, 0.45);
 }
 
 .num-cycle-card {
@@ -3432,10 +3437,10 @@ button {
 }
 
 .num-cycle-step.is-current {
-  background: linear-gradient(180deg, #6B1D2A 0%, #4D121D 100%);
+  background: linear-gradient(180deg, #142238 0%, #111C2E 100%);
   border-color: var(--gold);
   color: #FFF8EC;
-  box-shadow: 0 3px 10px rgba(107, 29, 42, 0.22);
+  box-shadow: 0 3px 10px rgba(17, 28, 46, 0.22);
 }
 
 .num-cycle-yr {
@@ -3472,7 +3477,7 @@ button {
 
 /* ==========================================================================
    Thiên Thư v3.10.0 — Tử Vi Usability, Mobile Detail Panel, Tabs & Toggles
-   Palette preserved: Burgundy #6B1D2A | Gold #C9A86A | Cream #F5EFE6
+   Palette: Navy #111C2E/#142238 | Champagne Gold #C6A66B | Ivory #F7F4ED
    ========================================================================== */
 .tuvi-grid-4x4 {
   position: relative;

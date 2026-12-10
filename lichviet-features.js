@@ -361,7 +361,11 @@ var TU_28 = [
   { name: 'Chẩn', rating: 'Tốt', hanh: 'Thủy', desc: 'Cát tú — thuận xuất hành, cưới hỏi, nhập trạch.' },
 ];
 function getNhiThapBatTu(jd) {
-  var idx = (((jd - 2451545 + 10) % 28) + 28) % 28;
+  // Công thức đã kiểm chứng 10/12/2026 (menhly/lichvannien/thientue/santajsc):
+  // (JDN + 11) % 28 với Giác = 0. VD: 10/12/2026 (JDN 2461385) -> Giác;
+  // 01/01/2026 (JDN 2461042) -> Tỉnh; 01/01/2000 (JDN 2451545) -> Vị.
+  // Công thức cũ (jd - 2451545 + 10) cho sai (10/12/2026 ra Quỷ thay vì Giác).
+  var idx = (((jd + 11) % 28) + 28) % 28;
   return TU_28[idx];
 }
 
