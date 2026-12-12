@@ -7246,6 +7246,57 @@ function renderChartSectionHTML(chart) {
   `;
 }
 
+
+// Thanh toán gói VIP qua SePay (12/12): tạo mã đơn -> hiện QR -> hỏi trạng
+// thái mỗi 5 giây -> tiền về (webhook SePay) thì mở khóa. KHÔNG mở khóa
+// miễn phí nữa — chỉ xem thử Tháng 1 là demo.
+const THIENTHU_PAY_API = 'https://cheezy-hoantien-api.cheezyonground.workers.dev';
+function startThienThuPayment(body, pkg, year, onPaid) {
+  const img = body.querySelector('#vip-qr-img');
+  const statusEl = body.querySelector('#vip-pay-status');
+  const checkBtn = body.querySelector('#modal-vip-check-pay');
+  let code = null;
+  let timer = null;
+  let stopped = false;
+  const setStatus = (t) => { if (statusEl) statusEl.textContent = t; };
+  const stop = () => { stopped = true; if (timer) { clearInterval(timer); timer = null; } };
+  const check = async (manual) => {
+    if (!code || stopped) return;
+    try {
+      const r = await fetch(THIENTHU_PAY_API + '/api/thienthu/order-status?code=' + encodeURIComponent(code));
+      const d = await r.json();
+      if (d && d.ok && d.paid) {
+        stop();
+        setStatus('Đã nhận được thanh toán — đang mở khóa…');
+        onPaid();
+        return;
+      }
+      if (manual) setStatus('Chưa thấy giao dịch cho mã ' + code + '. Bạn chuyển khoản đúng 50.000đ kèm nội dung ' + code + ' rồi bấm kiểm tra lại nhé (tiền thường về trong 1 phút).');
+    } catch (e) {
+      if (manual) setStatus('Chưa kiểm tra được, bạn thử lại sau ít giây nhé.');
+    }
+  };
+  (async () => {
+    try {
+      const r = await fetch(THIENTHU_PAY_API + '/api/thienthu/order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ package: pkg, year }),
+      });
+      const d = await r.json();
+      if (!d || !d.ok) throw new Error('order failed');
+      code = d.code;
+      if (img) img.src = d.qr_url;
+      setStatus('Quét QR hoặc chuyển khoản 50.000đ với nội dung: ' + code + ' — hệ thống tự mở khóa khi tiền về.');
+      timer = setInterval(() => check(false), 5000);
+      setTimeout(stop, 15 * 60 * 1000);
+    } catch (e) {
+      setStatus('Chưa tạo được mã thanh toán, bạn đóng hộp thoại rồi mở lại giúp mình nhé.');
+    }
+  })();
+  if (checkBtn) checkBtn.addEventListener('click', () => check(true));
+}
+
 function openVipSupportModal(chart, onUnlockDemo) {
   const modal = document.getElementById('export-modal');
   const titleEl = document.getElementById('export-modal-title');
@@ -7270,17 +7321,20 @@ function openVipSupportModal(chart, onUnlockDemo) {
         <div style="font-size:12.5px;font-weight:700;color:var(--crimson);margin-bottom:6px;">Thông tin ủng hộ &amp; kích hoạt gói VIP (50.000đ):</div>
         <div style="font-size:13.5px;">• <strong>Gói:</strong> Tổng Quan Tử Vi 1 Năm (${chart.luuNien.viewYear}) — <strong>50.000 VNĐ</strong></div>
         <div style="font-size:13.5px;">• <strong>Nội dung chuyển khoản:</strong> <code>THIENTHU VIP ${chart.luuNien.viewYear}</code></div>
-        <div style="font-size:12.5px;color:var(--ink-muted);margin-top:4px;">Sau khi mở khóa, Thiên Thư cấp cho bạn một <strong>Mã VIP</strong> — lưu lại mã để khôi phục lá số + VIP khi đổi máy hoặc xóa trình duyệt.</div>
-        <div style="font-size:12.5px;color:var(--ink-muted);margin-top:4px;">(Ứng dụng chạy tĩnh không máy chủ thanh toán tự động; chủ sở hữu có thể gắn mã VietQR thật tại đây khi triển khai chính thức.)</div>
+        <div style="font-size:12.5px;color:var(--ink-muted);margin-top:4px;">Quét mã QR bên dưới để chuyển khoản đúng <strong>50.000đ</strong> kèm nội dung trên. Hệ thống tự nhận diện giao dịch và mở khóa ngay khi tiền về — bạn nhận thêm <strong>Mã VIP</strong> để khôi phục lá số khi đổi máy.</div>
+      </div>
+      <div style="text-align:center;margin:10px 0;">
+        <img id="vip-qr-img" alt="Mã QR chuyển khoản 50.000đ" style="width:220px;height:220px;border-radius:12px;border:1px solid var(--border,#ddd);background:#fff;" />
+        <div id="vip-pay-status" style="font-size:13px;color:var(--ink-muted);margin-top:8px;">Đang tạo mã thanh toán…</div>
       </div>
       <div class="btn-group" style="justify-content:flex-end;">
-        <button id="modal-unlock-vip-demo" class="btn btn-gold">✦ Xem trọn bản VIP 1 năm ngay (Demo)</button>
+        <button id="modal-vip-check-pay" class="btn btn-gold">Tôi đã chuyển khoản — Kiểm tra &amp; mở khóa</button>
       </div>
     </div>
   `;
 
   modal.classList.add('open');
-  body.querySelector('#modal-unlock-vip-demo')?.addEventListener('click', () => {
+  startThienThuPayment(body, 'tuvi', chart.luuNien.viewYear, () => {
     modal.classList.remove('open');
     onUnlockDemo();
   });
@@ -9512,16 +9566,20 @@ function openNumVipSupportModal(profile, onUnlockDemo) {
         <div style="font-size:12.5px;font-weight:700;color:var(--crimson);margin-bottom:6px;">Thông tin ủng hộ &amp; kích hoạt gói VIP (50.000đ):</div>
         <div style="font-size:13.5px;">• <strong>Gói:</strong> Tổng Quan Thần Số Học 1 Năm (${profile.viewYear}) — <strong>50.000 VNĐ</strong></div>
         <div style="font-size:13.5px;">• <strong>Nội dung chuyển khoản:</strong> <code>THIENTHU THANSOHOC ${profile.viewYear}</code></div>
-        <div style="font-size:12.5px;color:var(--ink-muted);margin-top:4px;">(Ứng dụng chạy tĩnh không máy chủ thanh toán tự động; chủ sở hữu có thể gắn mã VietQR thật tại đây khi triển khai chính thức.)</div>
+        <div style="font-size:12.5px;color:var(--ink-muted);margin-top:4px;">Quét mã QR bên dưới để chuyển khoản đúng <strong>50.000đ</strong> kèm nội dung trên. Hệ thống tự nhận diện giao dịch và mở khóa ngay khi tiền về.</div>
+      </div>
+      <div style="text-align:center;margin:10px 0;">
+        <img id="vip-qr-img" alt="Mã QR chuyển khoản 50.000đ" style="width:220px;height:220px;border-radius:12px;border:1px solid var(--border,#ddd);background:#fff;" />
+        <div id="vip-pay-status" style="font-size:13px;color:var(--ink-muted);margin-top:8px;">Đang tạo mã thanh toán…</div>
       </div>
       <div class="btn-group" style="justify-content:flex-end;">
-        <button id="modal-unlock-num-vip-demo" class="btn btn-gold">✦ Xem trọn bản VIP 1 năm ngay (Demo)</button>
+        <button id="modal-vip-check-pay" class="btn btn-gold">Tôi đã chuyển khoản — Kiểm tra &amp; mở khóa</button>
       </div>
     </div>
   `;
 
   modal.classList.add('open');
-  body.querySelector('#modal-unlock-num-vip-demo')?.addEventListener('click', () => {
+  startThienThuPayment(body, 'thansohoc', profile.viewYear, () => {
     modal.classList.remove('open');
     onUnlockDemo();
   });
