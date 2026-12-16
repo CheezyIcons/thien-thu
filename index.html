@@ -62,7 +62,7 @@ nav{gap:12px;height:100%}
 nav button{height:100%;position:relative;padding:0 13px;font-weight:600;border-radius:0;white-space:nowrap}
 nav button.active{color:var(--gold)}
 nav button.active:after{content:'';position:absolute;inset:auto 10% 0;height:3px;background:var(--gold)}
-.portrait{margin-left:115px;border-radius:12px}
+.portrait{margin-left:8px;border-radius:12px}
 main{padding:32px 0 10px}
 .hero,.entry,dialog{border:1px solid #b57a49;border-radius:24px;background:#440f1c;box-shadow:0 16px 44px #16030a42}
 .hero{position:relative;isolation:isolate;background:radial-gradient(ellipse at 76% 38%,#70212a,transparent 44%),linear-gradient(120deg,#621527,#410e1b 70%);overflow:hidden}
@@ -317,6 +317,16 @@ dialog:has(.board.mini) #heading button{padding:3px}
 .board .paper{background:#fffaf0e8;color:#3d2114}
 .board.compact .palace .compactcan,.board.compact .palace .tinyfoot{color:#6b4a2f}
 .board .current{outline-color:#b42318}
+
+.auth-actions{display:flex;align-items:center;gap:8px;margin-left:auto;flex:none}
+.auth-actions button{border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:700;white-space:nowrap;background:#360d19}
+.auth-actions .auth-register{background:var(--gold);color:#360916;border-color:var(--gold)}
+.auth-actions .auth-register:hover{background:#fff1bf}
+.auth-name{color:var(--gold);font-weight:700;white-space:nowrap;max-width:180px;overflow:hidden;text-overflow:ellipsis}
+.auth-form{display:grid;gap:12px;margin:14px 0}
+.auth-form label{display:grid;gap:6px}
+.auth-msg{min-height:24px;color:#ffb4aa;font-weight:600}
+@media(max-width:700px){.portrait{display:none}.auth-actions{gap:6px}.auth-actions button{padding:7px 9px;font-size:13px}.auth-name{max-width:82px;font-size:13px}}
 </style></head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="metal" x2=".65" y2="1"><stop stop-color="#fff6c0"/><stop offset=".38" stop-color="#ffce74"/><stop offset=".65" stop-color="#c26a27"/><stop offset=".86" stop-color="#ffdc8c"/><stop offset="1" stop-color="#aa4e21"/></linearGradient>
@@ -326,7 +336,7 @@ dialog:has(.board.mini) #heading button{padding:3px}
 <header><div class="wrap">
 <button class="brand" data-go="home"><img src="/assets/logo-cong-ty.png" width="48" height="48" alt="">Thiên Thư</button>
 <nav aria-label="Điều hướng chính"><button class="active" data-go="home">Hôm nay</button><button data-go="lich">Lịch âm</button><button data-go="ngaytot">Ngày tốt</button><button data-go="tuvi">Tử Vi</button><button data-go="tarot">Tarot</button><button data-go="more">Thêm ⌄</button></nav>
-<button class="portrait" data-go="hoso" aria-label="Hồ sơ"><img width="42" height="42" src="/assets/logo-cong-ty.png" alt=""></button>
+<div class="auth-actions" id="auth-actions"><button type="button" data-go="dangnhap">Đăng nhập</button><button type="button" class="auth-register" data-go="dangky">Đăng ký</button></div><button class="portrait" data-go="hoso" aria-label="Hồ sơ"><img width="42" height="42" src="/assets/logo-cong-ty.png" alt=""></button>
 </div></header>
 <main class="wrap">
 <section class="hero">
@@ -3976,7 +3986,72 @@ function card(i,reversed){
  const body=drawn?'<b>'+(reversed?rev:words)+'</b><p>'+(reversed?reverse:meaning)+'</p>':'<b>'+words+'</b><p>'+meaning+'</p><b>Lá ngược</b><p>'+reverse+'</p>'
  show(title,'<article class="read"><span class="card-face"><img width="600" height="900" loading="lazy" decoding="async" alt="'+name+'"'+(reversed?' style="transform:rotate(180deg)"':'')+' src="'+deck[i].at(-1)+'"></span><div>'+body+'</div></article><div class="group">'+btn('draw','Xào bài rút lá khác','primary')+btn('library','Bộ bài 78 lá')+'</div>')
 }
+
+// Dang nhap / dang ky: tai khoan luu tren thiet bi nay (chua dong bo may chu)
+const AUTH_KEY='tt-account-v1',SESSION_KEY='tt-session-v1';
+function authAccount(){try{return JSON.parse(localStorage.getItem(AUTH_KEY))}catch(e){return null}}
+function authUser(){const a=authAccount();return a&&localStorage.getItem(SESSION_KEY)===a.email?a:null}
+function b64(bytes){return btoa(String.fromCharCode(...bytes))}
+function unb64(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+async function hashPassword(pw,salt){
+ const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveBits']);
+ const bits=await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:120000,hash:'SHA-256'},key,256);
+ return b64(new Uint8Array(bits));
+}
+function renderAuth(){
+ const box=document.getElementById('auth-actions');if(!box)return;
+ const u=authUser();
+ box.innerHTML=u
+  ?'<span class="auth-name">Xin chào, '+escapeHtml(u.name)+'</span><button type="button" data-go="hoso">Hồ sơ</button><button type="button" data-go="dangxuat">Đăng xuất</button>'
+  :'<button type="button" data-go="dangnhap">Đăng nhập</button><button type="button" class="auth-register" data-go="dangky">Đăng ký</button>';
+}
+function authForm(mode){
+ const reg=mode==='dangky';
+ show(reg?'Đăng ký':'Đăng nhập',
+  '<form class="auth-form" id="auth-form">'
+  +(reg?'<label>Họ tên<input name="name" required maxlength="60" autocomplete="name" placeholder="Tên của bạn"></label>':'')
+  +'<label>Email<input name="email" type="email" required autocomplete="email" placeholder="ban@email.com"></label>'
+  +'<label>Mật khẩu<input name="password" type="password" required minlength="6" autocomplete="'+(reg?'new-password':'current-password')+'" placeholder="Ít nhất 6 ký tự"></label>'
+  +'<p class="auth-msg" id="auth-msg" aria-live="polite"></p>'
+  +'<button class="primary" type="submit">'+(reg?'Đăng ký':'Đăng nhập')+'</button></form>'
+  +'<p>Tài khoản được lưu trên thiết bị này để giữ hồ sơ của bạn, chưa đồng bộ giữa các thiết bị.</p>'
+  +'<div class="group">'+btn(reg?'dangnhap':'dangky',reg?'Đã có tài khoản? Đăng nhập':'Chưa có tài khoản? Đăng ký')+'</div>');
+ $('#auth-form').onsubmit=async e=>{
+  e.preventDefault();
+  const d=Object.fromEntries(new FormData(e.target));
+  const email=String(d.email||'').trim().toLowerCase(),msg=$('#auth-msg');
+  try{
+   if(reg){
+    const old=authAccount();
+    if(old&&old.email===email){msg.textContent='Email này đã đăng ký trên thiết bị này. Hãy đăng nhập.';return}
+    const salt=crypto.getRandomValues(new Uint8Array(16));
+    const account={name:String(d.name||'').trim(),email,salt:b64(salt),hash:await hashPassword(d.password,salt),createdAt:new Date().toISOString()};
+    localStorage.setItem(AUTH_KEY,JSON.stringify(account));
+    localStorage.setItem(SESSION_KEY,email);renderAuth();
+    show('Đăng ký thành công','<p>Xin chào <b>'+escapeHtml(account.name)+'</b>. Bạn đã đăng nhập trên thiết bị này.</p><div class="group">'+btn('tuvi','Lập lá số','primary')+btn('hoso','Hồ sơ')+'</div>');
+   }else{
+    const a=authAccount();
+    if(!a||a.email!==email||await hashPassword(d.password,unb64(a.salt))!==a.hash){msg.textContent='Email hoặc mật khẩu chưa đúng, hoặc tài khoản chưa đăng ký trên thiết bị này.';return}
+    localStorage.setItem(SESSION_KEY,email);renderAuth();
+    show('Đăng nhập thành công','<p>Xin chào <b>'+escapeHtml(a.name)+'</b>.</p><div class="group">'+btn('tuvi','Lập lá số','primary')+btn('hoso','Hồ sơ')+'</div>');
+   }
+  }catch(err){msg.textContent='Trình duyệt chưa hỗ trợ đăng nhập an toàn trên thiết bị này.'}
+ };
+}
+function authGo(id){
+ if(id==='dangnhap'||id==='dangky'){authForm(id);return true}
+ if(id==='dangxuat'){localStorage.removeItem(SESSION_KEY);renderAuth();show('Đăng xuất','<p>Bạn đã đăng xuất khỏi thiết bị này.</p><div class="group">'+btn('dangnhap','Đăng nhập','primary')+btn('dangky','Đăng ký')+'</div>');return true}
+ if(id==='hoso'){
+  const u=authUser();
+  if(u)show('Hồ sơ','<p><b>'+escapeHtml(u.name)+'</b><br>'+escapeHtml(u.email)+'</p><p>Tài khoản đang lưu trên thiết bị này.</p><div class="group">'+btn('tuvi','Lập lá số','primary')+btn('dangxuat','Đăng xuất')+'</div>');
+  else show('Hồ sơ','<p>Đăng nhập để giữ hồ sơ của bạn trên thiết bị này.</p><div class="group">'+btn('dangnhap','Đăng nhập','primary')+btn('dangky','Đăng ký')+'</div>');
+  return true;
+ }
+ return false;
+}
+renderAuth();
 function go(id){
+ if(authGo(id))return
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.go===id))
  if(id.startsWith('day')){date=new Date(id.slice(3));render();dlg.close();return}
  if(id==='top'){dlg.scrollTop=0;return}
