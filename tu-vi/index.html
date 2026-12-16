@@ -1,0 +1,2687 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lập lá số Tử Vi 109 sao theo ngày giờ sinh | Thiên Thư</title>
+<meta name="description" content="Lập lá số Tử Vi 109 sao miễn phí. Xem 12 cung, Mệnh, Thân, Cục và đại hạn theo ngày giờ sinh.">
+<link rel="canonical" href="https://thien-thu-universe.pages.dev/tu-vi/">
+<meta property="og:image" content="https://thien-thu-universe.pages.dev/og-cover.jpg">
+<meta name="theme-color" content="#310c18">
+
+<style>
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/font-1.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/assets/fonts/font-2.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Be Vietnam Pro';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/assets/fonts/font-3.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/assets/fonts/font-4.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(/assets/fonts/font-5.ttf) format('truetype');
+}
+
+*{box-sizing:border-box}
+:root{color-scheme:dark;--cream:#fff4e1;--gold:#ffdb96;--sub:#f4d6be;--line:#bc804c73;--serif:'Playfair Display',serif}
+body{margin:0;background:radial-gradient(ellipse at 50% 30%,#601728,transparent 75%),#290913;color:var(--cream);font:400 15px/1.6 'Be Vietnam Pro',sans-serif;min-height:100svh}
+button,input,select{font:inherit;color:inherit;background:#360d19;border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;max-width:100%}
+button{transition:transform .18s}
+button:hover{background-color:#651c2a;border-color:var(--gold)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1120px,92%);margin:auto}
+header{background:#2a0914de;border-bottom:1px solid var(--line)}
+header .wrap,nav,.brand,.row,.controls,.entry,.title{display:flex;align-items:center}
+header .wrap,.row{justify-content:space-between}
+header .wrap{height:82px}
+header button,.bare{background:none;border:none;padding:0}
+.brand{gap:12px;font:700 29px var(--serif);color:var(--gold)}
+.brand img,.portrait img{display:block;border-radius:12px;border:2px solid #e1af68;object-fit:contain;background:#5c1220}
+nav{gap:12px;height:100%}
+nav button{height:100%;position:relative;padding:0 20px;font-weight:600;border-radius:0}
+nav button.active{color:var(--gold)}
+nav button.active:after{content:'';position:absolute;inset:auto 10% 0;height:3px;background:var(--gold)}
+.portrait{margin-left:115px;border-radius:12px}
+main{padding:32px 0 10px}
+.hero,.entry,dialog{border:1px solid #b57a49;border-radius:24px;background:#440f1c;box-shadow:0 16px 44px #16030a42}
+.hero{position:relative;isolation:isolate;background:radial-gradient(ellipse at 76% 38%,#70212a,transparent 44%),linear-gradient(120deg,#621527,#410e1b 70%);overflow:hidden}
+.hero:before{content:'';position:absolute;inset:7px;border:1px solid #efbd713d;border-radius:18px;pointer-events:none}
+.top{display:grid;grid-template-columns:56% 44%;align-items:center;padding:22px 4.6%;min-height:360px}
+.label{font-weight:600;text-transform:uppercase;letter-spacing:.17em;color:var(--gold);font-size:13px}
+.controls{gap:10px;margin:14px 0}
+.controls button{border-radius:50%;width:38px;height:38px;padding:0;display:grid;place-items:center;background:#3a0b1899}
+.controls button:hover{background:#651c2a}
+.controls .pick{width:auto;background:none;border:0;border-radius:6px;font-size:18px;font-weight:600;padding:0 5px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.display{font-family:var(--serif);line-height:1.35}
+h1{font-size:clamp(32px,4.25vw,55px);color:var(--gold);margin:5px 0 15px}
+h2{font-size:29px}h3{font-size:23px}
+.meta{display:flex;gap:14px;flex-wrap:wrap;color:var(--sub)}
+.meta span+span{border-left:1px solid var(--line);padding-left:14px}
+.info{margin-top:26px;display:flex;align-items:center;gap:10px;color:var(--gold);font-size:14px;font-weight:600}
+.info svg{width:22px}
+.wheel{position:relative;width:min(100%,342px);margin:auto;filter:drop-shadow(0 7px 12px #22040980)}
+.wheel>svg{width:100%;display:block}
+.wheel img{position:absolute;inset:32%;width:36%;height:36%;border-radius:50%;border:2px solid #ffda86}
+.cloud{position:absolute;z-index:-1;inset:auto -3% 15% auto;width:56%;opacity:.4}
+.hours{display:grid;grid-template-columns:1.6fr repeat(6,1fr);align-items:center;text-align:center;padding:22px 3% 25px;background:#2e0816a8;border-top:1px solid var(--line)}
+.hours div{border-left:1px solid var(--line);font-size:14px;color:var(--sub)}
+.hours b{display:block;color:var(--gold);font-size:17px}
+.title{justify-content:center;gap:10px;color:var(--gold);font-weight:600}
+.row{margin:30px 0 18px}.more{color:var(--gold);font-weight:600}
+.entries{content-visibility:auto;contain-intrinsic-size:auto 900px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.entry{padding:22px 16px;text-align:left;border-color:var(--line);border-radius:18px;gap:14px;background:linear-gradient(115deg,#70203177,transparent),#430e1c}
+.entry:hover{transform:translateY(-3px)}
+.entry svg{width:27%;filter:drop-shadow(0 5px 4px #1a0209aa);flex:none}
+.entry b{display:block;font:700 24px/1.5 var(--serif)}
+.entry small{color:var(--sub);font-size:14px}
+.entry i{margin-left:auto;font:24px serif;color:var(--gold)}
+footer{text-align:center;color:var(--sub);padding:26px 0;font-size:13px}
+dialog{width:min(680px,96%);max-height:94dvh;color:inherit;padding:24px;background:#390d19;overscroll-behavior:contain}
+dialog::backdrop{background:#17020ac9}
+body:has(dialog[open]){overflow:hidden}
+dialog .row{margin:0 0 18px}dialog h2,dialog h3{color:var(--gold)}
+.close{font-size:26px;line-height:38px;width:40px;border-radius:50%;padding:0}
+form,.group{display:flex;align-items:end;gap:12px;flex-wrap:wrap;margin:14px 0}
+label{display:grid;gap:6px;flex:auto;min-width:0}
+.primary,.selected{background:var(--gold);color:#360916;font-weight:700}
+.primary:hover,.selected:hover{background:#fff1bf}
+article{background:#4c1220;padding:16px;border-radius:14px;margin:12px 0}
+article p,dialog p{margin:10px 0}
+.grid,.deck{display:grid;gap:10px;grid-template-columns:repeat(2,1fr);margin-top:10px}
+.deck{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}
+.deck button{padding:5px;font-size:13px}
+.deck img{display:block;width:100%;height:auto;margin-bottom:6px}
+.read img{width:min(45%,200px);height:auto;border-radius:10px}
+.read{display:flex;align-items:center;gap:20px}
+.month{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:3px}
+.month button{padding:6px 0}.month small{display:block}
+.board{display:grid;grid-template:repeat(4,1fr)/repeat(4,minmax(0,1fr));gap:3px;position:relative;isolation:isolate;min-height:min(60vh,500px);margin:10px auto}
+.board button{padding:4px 1px;font-size:clamp(10px,2.9vw,14px);line-height:1.45;overflow-wrap:anywhere;background:#4c1220}
+.board b,.board span{display:block}.board b{color:var(--gold)}
+.board .chosen{border-color:#ffe092;background:#671a28}
+.board svg{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
+.center{grid-area:2/2/4/4;align-self:center;text-align:center;background:#390d19;padding:8px;font-size:14px}
+.center strong{color:var(--gold);font-size:18px}
+@media(max-width:900px){
+.portrait{margin:0}.entries{gap:10px}.entry{padding:12px;gap:7px}.entry b{font-size:20px}.entry small{font-size:12px}.entry i{display:none}
+.hours{grid-template-columns:repeat(6,1fr);gap:10px 0}.hours .title{grid-column:1/-1}.hours div:nth-child(2){border:0}.top{padding:26px 4%;min-height:0}.meta{gap:7px;font-size:13px}.meta span+span{padding-left:7px}nav button{padding:0 10px}
+}
+@media(max-width:700px){
+header .wrap{height:62px}.brand{font-size:23px;gap:8px}.brand img,.portrait img{width:38px;height:38px}
+nav{position:fixed;bottom:0;left:0;right:0;height:auto;z-index:4;background:#310a17;border-top:1px solid var(--line);gap:0;padding-bottom:env(safe-area-inset-bottom)}
+nav button{height:58px;flex:1;padding:0;font-size:14px}
+nav button.active:after{top:0}
+main{padding-top:16px}.top{display:block;padding:22px 18px 18px}.label{font-size:11px}.controls{gap:5px;margin:10px 0;justify-content:space-between}.controls .pick{font-size:15px}.controls button{width:34px;height:34px}
+.wheel{position:absolute;width:31%;right:3%;top:92px;z-index:-1}.cloud{width:85%;bottom:36%}
+h1{font-size:clamp(23px,6.4vw,37px);margin:16px 0 8px}.meta{display:grid;gap:1px}.meta span+span{border:0;padding:0}.info{margin-top:12px;font-size:12px;gap:6px}
+.hours{grid-template-columns:repeat(3,1fr);padding:12px 10px 17px;gap:8px 0}.hours div{font-size:12px}.hours b{font-size:14px}.hours div:nth-child(5){border:0}.title{font-size:14px}
+.entries{grid-template-columns:1fr}.entry{gap:16px;padding:8px 16px}.entry svg{width:62px}.entry i{display:block}.entry small{font-size:13px}
+h2{font-size:23px}.row{margin:18px 0 12px}.more{font-size:13px}footer{padding-bottom:90px}
+dialog{padding:14px;border-radius:16px}.read{display:block;text-align:center}.grid button{padding:10px 4px}
+dialog:has(.board){padding:8px;max-height:98dvh;width:99%}.board{min-height:55dvh}.center{font-size:12px;padding:3px}.center strong{font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;transform:none!important}}
+@media(max-width:700px){
+ h1{width:65%;font-size:clamp(21px,6.2vw,37px)}
+ .controls .pick{font-size:clamp(13px,4vw,16px)}
+ .info{background:#480f1c;padding:4px 6px;border-radius:8px}
+ .cloud{opacity:.23}
+ .wheel{top:100px;width:min(31%,158px)}
+ .board{min-height:min(55dvh,calc(98dvh - 202px))}
+ .board button{font-size:clamp(10px,min(2.9vw,1.85dvh),14px)}
+ dialog:has(.board) p{font-size:12px;margin:4px}
+}
+@media(max-height:620px){
+ dialog:has(.board) .row{margin-bottom:5px}
+ .board{min-height:52dvh}
+ .board button{font-size:10px}
+}
+@media(min-width:701px) and (max-width:980px){
+ .meta{max-width:95%}.entry b{font-size:18px}
+ .entry small{font-size:12px}.entry{gap:7px;padding:12px}
+}
+.vip-note,.pay,.landing a{color:var(--gold)}
+.pay{display:block;border:1px solid;padding:12px;border-radius:12px;font-weight:700;text-align:center}
+dialog:has(.board){width:min(940px,100%);max-width:100%;padding:3px;max-height:100dvh;height:100dvh;border-radius:8px;scrollbar-width:none}
+dialog:has(.board)>.row{height:36px;margin:0 2px 3px}
+dialog:has(.board) .close{width:31px;line-height:29px}
+dialog:has(.board) h2{font-size:clamp(15px,4.3vw,22px);display:flex;align-items:center;gap:4px}
+#heading button{padding:5px;font:400 clamp(10px,2.7vw,14px) 'Be Vietnam Pro';color:var(--sub)}
+.board{min-height:calc(100dvh - 50px);gap:2px;margin:0;grid-template-rows:repeat(4,minmax(min-content,auto));align-content:stretch;container-type:inline-size}
+.board .palace{padding:1px;display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;background:linear-gradient(#450e1b,#300812);border-radius:4px;font:400 clamp(10px,2.28cqw,13px)/1.23 Arial,sans-serif;letter-spacing:-.02em;min-width:0;min-height:min-content}
+.board .palace>span,.board .palace>b{flex:none}
+.board .current{outline:2px solid #ffd071;outline-offset:-2px}
+.board .chosen b,.board .palace:hover b{background:var(--gold);color:#390d19}
+.board .can,.rings>span:not(.stage),.board .major,.board .star,.badges,.tabs{display:flex;justify-content:space-between;align-items:center}
+.can{text-align:left;color:var(--sub)}.can span+span{text-align:right;font-weight:700;color:var(--gold)}
+.board .palace b{background:#66182a;font-size:1.16em;padding:1px 0;margin:1px 0}
+.board .badges{justify-content:center;gap:1px;color:#ffe6ab}
+.badges i{border:1px solid #edb467;border-radius:3px;font-style:normal;line-height:1.05;min-width:0}
+.board .major{font-size:clamp(13px,3.2cqw,17px);font-weight:700;color:#ffe7aa;justify-content:center;gap:1px;letter-spacing:-.035em}
+.board em{font-size:.82em;font-style:normal}
+.board .aux{display:grid;grid-template-columns:1fr 1fr;gap:1px;flex:1;align-content:start;margin:3px 0}
+.aux>span{min-width:0}
+.board .star{justify-content:start;gap:1px}
+.board .aux>span+span .star{justify-content:end}
+.board .fit,.board .hoa{white-space:nowrap;min-width:0}
+.cat{color:#b8f7d9}.hung{color:#ffaaa2}
+.hoa{font:700 10px/1.15 Arial,sans-serif;background:#a60921;color:white;padding:0 1px;border:1px solid #ff5260;border-radius:3px}
+.board .hoa{flex:none}
+.board .rings{border-top:1px solid var(--line);padding-top:1px}
+.rings>span:not(.stage)>.fit{max-width:50%}
+.board .stage{color:var(--gold);font-weight:700}
+.board .center{display:flex;align-items:center;justify-content:center;align-self:stretch;font-size:clamp(10px,min(3.14cqw,1.92dvh),16px);line-height:1.48;padding:0;background:#350812;border:1px solid var(--line);border-radius:6px;position:relative;isolation:isolate}
+.board .center strong{display:block;font:700 1.25em/1.4 var(--serif);overflow-wrap:anywhere}
+.board .center hr{width:65%;border:0;border-top:1px solid var(--line);margin:.55em auto}
+.board .center svg{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
+.paper{width:91%;padding:6px 0;background:#380914dc;border-radius:14px}
+.key{font-size:12px;padding:12px 6px}.key b,.expanded b{color:var(--gold)}
+.tabs{gap:3px;padding:4px 0}.tabs button{flex:1;padding:8px 0;font-size:clamp(11px,3.2vw,15px)}
+#reading p{font-size:15px;line-height:1.7}.expanded{font-size:18px}.vip-note button{white-space:normal}
+@media(max-height:760px){
+.board .palace{line-height:1.12}.board .aux{margin:1px 0}.board .palace b{margin:0;padding:0}.board .center{line-height:1.32}
+}
+.board .palace.chosen b{background:#ffda92;color:#370814}
+.board .palace .major em{white-space:nowrap;flex:none}
+.board .palace .compactcan,.board .palace .tinyfoot{display:none}
+.board.compact .palace .can,.board.compact .rings>.stage,.board.compact .rings>span:last-child{display:none}
+.board.compact .palace .compactcan,.board.compact .palace .tinyfoot{display:flex;justify-content:space-between;color:var(--gold)}
+.board.compact .palace{line-height:1.12}.board.compact .aux{margin:1px 0}.board.compact .palace b{margin:0;padding:0}
+.board.tight .palace{line-height:1.07;padding:0}
+.board.tight .aux{margin:0}.board.tight .rings{padding:0}
+.board.tight .palace b{font-size:11px}
+.board.tight .badges i{line-height:1}
+.board .palace .mains{padding:2px 0}
+.board.compact .mains,.board.tight .mains{padding:0}
+.board .palace .aux{flex:1 0 auto}
+.board .palace .major,.board .palace .star{white-space:nowrap}
+.board .palace .star .fit{flex:0 1 auto}
+.board .palace .star .hoa{max-width:45%}
+.board .palace .tinyfoot .fit{min-width:0}
+.board .palace .hung{color:#ffb4aa}
+.board .palace .rings,.board .palace .tinyfoot{background:#300812}
+.board .palace .aux>span{display:flex;flex-direction:column;justify-content:flex-start}
+.board .palace .aux{align-content:stretch}
+.board .palace .aux .star{min-height:1.14em}
+@media(max-height:670px){.board .palace .aux .star{min-height:1.05em}}
+.board .moving{color:#ffdc96;font-style:italic}
+.board.noMoves .moving{display:none}
+.board .palace .aux{align-content:start}
+.board .palace .star{margin-bottom:.12em}
+.board.noMoves .palace .star{margin:0}
+.board .palace .mains{margin-bottom:auto}
+.board .palace .moving:not(:empty){margin:2px 0}
+.board .palace .transit{display:block}
+.board .palace .aux>.star{align-self:start}
+
+
+.board.mini .palace:has(.badges) b{font-size:11px;text-align:center}
+.board.mini .palace .badges{position:static}
+.board.mini .palace .star{line-height:1;min-height:1em}
+.board.mini .palace .rings{line-height:1}
+.board.mini .palace{line-height:1}
+dialog:has(.board.mini)>.row{height:25px;margin:0 2px 1px}
+dialog:has(.board.mini) .close{width:24px;line-height:22px}
+dialog:has(.board.mini) #heading button{padding:3px}
+.board .palace .star .hoa{max-width:none}
+.board .palace .ring .fit{white-space:nowrap}
+
+.board .star:has(.hoa){gap:0}
+.board .star:has(.hoa) .fit{letter-spacing:-.06em}
+.board .star .hoa{padding:0 1px}
+.board .moving{white-space:nowrap;letter-spacing:-.04em}
+.board .can>span+span,.board .compactcan>span+span{color:#ffde9c}
+.card-face{display:block;position:relative;width:min(45%,200px);flex:none;margin:auto;border-radius:10px}
+.card-face img{display:block;width:100%;height:auto}
+@media(prefers-reduced-motion:no-preference){
+ .wheel{filter:none;isolation:isolate}
+ .wheel:before{content:"";position:absolute;inset:3%;border-radius:50%;box-shadow:0 7px 12px #22040980;z-index:-1}
+ .wheel.fx:after{content:"";position:absolute;inset:2%;border-radius:50%;box-shadow:0 0 21px #ffc05480,inset 0 0 12px #ffcf7738;pointer-events:none;animation:aura 5s ease-in-out infinite alternate}
+ .wheel.fx>svg{animation:turn 38s ease-in-out infinite alternate;transform-origin:center}
+ .wheel.fx .glint{position:absolute;width:clamp(6px,1vw,13px);aspect-ratio:1;clip-path:polygon(50% 0,61% 38%,100% 50%,61% 62%,50% 100%,39% 62%,0 50%,39% 38%);background:#ffedb9;animation:twinkle 5s ease-in-out infinite;pointer-events:none}
+ .glint:nth-of-type(1){top:15%;left:5%}
+ .glint:nth-of-type(2){top:35%;right:0;animation-delay:-1.8s;width:7px}
+ .glint:nth-of-type(3){bottom:11%;right:10%;animation-delay:-3.6s;width:9px}
+ .rise{animation:arrive .42s ease-out}
+ button:not(.palace):active,.pay:active{transform:scale(.97)}
+ .entry i{transition:transform .2s ease}
+ @media(hover:hover){.entry:is(:hover,:focus-visible) i{transform:translateX(3px)}.deck button:hover{transform:translateY(-3px)}.portrait:hover{transform:scale(1.05)}}
+ .card-face.fx{animation:flip .54s cubic-bezier(.22,.65,.28,1);transform-style:preserve-3d}
+ .card-face.fx img,.card-face.fx:before,.card-face.fx:after{backface-visibility:hidden}
+ .card-face.fx:before,.card-face.fx:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+ .card-face.fx:before{transform:rotateY(180deg);background:radial-gradient(circle,#ffdb8d 0 4%,#671126 5% 15%,#dfaf60 16% 17%,#60152a 18% 34%,#edbd74 35% 36%,#3a0b19 37%);border:4px double #efc47f}
+ .card-face.fx:after{background:linear-gradient(115deg,transparent 30%,#fff8be85 47%,transparent 61%);opacity:0;animation:shine .56s .28s ease-out}
+ .fx:not(.onscreen),.fx:not(.onscreen):after,.wheel.fx:not(.onscreen)>*,.sleep .fx,.sleep .fx:after,.sleep .wheel.fx>*,body:has(dialog[open]) main .fx,body:has(dialog[open]) .wheel.fx:after,body:has(dialog[open]) .wheel.fx>*{animation-play-state:paused!important}
+ @keyframes turn{from{transform:rotate(0deg)}to{transform:rotate(8deg)}}
+ @keyframes aura{from{opacity:.22}to{opacity:.85}}
+ @keyframes twinkle{0%,60%,100%{opacity:.18;transform:scale(.58)}80%{opacity:1;transform:scale(1)}}
+ @keyframes arrive{from{opacity:.35;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+ @keyframes flip{from{transform:perspective(800px) rotateY(-180deg)}to{transform:perspective(800px) rotateY(0)}}
+ @keyframes shine{0%{opacity:0;transform:translateX(-22%) scaleX(.52)}44%{opacity:.9}100%{opacity:0;transform:translateX(22%) scaleX(.52)}}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.glint{display:none}}
+
+/* 16/12: phu tinh de doc, khong sat/cat mep */
+.board .palace{padding:3px 4px}
+.board .aux{font-size:clamp(10.8px,2.75cqw,12.5px);line-height:1.45;column-gap:5px;margin:4px 0;letter-spacing:-.02em}
+.board .aux .star{min-height:1.3em}
+.board .fit{white-space:nowrap}
+.board .rings,.board .tinyfoot{padding:2px 1px;font-size:clamp(11px,2.8cqw,12.5px)}
+@media(max-width:700px){.board{min-height:min(68dvh,640px)}dialog:has(.board){overflow-y:auto}}
+.board .aux>span+span{padding-left:3px}.board .rings{gap:4px}.board .star{overflow:hidden}
+</style><meta property="og:url" content="https://thien-thu-universe.pages.dev/tu-vi/">
+<meta property="og:title" content="Lập lá số Tử Vi 109 sao | Thiên Thư">
+<style>
+.landing a{text-underline-offset:4px}.landing .brand{text-decoration:none}
+.landing .hero p{margin:14px 0}.landing article{padding:clamp(15px,3vw,32px)}
+.landing h2{color:var(--gold)}.landing h3{font:600 17px 'Be Vietnam Pro';margin-top:20px}
+.landing .links{display:flex;gap:18px;flex-wrap:wrap}.landing .top{padding-block:30px}
+@media(max-width:700px){.landing .wheel{top:14px}.landing h1{min-height:80px}.landing .top{padding-top:18px}.landing .label{font-size:10px}}
+</style></head>
+<body class="landing"><header><div class="wrap"><a class="brand" href="/"><img src="/assets/logo-cong-ty.png" width="48" height="48" alt="">Thiên Thư</a><a href="/">Trang chủ</a></div></header><main class="wrap">
+<section class="hero">
+<svg class="cloud" viewBox="0 0 600 300" fill="none" stroke="#df9a51" aria-hidden="true">
+<defs><path id="yun" d="M0 110H210C250 110 254 58 219 58C191 58 190 92 210 92C223 92 225 74 214 74M30 98H169C130 76 157 30 190 40C216 -19 305 4 299 60C355 31 381 119 320 119H100M70 87H149M82 127H320C390 127 368 31 310 48C300 -12 221 -19 186 30C149 22 115 64 144 88M254 103H320C352 103 339 62 314 76C308 103 338 87 320 84M0 140H350"/></defs>
+<use href="#yun" x="10" y="155"/><use href="#yun" transform="translate(680 18) scale(-.85 .85)"/><use href="#yun" transform="translate(670 170) scale(-.73 .73)"/>
+</svg>
+<div class="top"><div>
+
+<div class="label">Thiên Thư · Tử Vi</div>
+<h1>Lập lá số Tử Vi 109 sao</h1>
+<p>Nhập ngày sinh dương lịch, giờ sinh và giới tính để lập lá số miễn phí. Xem Mệnh, Thân và Cục ở giữa lá số, rồi chọn một trong 12 cung để đọc ý nghĩa từng sao.</p>
+<button class="primary" data-go="tuvi">Lập lá số 109 sao</button>
+<p>VIP · Tổng Quan Tử Vi 1 Năm<br><b>50.000 VNĐ</b> / trọn năm · Mở khóa bằng QR</p>
+</div><div class="wheel" aria-hidden="true"><svg viewBox="-180 -180 360 360" fill="none" stroke="#f0b966"><defs><radialGradient id="glow"><stop stop-color="#c06a39"/><stop offset=".64" stop-color="#782321"/><stop offset="1" stop-color="#460e17"/></radialGradient></defs><circle r="171" fill="url(#glow)"/><circle r="177" stroke-width="0.6"/><circle r="169" stroke-width="2"/><circle r="166" stroke-width="0.6"/><circle r="155" stroke-width="0.6"/><circle r="151" stroke-width="2"/><circle r="120" stroke-width="0.6"/><circle r="117" stroke-width="2"/><circle r="111" stroke-width="0.6"/><circle r="83" stroke-width="0.6"/><circle r="80" stroke-width="2"/><circle r="69" stroke-width="0.6"/><circle r="66" stroke-width="2"/><path transform="rotate(0)" d="M0 -165v9" stroke-width="1.5"/><path transform="rotate(2)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(4)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(6)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(8)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(10)" d="M0 -165v9" stroke-width="1.5"/><path transform="rotate(12)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(14)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(16)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(18)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(20)" d="M0 -165v9" stroke-width="1.5"/><path transform="rotate(22)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(24)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(26)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(28)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(30)" d="M0 -165v9" stroke-width="1.5"/><path transform="rotate(32)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(34)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(36)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(38)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(40)" d="M0 -165v9" stroke-width="1.5"/><path transform="rotate(42)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(44)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(46)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(48)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(50)" d="M0 -165v9" stroke-width="1.5"/><path transform="rotate(52)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(54)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(56)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(58)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(60)" d="M0 -165v9" stroke-width="1.5"/><path transform="rotate(62)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(64)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(66)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(68)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(70)" d="M0 -165v9" stroke-width="1.5"/><path transform="rotate(72)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(74)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(76)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(78)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(80)" d="M0 -165v9" stroke-width="1.5"/><path transform="rotate(82)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(84)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(86)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(88)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(90)" d="M0 -165v9" stroke-width="1.5"/><path transform="rotate(92)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(94)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(96)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(98)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(100)" d="M0 -165v9" stroke-width="1.5"/><path transform="rotate(102)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(104)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(106)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(108)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(110)" d="M0 -165v9" stroke-width="1.5"/><path transform="rotate(112)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(114)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(116)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(118)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(120)" d="M0 -165v9" stroke-width="1.5"/><path transform="rotate(122)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(124)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(126)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(128)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(130)" d="M0 -165v9" stroke-width="1.5"/><path transform="rotate(132)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(134)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(136)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(138)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(140)" d="M0 -165v9" stroke-width="1.5"/><path transform="rotate(142)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(144)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(146)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(148)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(150)" d="M0 -165v9" stroke-width="1.5"/><path transform="rotate(152)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(154)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(156)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(158)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(160)" d="M0 -165v9" stroke-width="1.5"/><path transform="rotate(162)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(164)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(166)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(168)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(170)" d="M0 -165v9" stroke-width="1.5"/><path transform="rotate(172)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(174)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(176)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(178)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(180)" d="M0 -165v9" stroke-width="1.5"/><path transform="rotate(182)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(184)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(186)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(188)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(190)" d="M0 -165v9" stroke-width="1.5"/><path transform="rotate(192)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(194)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(196)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(198)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(200)" d="M0 -165v9" stroke-width="1.5"/><path transform="rotate(202)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(204)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(206)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(208)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(210)" d="M0 -165v9" stroke-width="1.5"/><path transform="rotate(212)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(214)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(216)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(218)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(220)" d="M0 -165v9" stroke-width="1.5"/><path transform="rotate(222)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(224)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(226)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(228)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(230)" d="M0 -165v9" stroke-width="1.5"/><path transform="rotate(232)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(234)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(236)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(238)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(240)" d="M0 -165v9" stroke-width="1.5"/><path transform="rotate(242)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(244)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(246)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(248)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(250)" d="M0 -165v9" stroke-width="1.5"/><path transform="rotate(252)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(254)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(256)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(258)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(260)" d="M0 -165v9" stroke-width="1.5"/><path transform="rotate(262)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(264)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(266)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(268)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(270)" d="M0 -165v9" stroke-width="1.5"/><path transform="rotate(272)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(274)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(276)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(278)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(280)" d="M0 -165v9" stroke-width="1.5"/><path transform="rotate(282)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(284)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(286)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(288)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(290)" d="M0 -165v9" stroke-width="1.5"/><path transform="rotate(292)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(294)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(296)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(298)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(300)" d="M0 -165v9" stroke-width="1.5"/><path transform="rotate(302)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(304)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(306)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(308)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(310)" d="M0 -165v9" stroke-width="1.5"/><path transform="rotate(312)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(314)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(316)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(318)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(320)" d="M0 -165v9" stroke-width="1.5"/><path transform="rotate(322)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(324)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(326)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(328)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(330)" d="M0 -165v9" stroke-width="1.5"/><path transform="rotate(332)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(334)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(336)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(338)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(340)" d="M0 -165v9" stroke-width="1.5"/><path transform="rotate(342)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(344)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(346)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(348)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(350)" d="M0 -165v9" stroke-width="1.5"/><path transform="rotate(352)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(354)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(356)" d="M0 -165v5" stroke-width="0.65"/><path transform="rotate(358)" d="M0 -165v5" stroke-width="0.65"/><g transform="rotate(0)"><path d="M0 -151v31" transform="rotate(15)"/><text y="-130" fill="#ffe4a9" stroke="none" font-size="15" font-weight="600" text-anchor="middle">Ngọ</text><path fill="#ffdf91" d="M0 -180l4 6-4 6-4-6z"/></g><g transform="rotate(30)"><path d="M0 -151v31" transform="rotate(15)"/><text y="-130" fill="#ffe4a9" stroke="none" font-size="15" font-weight="600" text-anchor="middle">Mùi</text><path fill="#ffdf91" d="M0 -180l4 6-4 6-4-6z"/></g><g transform="rotate(60)"><path d="M0 -151v31" transform="rotate(15)"/><text y="-130" fill="#ffe4a9" stroke="none" font-size="15" font-weight="600" text-anchor="middle">Thân</text><path fill="#ffdf91" d="M0 -180l4 6-4 6-4-6z"/></g><g transform="rotate(90)"><path d="M0 -151v31" transform="rotate(15)"/><text y="-130" fill="#ffe4a9" stroke="none" font-size="15" font-weight="600" text-anchor="middle">Dậu</text><path fill="#ffdf91" d="M0 -180l4 6-4 6-4-6z"/></g><g transform="rotate(120)"><path d="M0 -151v31" transform="rotate(15)"/><text y="-130" fill="#ffe4a9" stroke="none" font-size="15" font-weight="600" text-anchor="middle">Tuất</text><path fill="#ffdf91" d="M0 -180l4 6-4 6-4-6z"/></g><g transform="rotate(150)"><path d="M0 -151v31" transform="rotate(15)"/><text y="-130" fill="#ffe4a9" stroke="none" font-size="15" font-weight="600" text-anchor="middle">Hợi</text><path fill="#ffdf91" d="M0 -180l4 6-4 6-4-6z"/></g><g transform="rotate(180)"><path d="M0 -151v31" transform="rotate(15)"/><text y="-130" fill="#ffe4a9" stroke="none" font-size="15" font-weight="600" text-anchor="middle">Tý</text><path fill="#ffdf91" d="M0 -180l4 6-4 6-4-6z"/></g><g transform="rotate(210)"><path d="M0 -151v31" transform="rotate(15)"/><text y="-130" fill="#ffe4a9" stroke="none" font-size="15" font-weight="600" text-anchor="middle">Sửu</text><path fill="#ffdf91" d="M0 -180l4 6-4 6-4-6z"/></g><g transform="rotate(240)"><path d="M0 -151v31" transform="rotate(15)"/><text y="-130" fill="#ffe4a9" stroke="none" font-size="15" font-weight="600" text-anchor="middle">Dần</text><path fill="#ffdf91" d="M0 -180l4 6-4 6-4-6z"/></g><g transform="rotate(270)"><path d="M0 -151v31" transform="rotate(15)"/><text y="-130" fill="#ffe4a9" stroke="none" font-size="15" font-weight="600" text-anchor="middle">Mão</text><path fill="#ffdf91" d="M0 -180l4 6-4 6-4-6z"/></g><g transform="rotate(300)"><path d="M0 -151v31" transform="rotate(15)"/><text y="-130" fill="#ffe4a9" stroke="none" font-size="15" font-weight="600" text-anchor="middle">Thìn</text><path fill="#ffdf91" d="M0 -180l4 6-4 6-4-6z"/></g><g transform="rotate(330)"><path d="M0 -151v31" transform="rotate(15)"/><text y="-130" fill="#ffe4a9" stroke="none" font-size="15" font-weight="600" text-anchor="middle">Tỵ</text><path fill="#ffdf91" d="M0 -180l4 6-4 6-4-6z"/></g><g transform="rotate(0)"><path d="M0 -114V-81" transform="rotate(22.5)"/><path d="M-16 -105h32" stroke-width="5" stroke="#ffe4a9"/><path d="M-16 -97h32" stroke-width="5" stroke="#ffe4a9"/><path d="M-16 -89h32" stroke-width="5" stroke="#ffe4a9"/></g><g transform="rotate(45)"><path d="M0 -114V-81" transform="rotate(22.5)"/><path d="M-16 -105h32" stroke-width="5" stroke="#ffe4a9"/><path d="M-16 -97h32" stroke-width="5" stroke="#ffe4a9"/><path d="M-16 -89h13m6 0h13" stroke-width="5" stroke="#ffe4a9"/></g><g transform="rotate(90)"><path d="M0 -114V-81" transform="rotate(22.5)"/><path d="M-16 -105h32" stroke-width="5" stroke="#ffe4a9"/><path d="M-16 -97h13m6 0h13" stroke-width="5" stroke="#ffe4a9"/><path d="M-16 -89h32" stroke-width="5" stroke="#ffe4a9"/></g><g transform="rotate(135)"><path d="M0 -114V-81" transform="rotate(22.5)"/><path d="M-16 -105h32" stroke-width="5" stroke="#ffe4a9"/><path d="M-16 -97h13m6 0h13" stroke-width="5" stroke="#ffe4a9"/><path d="M-16 -89h13m6 0h13" stroke-width="5" stroke="#ffe4a9"/></g><g transform="rotate(180)"><path d="M0 -114V-81" transform="rotate(22.5)"/><path d="M-16 -105h13m6 0h13" stroke-width="5" stroke="#ffe4a9"/><path d="M-16 -97h13m6 0h13" stroke-width="5" stroke="#ffe4a9"/><path d="M-16 -89h13m6 0h13" stroke-width="5" stroke="#ffe4a9"/></g><g transform="rotate(225)"><path d="M0 -114V-81" transform="rotate(22.5)"/><path d="M-16 -105h13m6 0h13" stroke-width="5" stroke="#ffe4a9"/><path d="M-16 -97h13m6 0h13" stroke-width="5" stroke="#ffe4a9"/><path d="M-16 -89h32" stroke-width="5" stroke="#ffe4a9"/></g><g transform="rotate(270)"><path d="M0 -114V-81" transform="rotate(22.5)"/><path d="M-16 -105h13m6 0h13" stroke-width="5" stroke="#ffe4a9"/><path d="M-16 -97h32" stroke-width="5" stroke="#ffe4a9"/><path d="M-16 -89h13m6 0h13" stroke-width="5" stroke="#ffe4a9"/></g><g transform="rotate(315)"><path d="M0 -114V-81" transform="rotate(22.5)"/><path d="M-16 -105h13m6 0h13" stroke-width="5" stroke="#ffe4a9"/><path d="M-16 -97h32" stroke-width="5" stroke="#ffe4a9"/><path d="M-16 -89h32" stroke-width="5" stroke="#ffe4a9"/></g><path d="M-4 -70L0 -79 4 -70" transform="rotate(0.0)"/><path d="M-4 -70L0 -79 4 -70" transform="rotate(7.5)"/><path d="M-4 -70L0 -79 4 -70" transform="rotate(15.0)"/><path d="M-4 -70L0 -79 4 -70" transform="rotate(22.5)"/><path d="M-4 -70L0 -79 4 -70" transform="rotate(30.0)"/><path d="M-4 -70L0 -79 4 -70" transform="rotate(37.5)"/><path d="M-4 -70L0 -79 4 -70" transform="rotate(45.0)"/><path d="M-4 -70L0 -79 4 -70" transform="rotate(52.5)"/><path d="M-4 -70L0 -79 4 -70" transform="rotate(60.0)"/><path d="M-4 -70L0 -79 4 -70" transform="rotate(67.5)"/><path d="M-4 -70L0 -79 4 -70" transform="rotate(75.0)"/><path d="M-4 -70L0 -79 4 -70" transform="rotate(82.5)"/><path d="M-4 -70L0 -79 4 -70" transform="rotate(90.0)"/><path d="M-4 -70L0 -79 4 -70" transform="rotate(97.5)"/><path d="M-4 -70L0 -79 4 -70" transform="rotate(105.0)"/><path d="M-4 -70L0 -79 4 -70" transform="rotate(112.5)"/><path d="M-4 -70L0 -79 4 -70" transform="rotate(120.0)"/><path d="M-4 -70L0 -79 4 -70" transform="rotate(127.5)"/><path d="M-4 -70L0 -79 4 -70" transform="rotate(135.0)"/><path d="M-4 -70L0 -79 4 -70" transform="rotate(142.5)"/><path d="M-4 -70L0 -79 4 -70" transform="rotate(150.0)"/><path d="M-4 -70L0 -79 4 -70" transform="rotate(157.5)"/><path d="M-4 -70L0 -79 4 -70" transform="rotate(165.0)"/><path d="M-4 -70L0 -79 4 -70" transform="rotate(172.5)"/><path d="M-4 -70L0 -79 4 -70" transform="rotate(180.0)"/><path d="M-4 -70L0 -79 4 -70" transform="rotate(187.5)"/><path d="M-4 -70L0 -79 4 -70" transform="rotate(195.0)"/><path d="M-4 -70L0 -79 4 -70" transform="rotate(202.5)"/><path d="M-4 -70L0 -79 4 -70" transform="rotate(210.0)"/><path d="M-4 -70L0 -79 4 -70" transform="rotate(217.5)"/><path d="M-4 -70L0 -79 4 -70" transform="rotate(225.0)"/><path d="M-4 -70L0 -79 4 -70" transform="rotate(232.5)"/><path d="M-4 -70L0 -79 4 -70" transform="rotate(240.0)"/><path d="M-4 -70L0 -79 4 -70" transform="rotate(247.5)"/><path d="M-4 -70L0 -79 4 -70" transform="rotate(255.0)"/><path d="M-4 -70L0 -79 4 -70" transform="rotate(262.5)"/><path d="M-4 -70L0 -79 4 -70" transform="rotate(270.0)"/><path d="M-4 -70L0 -79 4 -70" transform="rotate(277.5)"/><path d="M-4 -70L0 -79 4 -70" transform="rotate(285.0)"/><path d="M-4 -70L0 -79 4 -70" transform="rotate(292.5)"/><path d="M-4 -70L0 -79 4 -70" transform="rotate(300.0)"/><path d="M-4 -70L0 -79 4 -70" transform="rotate(307.5)"/><path d="M-4 -70L0 -79 4 -70" transform="rotate(315.0)"/><path d="M-4 -70L0 -79 4 -70" transform="rotate(322.5)"/><path d="M-4 -70L0 -79 4 -70" transform="rotate(330.0)"/><path d="M-4 -70L0 -79 4 -70" transform="rotate(337.5)"/><path d="M-4 -70L0 -79 4 -70" transform="rotate(345.0)"/><path d="M-4 -70L0 -79 4 -70" transform="rotate(352.5)"/></svg><img src="/assets/am-duong.webp" width="140" height="140" alt=""></div></div>
+</section>
+<article><h2>Câu hỏi thường gặp</h2>
+<h3>Nếu chỉ nhớ khoảng giờ sinh thì chọn thế nào?</h3>
+<p>Mỗi giờ địa chi ứng với hai giờ đồng hồ. Chẳng hạn, giờ Mão kéo dài từ 05:00 đến trước 07:00. Nếu sinh gần ranh giới hai giờ, hãy so sánh cả hai lá số.</p>
+<h3>Các ký hiệu bên cạnh chính tinh có nghĩa gì?</h3>
+<p>M là miếu địa, V là vượng địa, Đ là đắc địa, B là bình hòa và H là hãm địa. ĐH ghi khoảng tuổi của đại hạn ở từng cung.</p>
+<h3>Làm sao để xem đủ 109 sao trên điện thoại?</h3>
+<p>Bảng chính hiển thị chính tinh và các phụ tinh nổi bật. Chạm tên cung để xem toàn bộ sao của cung đó, sau đó chọn “Lá số” để quay lại.</p>
+<h3>Lập lá số có mất phí không?</h3>
+<p>Lá số 109 sao miễn phí. Gói VIP Tổng Quan Tử Vi 1 Năm có giá 50.000 VNĐ, gồm luận giải 12 tháng âm lịch. Chỉ chọn mở khóa bằng QR nếu bạn muốn mua gói này.</p></article>
+<article class="links"><a href="/">Lịch âm hôm nay</a><a href="/tu-vi-2027/">Tử Vi 2027</a><a href="/tu-vi-2027-theo-tuoi/">Tử Vi 2027 theo tuổi</a></article>
+</main><footer class="wrap">Thiên Thư &nbsp; · &nbsp; Giờ Việt Nam (UTC+7) &nbsp; · &nbsp; Nội dung mang tính tham khảo</footer>
+<dialog aria-labelledby="heading"><div class="row"><h2 id="heading"></h2><button class="close" aria-label="Đóng" data-go="close">×</button></div><div id="view"></div></dialog>
+<script>
+'use strict';
+function mod12(n) {
+  return ((n % 12) + 12) % 12;
+}
+
+function removeDiacritics(str) {
+  if (!str) return '';
+  return String(str)
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd')
+    .replace(/Đ/g, 'D')
+    .toLowerCase()
+    .trim();
+}
+
+function escapeHtml(str) {
+  if (str === null || str === undefined) return '';
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function pad2(n) {
+  return String(n).padStart(2, '0');
+}
+
+function formatDateISO(date) {
+  return `${date.getFullYear()}-${pad2(date.getMonth() + 1)}-${pad2(date.getDate())}`;
+}
+
+function formatDateVN(dd, mm, yy) {
+  return `${pad2(dd)}/${pad2(mm)}/${yy}`;
+}
+
+function parseISODate(iso) {
+  if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
+  const [y, m, d] = iso.split('-').map(Number);
+  return { day: d, month: m, year: y };
+}
+
+function getTodayLocal() {
+  const now = new Date();
+  return {
+    day: now.getDate(),
+    month: now.getMonth() + 1,
+    year: now.getFullYear(),
+    weekday: now.getDay(),
+    iso: formatDateISO(now),
+  };
+}
+
+// ===== Custom date entry (day / month / year) — v3.9.0 fix =====
+// Replaces native <input type="date"> in the live-updating views (Lịch Âm,
+// Ngày Tốt). The native control has browser quirks this site cannot work
+// around: picker clicks are lost when the view re-renders on change, the
+// re-render destroys the input so focus is lost after each edit, and segment
+// typing misfires (year typed digit-by-digit becomes 0002, a leading 0 in
+// the month clears the whole value, 2-digit days like 29 cannot be typed).
+// Plain number/select fields accept full typed values (2027, 01, 29) and the
+// value is committed to state synchronously, so a re-render can never lose it.
+const WEEKDAY_VN = [
+  'Chủ Nhật',
+  'Thứ Hai',
+  'Thứ Ba',
+  'Thứ Tư',
+  'Thứ Năm',
+  'Thứ Sáu',
+  'Thứ Bảy',
+];
+
+// Deterministic PRNG (Mulberry32) for daily readings
+function seededRandom(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function hashString(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+// ===== lunar.js =====
+// Thiên Thư v3.0 — Vietnamese Astronomical Lunar Calendar & Can Chi Engine
+// Based on Ho Ngoc Duc's classical GMT+7 astronomical algorithms (1900–2100)
+
+const THIEN_CAN = [
+  'Giáp', 'Ất', 'Bính', 'Đinh', 'Mậu', 'Kỷ', 'Canh', 'Tân', 'Nhâm', 'Quý'
+];
+
+const DIA_CHI = [
+  'Tý', 'Sửu', 'Dần', 'Mão', 'Thìn', 'Tỵ', 'Ngọ', 'Mùi', 'Thân', 'Dậu', 'Tuất', 'Hợi'
+];
+
+const CON_GIAP = [
+  'Chuột (Tý)', 'Trâu (Sửu)', 'Hổ (Dần)', 'Mèo (Mão)', 'Rồng (Thìn)', 'Rắn (Tỵ)',
+  'Ngựa (Ngọ)', 'Dê (Mùi)', 'Khỉ (Thân)', 'Gà (Dậu)', 'Chó (Tuất)', 'Heo (Hợi)'
+];
+
+const CANH_GIO = [
+  { idx: 0, chi: 'Tý', range: '23:00 – 01:00', label: 'Giờ Tý (23:00 – 01:00)' },
+  { idx: 1, chi: 'Sửu', range: '01:00 – 03:00', label: 'Giờ Sửu (01:00 – 03:00)' },
+  { idx: 2, chi: 'Dần', range: '03:00 – 05:00', label: 'Giờ Dần (03:00 – 05:00)' },
+  { idx: 3, chi: 'Mão', range: '05:00 – 07:00', label: 'Giờ Mão (05:00 – 07:00)' },
+  { idx: 4, chi: 'Thìn', range: '07:00 – 09:00', label: 'Giờ Thìn (07:00 – 09:00)' },
+  { idx: 5, chi: 'Tỵ', range: '09:00 – 11:00', label: 'Giờ Tỵ (09:00 – 11:00)' },
+  { idx: 6, chi: 'Ngọ', range: '11:00 – 13:00', label: 'Giờ Ngọ (11:00 – 13:00)' },
+  { idx: 7, chi: 'Mùi', range: '13:00 – 15:00', label: 'Giờ Mùi (13:00 – 15:00)' },
+  { idx: 8, chi: 'Thân', range: '15:00 – 17:00', label: 'Giờ Thân (15:00 – 17:00)' },
+  { idx: 9, chi: 'Dậu', range: '17:00 – 19:00', label: 'Giờ Dậu (17:00 – 19:00)' },
+  { idx: 10, chi: 'Tuất', range: '19:00 – 21:00', label: 'Giờ Tuất (19:00 – 21:00)' },
+  { idx: 11, chi: 'Hợi', range: '21:00 – 23:00', label: 'Giờ Hợi (21:00 – 23:00)' },
+];
+
+
+// ===== Giờ mặt trời thật (hiệu chỉnh theo nơi sinh) =====
+// Nguồn kinh độ tỉnh lỵ: Wikipedia tiếng Việt / tiếng Anh (tọa độ tỉnh lỵ),
+// Wikidata (P625) và OpenStreetMap/Nominatim cho 3 tỉnh lỵ chưa có tọa độ trên
+// Wikipedia (Bắc Kạn, Sóc Trăng, Tuy Hòa — điểm trong thành phố). Kinh tuyến chuẩn
+// của giờ Việt Nam (UTC+7): 105°Đ.
+// Công thức (theo các nguồn Tử Vi Việt — mimi.com.vn, tamlinhso.com, phantichtuvi.com;
+// đối chiếu thiên văn NOAA): giờ mặt trời thật = giờ đồng hồ + 4×(kinh độ − 105)
+// + phương trình thời gian (EoT, xấp xỉ Cooper, sai số ~±1 phút).
+// Lưu ý trường phái: lịch vạn niên truyền thống (vd. Gwiraedang) chỉ hiệu chỉnh kinh độ,
+// KHÔNG cộng EoT — Thiên Thư cộng cả hai và hiển thị tách riêng từng thành phần để minh bạch.
+const VIETNAM_STD_MERIDIAN = 105; // kinh tuyến chuẩn UTC+7
+
+// Bảng 63 tỉnh/thành (trước sáp nhập 2025 — tên nơi sinh người dùng vẫn dùng) → kinh độ tỉnh lỵ.
+const BIRTHPLACE_TABLE = [
+  { code: 'an-giang', province: 'An Giang', capital: 'Long Xuyên', lon: 105.40 },
+  { code: 'ba-ria-vung-tau', province: 'Bà Rịa–Vũng Tàu', capital: 'Bà Rịa', lon: 107.18 },
+  { code: 'bac-lieu', province: 'Bạc Liêu', capital: 'Bạc Liêu', lon: 105.75 },
+  { code: 'bac-giang', province: 'Bắc Giang', capital: 'Bắc Giang', lon: 106.23 },
+  { code: 'bac-kan', province: 'Bắc Kạn', capital: 'Bắc Kạn', lon: 105.84 },
+  { code: 'bac-ninh', province: 'Bắc Ninh', capital: 'Bắc Ninh', lon: 106.17 },
+  { code: 'ben-tre', province: 'Bến Tre', capital: 'Bến Tre', lon: 106.35 },
+  { code: 'binh-dinh', province: 'Bình Định', capital: 'Quy Nhơn', lon: 109.23 },
+  { code: 'binh-duong', province: 'Bình Dương', capital: 'Thủ Dầu Một', lon: 106.65 },
+  { code: 'binh-phuoc', province: 'Bình Phước', capital: 'Đồng Xoài', lon: 106.86 },
+  { code: 'binh-thuan', province: 'Bình Thuận', capital: 'Phan Thiết', lon: 108.10 },
+  { code: 'ca-mau', province: 'Cà Mau', capital: 'Cà Mau', lon: 105.15 },
+  { code: 'cao-bang', province: 'Cao Bằng', capital: 'Cao Bằng', lon: 106.26 },
+  { code: 'can-tho', province: 'Cần Thơ', capital: 'Cần Thơ', lon: 105.78 },
+  { code: 'da-nang', province: 'Đà Nẵng', capital: 'Đà Nẵng', lon: 108.21 },
+  { code: 'dak-lak', province: 'Đắk Lắk', capital: 'Buôn Ma Thuột', lon: 108.05 },
+  { code: 'dak-nong', province: 'Đắk Nông', capital: 'Gia Nghĩa', lon: 107.68 },
+  { code: 'dien-bien', province: 'Điện Biên', capital: 'Điện Biên Phủ', lon: 103.02 },
+  { code: 'dong-nai', province: 'Đồng Nai', capital: 'Biên Hòa', lon: 106.81 },
+  { code: 'dong-thap', province: 'Đồng Tháp', capital: 'Cao Lãnh', lon: 105.64 },
+  { code: 'gia-lai', province: 'Gia Lai', capital: 'Pleiku', lon: 108.00 },
+  { code: 'ha-giang', province: 'Hà Giang', capital: 'Hà Giang', lon: 104.98 },
+  { code: 'ha-nam', province: 'Hà Nam', capital: 'Phủ Lý', lon: 105.91 },
+  { code: 'ha-noi', province: 'Hà Nội', capital: 'Hà Nội', lon: 105.85 },
+  { code: 'ha-tinh', province: 'Hà Tĩnh', capital: 'Hà Tĩnh', lon: 105.90 },
+  { code: 'hai-duong', province: 'Hải Dương', capital: 'Hải Dương', lon: 106.34 },
+  { code: 'hai-phong', province: 'Hải Phòng', capital: 'Hải Phòng', lon: 106.68 },
+  { code: 'hau-giang', province: 'Hậu Giang', capital: 'Vị Thanh', lon: 105.41 },
+  { code: 'hoa-binh', province: 'Hòa Bình', capital: 'Hòa Bình', lon: 105.34 },
+  { code: 'hung-yen', province: 'Hưng Yên', capital: 'Hưng Yên', lon: 106.02 },
+  { code: 'khanh-hoa', province: 'Khánh Hòa', capital: 'Nha Trang', lon: 109.19 },
+  { code: 'kien-giang', province: 'Kiên Giang', capital: 'Rạch Giá', lon: 105.09 },
+  { code: 'kon-tum', province: 'Kon Tum', capital: 'Kon Tum', lon: 108.01 },
+  { code: 'lai-chau', province: 'Lai Châu', capital: 'Lai Châu', lon: 103.27 },
+  { code: 'lam-dong', province: 'Lâm Đồng', capital: 'Đà Lạt', lon: 108.44 },
+  { code: 'lang-son', province: 'Lạng Sơn', capital: 'Lạng Sơn', lon: 106.76 },
+  { code: 'lao-cai', province: 'Lào Cai', capital: 'Lào Cai', lon: 104.16 },
+  { code: 'long-an', province: 'Long An', capital: 'Tân An', lon: 106.22 },
+  { code: 'nam-dinh', province: 'Nam Định', capital: 'Nam Định', lon: 106.17 },
+  { code: 'nghe-an', province: 'Nghệ An', capital: 'Vinh', lon: 105.67 },
+  { code: 'ninh-binh', province: 'Ninh Bình', capital: 'Ninh Bình', lon: 105.97 },
+  { code: 'ninh-thuan', province: 'Ninh Thuận', capital: 'Phan Rang–Tháp Chàm', lon: 108.99 },
+  { code: 'phu-tho', province: 'Phú Thọ', capital: 'Việt Trì', lon: 105.43 },
+  { code: 'phu-yen', province: 'Phú Yên', capital: 'Tuy Hòa', lon: 109.32 },
+  { code: 'quang-binh', province: 'Quảng Bình', capital: 'Đồng Hới', lon: 106.61 },
+  { code: 'quang-nam', province: 'Quảng Nam', capital: 'Tam Kỳ', lon: 108.48 },
+  { code: 'quang-ngai', province: 'Quảng Ngãi', capital: 'Quảng Ngãi', lon: 108.80 },
+  { code: 'quang-ninh', province: 'Quảng Ninh', capital: 'Hạ Long', lon: 107.11 },
+  { code: 'quang-tri', province: 'Quảng Trị', capital: 'Đông Hà', lon: 107.09 },
+  { code: 'soc-trang', province: 'Sóc Trăng', capital: 'Sóc Trăng', lon: 105.97 },
+  { code: 'son-la', province: 'Sơn La', capital: 'Sơn La', lon: 103.91 },
+  { code: 'tay-ninh', province: 'Tây Ninh', capital: 'Tây Ninh', lon: 106.12 },
+  { code: 'thai-binh', province: 'Thái Bình', capital: 'Thái Bình', lon: 106.32 },
+  { code: 'thai-nguyen', province: 'Thái Nguyên', capital: 'Thái Nguyên', lon: 105.88 },
+  { code: 'thanh-hoa', province: 'Thanh Hóa', capital: 'Thanh Hóa', lon: 105.79 },
+  { code: 'thua-thien-hue', province: 'Thừa Thiên Huế', capital: 'Huế', lon: 107.59 },
+  { code: 'tien-giang', province: 'Tiền Giang', capital: 'Mỹ Tho', lon: 106.36 },
+  { code: 'tp-ho-chi-minh', province: 'TP. Hồ Chí Minh', capital: 'TP. Hồ Chí Minh', lon: 106.70 },
+  { code: 'tra-vinh', province: 'Trà Vinh', capital: 'Trà Vinh', lon: 106.34 },
+  { code: 'tuyen-quang', province: 'Tuyên Quang', capital: 'Tuyên Quang', lon: 105.22 },
+  { code: 'vinh-long', province: 'Vĩnh Long', capital: 'Vĩnh Long', lon: 105.96 },
+  { code: 'vinh-phuc', province: 'Vĩnh Phúc', capital: 'Vĩnh Yên', lon: 105.60 },
+  { code: 'yen-bai', province: 'Yên Bái', capital: 'Yên Bái', lon: 104.87 }
+];
+
+const BIRTHPLACE_BY_CODE = Object.fromEntries(BIRTHPLACE_TABLE.map((p) => [p.code, p]));
+
+function dayOfYearUTC(y, m, d) {
+  return Math.floor((Date.UTC(y, m - 1, d) - Date.UTC(y, 0, 1)) / 86400000) + 1;
+}
+
+// Phương trình thời gian, xấp xỉ Cooper: B = 360/365 × (N − 81);
+// EoT(phút) = 9,87·sin(2B) − 7,53·cos(B) − 1,5·sin(B). Dao động khoảng −14…+16 phút/năm
+// (cực tiểu giữa tháng 2, cực đại đầu tháng 11, ~0 giữa tháng 4 / giữa tháng 6).
+function equationOfTimeMinutes(year, month, day) {
+  const n = dayOfYearUTC(year, month, day);
+  const b = ((360 / 365) * (n - 81) * Math.PI) / 180;
+  return 9.87 * Math.sin(2 * b) - 7.53 * Math.cos(b) - 1.5 * Math.sin(b);
+}
+
+// Chi giờ (0=Tý … 11=Hợi) từ số phút trong ngày. Tý = 23:00–01:00.
+function chiIdxFromMinutes(min) {
+  const m = (((min + 60) % 1440) + 1440) % 1440;
+  return Math.floor(m / 120);
+}
+
+function parseClockTime(str) {
+  const m = /^(\d{1,2}):(\d{2})$/.exec(String(str || '').trim());
+  if (!m) return null;
+  const hh = Number(m[1]);
+  const mm = Number(m[2]);
+  if (hh < 0 || hh > 23 || mm < 0 || mm > 59) return null;
+  return hh * 60 + mm;
+}
+
+function formatClockMinutes(min) {
+  const m = (((Math.round(min) % 1440) + 1440) % 1440);
+  return `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+}
+
+// Định dạng phút có dấu, 1 chữ số thập phân, vd. +16,8′ / −8′.
+function fmtSignedMinutes(v) {
+  const r = Math.round(v * 10) / 10;
+  return `${r > 0 ? '+' : ''}${String(r).replace('.', ',')}′`;
+}
+
+// Tính giờ mặt trời thật. totalMinutes làm tròn phút nguyên TRƯỚC khi suy chi giờ
+// để số phút hiển thị và chi giờ luôn khớp nhau.
+function computeSolarCorrection({ clockMinutes, lon, solar }) {
+  const lonMinutes = 4 * (lon - VIETNAM_STD_MERIDIAN);
+  const eotMinutes = equationOfTimeMinutes(solar.year, solar.month, solar.day);
+  const totalMinutes = Math.round(lonMinutes + eotMinutes);
+  const solarMinutes = (((clockMinutes + totalMinutes) % 1440) + 1440) % 1440;
+  const solarChiIdx = chiIdxFromMinutes(solarMinutes);
+  return {
+    lonMinutes,
+    eotMinutes,
+    totalMinutes,
+    solarMinutes,
+    solarChiIdx,
+    solarChiLabel: CANH_GIO[solarChiIdx].label,
+  };
+}
+
+const NGU_HANH_LIST = ['Kim', 'Mộc', 'Thủy', 'Hỏa', 'Thổ'];
+
+const NGU_HANH_COLORS = {
+  Kim: { label: 'Kim', colors: 'Trắng, Bạc, Xám ánh kim, Vàng nhạt', numbers: [6, 7, 16, 27] },
+  Mộc: { label: 'Mộc', colors: 'Xanh lá, Xanh ngọc, Xanh rêu', numbers: [3, 4, 13, 24] },
+  Thủy: { label: 'Thủy', colors: 'Đen, Xanh lam trầm, Xanh nước biển', numbers: [1, 6, 11, 26] },
+  Hỏa: { label: 'Hỏa', colors: 'Đỏ son, Hồng đào, Cam đất, Tím trầm', numbers: [2, 7, 12, 29] },
+  Thổ: { label: 'Thổ', colors: 'Vàng đất, Nâu ấm, Kem trầm', numbers: [5, 8, 15, 28] },
+};
+
+// 30 Nap Am pairs covering all 60 Hoa Giap (index = Math.floor(sexagenaryIndex / 2))
+const NAP_AM_30 = [
+  { name: 'Hải Trung Kim', hanh: 'Kim', meaning: 'Vàng trong biển — nội lực sâu sắc, kín đáo, bền bỉ.' },
+  { name: 'Lư Trung Hỏa', hanh: 'Hỏa', meaning: 'Lửa trong lò — nhiệt huyết ổn định, rèn giũa càng sáng.' },
+  { name: 'Đại Lâm Mộc', hanh: 'Mộc', meaning: 'Cây rừng lớn — bao dung, vươn cao, cần nền tảng vững.' },
+  { name: 'Lộ Bàng Thổ', hanh: 'Thổ', meaning: 'Đất ven đường — thực tế, kết nối nhiều mối quan hệ.' },
+  { name: 'Kiếm Phong Kim', hanh: 'Kim', meaning: 'Vàng mũi kiếm — sắc bén, quyết đoán, trọng công minh.' },
+  { name: 'Sơn Đầu Hỏa', hanh: 'Hỏa', meaning: 'Lửa trên núi — nổi bật, sáng tạo, dễ truyền cảm hứng.' },
+  { name: 'Giản Hạ Thủy', hanh: 'Thủy', meaning: 'Nước khe suối — tinh tế, linh hoạt, bền bỉ chảy xa.' },
+  { name: 'Thành Đầu Thổ', hanh: 'Thổ', meaning: 'Đất đầu thành — kiên định, bảo vệ nguyên tắc và gia đình.' },
+  { name: 'Bạch Lạp Kim', hanh: 'Kim', meaning: 'Vàng chân đèn — cần tôi luyện để tỏa sáng đúng lúc.' },
+  { name: 'Dương Liễu Mộc', hanh: 'Mộc', meaning: 'Gỗ cây dương liễu — mềm dẻo, khéo léo, giàu cảm xúc.' },
+  { name: 'Tuyền Trung Thủy', hanh: 'Thủy', meaning: 'Nước trong suối — trong trẻo, trí tuệ sâu, biết lắng nghe.' },
+  { name: 'Ốc Thượng Thổ', hanh: 'Thổ', meaning: 'Đất nóc nhà — che chở, có trật tự, trọng chữ tín.' },
+  { name: 'Tích Lịch Hỏa', hanh: 'Hỏa', meaning: 'Lửa sấm sét — năng lượng mạnh, hành động nhanh và rõ ràng.' },
+  { name: 'Tùng Bách Mộc', hanh: 'Mộc', meaning: 'Gỗ tùng bách — ngay thẳng, bền chí vượt qua thử thách.' },
+  { name: 'Trường Lưu Thủy', hanh: 'Thủy', meaning: 'Nước chảy dài — tầm nhìn xa, năng động, thích đổi mới.' },
+  { name: 'Sa Trung Kim', hanh: 'Kim', meaning: 'Vàng trong cát — ẩn giấu giá trị, càng thử thách càng quý.' },
+  { name: 'Sơn Hạ Hỏa', hanh: 'Hỏa', meaning: 'Lửa dưới chân núi — ấm áp, tinh tế, giàu tình nghĩa.' },
+  { name: 'Bình Địa Mộc', hanh: 'Mộc', meaning: 'Cây đồng bằng — hài hòa, dễ gần, phát triển đều đặn.' },
+  { name: 'Bích Thượng Thổ', hanh: 'Thổ', meaning: 'Đất trên vách — cẩn trọng, tỉ mỉ, có trách nhiệm cao.' },
+  { name: 'Kim Bạch Kim', hanh: 'Kim', meaning: 'Vàng pha bạc — tinh gọn, thanh lịch, coi trọng danh dự.' },
+  { name: 'Phúc Đăng Hỏa', hanh: 'Hỏa', meaning: 'Lửa đèn nhỏ — soi sáng âm thầm, giàu lòng trắc ẩn.' },
+  { name: 'Thiên Hà Thủy', hanh: 'Thủy', meaning: 'Nước sông Ngân — rộng mở, giàu lý tưởng, tinh tế.' },
+  { name: 'Đại Trạch Thổ', hanh: 'Thổ', meaning: 'Đất nền nhà lớn — điềm đạm, bao dung, tích lũy bền vững.' },
+  { name: 'Thoa Xuyến Kim', hanh: 'Kim', meaning: 'Vàng trang sức — duyên dáng, thẩm mỹ cao, khéo ứng xử.' },
+  { name: 'Tang Đố Mộc', hanh: 'Mộc', meaning: 'Gỗ cây dâu — cần mẫn, biết thích nghi và chuyển hóa.' },
+  { name: 'Đại Khê Thủy', hanh: 'Thủy', meaning: 'Nước khe lớn — sôi nổi, giàu chí tiến thủ, phóng khoáng.' },
+  { name: 'Sa Trung Thổ', hanh: 'Thổ', meaning: 'Đất pha cát — linh hoạt, hòa nhập nhanh, trọng tự do.' },
+  { name: 'Thiên Thượng Hỏa', hanh: 'Hỏa', meaning: 'Lửa trên trời — quang minh, hào sảng, có khí chất dẫn dắt.' },
+  { name: 'Thạch Lựu Mộc', hanh: 'Mộc', meaning: 'Gỗ thạch lựu — kiên cường, bền gốc, sức sống dẻo dai.' },
+  { name: 'Đại Hải Thủy', hanh: 'Thủy', meaning: 'Nước biển lớn — rộng lượng, sâu sắc, tầm vóc bao quát.' },
+];
+
+const HOA_GIAP_60 = Array.from({ length: 60 }, (_, idx) => {
+  const canIdx = idx % 10;
+  const chiIdx = idx % 12;
+  const napAm = NAP_AM_30[Math.floor(idx / 2)];
+  return {
+    index: idx,
+    canIdx,
+    chiIdx,
+    can: THIEN_CAN[canIdx],
+    chi: DIA_CHI[chiIdx],
+    name: `${THIEN_CAN[canIdx]} ${DIA_CHI[chiIdx]}`,
+    napAm: napAm.name,
+    hanh: napAm.hanh,
+    meaning: napAm.meaning,
+  };
+});
+
+function getHoaGiap(canIdx, chiIdx) {
+  const c = ((canIdx % 10) + 10) % 10;
+  const z = ((chiIdx % 12) + 12) % 12;
+  const found = HOA_GIAP_60.find((g) => g.canIdx === c && g.chiIdx === z);
+  return found || HOA_GIAP_60[0];
+}
+
+// --- Astronomical functions (Ho Ngoc Duc) ---
+const PI = Math.PI;
+function INT(d) {
+  return Math.floor(d);
+}
+
+function jdFromDate(dd, mm, yy) {
+  const a = INT((14 - mm) / 12);
+  const y = yy + 4800 - a;
+  const m = mm + 12 * a - 3;
+  let jd =
+    dd +
+    INT((153 * m + 2) / 5) +
+    365 * y +
+    INT(y / 4) -
+    INT(y / 100) +
+    INT(y / 400) -
+    32045;
+  if (jd < 2299161) {
+    jd = dd + INT((153 * m + 2) / 5) + 365 * y + INT(y / 4) - 32083;
+  }
+  return jd;
+}
+
+function jdToDate(jd) {
+  let a, b, c;
+  if (jd > 2299160) {
+    a = jd + 32044;
+    b = INT((4 * a + 3) / 146097);
+    c = a - INT((b * 146097) / 4);
+  } else {
+    b = 0;
+    c = jd + 32082;
+  }
+  const d = INT((4 * c + 3) / 1461);
+  const e = c - INT((1461 * d) / 4);
+  const m = INT((5 * e + 2) / 153);
+  const day = e - INT((153 * m + 2) / 5) + 1;
+  const month = m + 3 - 12 * INT(m / 10);
+  const year = b * 100 + d - 4800 + INT(m / 10);
+  return { day, month, year };
+}
+
+function getNewMoonDay(k, timeZone) {
+  const T = k / 1236.85;
+  const T2 = T * T;
+  const T3 = T2 * T;
+  const dr = PI / 180;
+  let Jd1 = 2415020.75933 + 29.53058868 * k + 0.0001178 * T2 - 0.000000155 * T3;
+  Jd1 = Jd1 + 0.00033 * Math.sin((166.56 + 132.87 * T - 0.009173 * T2) * dr);
+  const M = 359.2242 + 29.10535608 * k - 0.0000333 * T2 - 0.00000347 * T3;
+  const Mpr = 306.0253 + 385.81691806 * k + 0.0107306 * T2 + 0.00001236 * T3;
+  const F = 21.2964 + 390.67050646 * k - 0.0016528 * T2 - 0.00000239 * T3;
+  let C1 = (0.1734 - 0.000393 * T) * Math.sin(M * dr) + 0.0021 * Math.sin(2 * dr * M);
+  C1 = C1 - 0.4068 * Math.sin(Mpr * dr) + 0.0161 * Math.sin(dr * 2 * Mpr);
+  C1 = C1 - 0.0004 * Math.sin(dr * 3 * Mpr);
+  C1 = C1 + 0.0104 * Math.sin(dr * 2 * F) - 0.0051 * Math.sin(dr * (M + Mpr));
+  C1 = C1 - 0.0074 * Math.sin(dr * (M - Mpr)) + 0.0004 * Math.sin(dr * (2 * F + M));
+  C1 = C1 - 0.0004 * Math.sin(dr * (2 * F - M)) - 0.0006 * Math.sin(dr * (2 * F + Mpr));
+  C1 = C1 + 0.0010 * Math.sin(dr * (2 * F - Mpr)) + 0.0005 * Math.sin(dr * (2 * Mpr + M));
+  let deltat;
+  if (T < -11) {
+    deltat = 0.001 + 0.000839 * T + 0.0002261 * T2 - 0.00000845 * T3 - 0.000000081 * T * T3;
+  } else {
+    deltat = -0.000278 + 0.000265 * T + 0.000262 * T2;
+  }
+  const JdNew = Jd1 + C1 - deltat;
+  return INT(JdNew + 0.5 + timeZone / 24);
+}
+
+function getSunLongitudeRaw(jdn, timeZone) {
+  const T = (jdn - 2451545.5 - timeZone / 24) / 36525;
+  const T2 = T * T;
+  const dr = PI / 180;
+  const M = 357.5291 + 35999.0503 * T - 0.0001559 * T2 - 0.00000048 * T * T2;
+  const L0 = 280.46645 + 36000.76983 * T + 0.0003032 * T2;
+  let DL = (1.9146 - 0.004817 * T - 0.000014 * T2) * Math.sin(dr * M);
+  DL = DL + (0.019993 - 0.000101 * T) * Math.sin(dr * 2 * M) + 0.00029 * Math.sin(dr * 3 * M);
+  let L = (L0 + DL) * dr;
+  L = L - PI * 2 * INT(L / (PI * 2));
+  return L;
+}
+
+function getSunLongitude(jdn, timeZone) {
+  return INT((getSunLongitudeRaw(jdn, timeZone) / PI) * 6);
+}
+
+function getLunarMonth11(yy, timeZone) {
+  const off = jdFromDate(31, 12, yy) - 2415021;
+  const k = INT(off / 29.530588853);
+  let nm = getNewMoonDay(k, timeZone);
+  const sunLong = getSunLongitude(nm, timeZone);
+  if (sunLong >= 9) {
+    nm = getNewMoonDay(k - 1, timeZone);
+  }
+  return nm;
+}
+
+function getLeapMonthOffset(a11, timeZone) {
+  const k = INT((a11 - 2415021.076998695) / 29.530588853 + 0.5);
+  let last = 0;
+  let i = 1;
+  let arc = getSunLongitude(getNewMoonDay(k + i, timeZone), timeZone);
+  do {
+    last = arc;
+    i++;
+    arc = getSunLongitude(getNewMoonDay(k + i, timeZone), timeZone);
+  } while (arc !== last && i < 14);
+  return i - 1;
+}
+
+function convertSolar2Lunar(dd, mm, yy, timeZone = 7) {
+  const dayNumber = jdFromDate(dd, mm, yy);
+  const k = INT((dayNumber - 2415021.076998695) / 29.530588853);
+  let monthStart = getNewMoonDay(k + 1, timeZone);
+  if (monthStart > dayNumber) {
+    monthStart = getNewMoonDay(k, timeZone);
+  }
+  let a11 = getLunarMonth11(yy, timeZone);
+  let b11 = a11;
+  let lunarYear;
+  if (a11 >= monthStart) {
+    lunarYear = yy;
+    a11 = getLunarMonth11(yy - 1, timeZone);
+  } else {
+    lunarYear = yy + 1;
+    b11 = getLunarMonth11(yy + 1, timeZone);
+  }
+  const lunarDay = dayNumber - monthStart + 1;
+  const diff = INT((monthStart - a11) / 29);
+  let lunarLeap = 0;
+  let lunarMonth = diff + 11;
+  if (b11 - a11 > 365) {
+    const leapMonthDiff = getLeapMonthOffset(a11, timeZone);
+    if (diff >= leapMonthDiff) {
+      lunarMonth = diff + 10;
+      if (diff === leapMonthDiff) {
+        lunarLeap = 1;
+      }
+    }
+  }
+  if (lunarMonth > 12) lunarMonth -= 12;
+  if (lunarMonth >= 11 && diff < 4) lunarYear -= 1;
+  return {
+    day: lunarDay,
+    month: lunarMonth,
+    year: lunarYear,
+    leap: lunarLeap === 1,
+    jd: dayNumber,
+  };
+}
+
+function convertLunar2Solar(lunarDay, lunarMonth, lunarYear, lunarLeap = false, timeZone = 7) {
+  let a11, b11;
+  if (lunarMonth < 11) {
+    a11 = getLunarMonth11(lunarYear - 1, timeZone);
+    b11 = getLunarMonth11(lunarYear, timeZone);
+  } else {
+    a11 = getLunarMonth11(lunarYear, timeZone);
+    b11 = getLunarMonth11(lunarYear + 1, timeZone);
+  }
+  const k = INT(0.5 + (a11 - 2415021.076998695) / 29.530588853);
+  let off = lunarMonth - 11;
+  if (off < 0) off += 12;
+  if (b11 - a11 > 365) {
+    const leapOff = getLeapMonthOffset(a11, timeZone);
+    let leapMonth = leapOff - 2;
+    if (leapMonth < 0) leapMonth += 12;
+    if (lunarLeap && lunarMonth !== leapMonth) {
+      return null;
+    } else if (lunarLeap || off >= leapOff) {
+      off += 1;
+    }
+  }
+  const monthStart = getNewMoonDay(k + off, timeZone);
+  return jdToDate(monthStart + lunarDay - 1);
+}
+
+// --- Can Chi Pillars ---
+function getCanChiYear(lunarYear) {
+  const canIdx = ((lunarYear + 6) % 10 + 10) % 10;
+  const chiIdx = ((lunarYear + 8) % 12 + 12) % 12;
+  const hg = getHoaGiap(canIdx, chiIdx);
+  return { ...hg, text: hg.name };
+}
+
+function getCanChiMonth(lunarMonth, lunarYear) {
+  const yearCan = ((lunarYear + 6) % 10 + 10) % 10;
+  // Ngu Ho Don: Giap/Ky -> Binh Dan (2), At/Canh -> Mau Dan (4), Binh/Tan -> Canh Dan (6), Dinh/Nham -> Nham Dan (8), Mau/Quy -> Giap Dan (0)
+  const danCan = ((yearCan % 5) * 2 + 2) % 10;
+  const canIdx = (danCan + lunarMonth - 1) % 10;
+  const chiIdx = (lunarMonth + 1) % 12; // Month 1 = Dan (2)
+  const hg = getHoaGiap(canIdx, chiIdx);
+  return { ...hg, text: hg.name };
+}
+
+function getCanChiDay(jd) {
+  const canIdx = ((jd + 9) % 10 + 10) % 10;
+  const chiIdx = ((jd + 1) % 12 + 12) % 12;
+  const hg = getHoaGiap(canIdx, chiIdx);
+  return { ...hg, text: hg.name };
+}
+
+function getCanChiHour(hourChiIdx, dayCanIdx) {
+  // Ngu Thu Don: Giap/Ky -> Giap Ty (0), At/Canh -> Binh Ty (2), Binh/Tan -> Mau Ty (4), Dinh/Nham -> Canh Ty (6), Mau/Quy -> Nham Ty (8)
+  const tyCan = ((dayCanIdx % 5) * 2) % 10;
+  const canIdx = (tyCan + hourChiIdx) % 10;
+  const hg = getHoaGiap(canIdx, hourChiIdx);
+  return { ...hg, text: hg.name };
+}
+
+// --- 24 Solar Terms (Tiết Khí) ---
+const TIET_KHI = [
+  'Xuân Phân', 'Thanh Minh', 'Cốc Vũ', 'Lập Hạ', 'Tiểu Mãn', 'Mang Chủng',
+  'Hạ Chí', 'Tiểu Thử', 'Đại Thử', 'Lập Thu', 'Xử Thử', 'Bạch Lộ',
+  'Thu Phân', 'Hàn Lộ', 'Sương Giáng', 'Lập Đông', 'Tiểu Tuyết', 'Đại Tuyết',
+  'Đông Chí', 'Tiểu Hàn', 'Đại Hàn', 'Lập Xuân', 'Vũ Thủy', 'Kinh Trập'
+];
+
+function getTietKhi(jd, timeZone = 7) {
+  const lon = getSunLongitudeRaw(jd + 1, timeZone);
+  const idx = Math.floor((lon / (2 * PI)) * 24) % 24;
+  return TIET_KHI[idx];
+}
+
+// --- 12 Trực (Kiến Trừ Thập Nhị Khách) ---
+const TRUC_12 = [
+  { name: 'Kiến', rating: 'Trung bình', good: ['Xuất hành', 'Nhậm chức', 'Khai trương'], bad: ['Động thổ', 'Cưới hỏi'], desc: 'Khởi đầu mới, thuận việc nhỏ và mở hướng đi, tránh đào xới lớn.' },
+  { name: 'Trừ', rating: 'Tốt', good: ['Chữa bệnh', 'Dọn dẹp', 'Giải trừ', 'Ký kết'], bad: ['Cưới hỏi lớn'], desc: 'Gỡ bỏ trở ngại cũ, làm sạch không gian và bắt đầu mạch lạc.' },
+  { name: 'Mãn', rating: 'Tốt', good: ['Khai trương', 'Cưới hỏi', 'Nhập trạch', 'Giao dịch'], bad: ['Kiện tụng'], desc: 'Đầy đủ, viên mãn — thuận lợi cho lễ nghi, giao dịch và tích lũy.' },
+  { name: 'Bình', rating: 'Trung bình', good: ['Sửa chữa', 'Học tập', 'Giao lưu'], bad: ['Khởi công lớn'], desc: 'Bình hòa, êm đềm — phù hợp việc thường nhật, cân bằng đôi bên.' },
+  { name: 'Định', rating: 'Tốt', good: ['Cưới hỏi', 'Ký kết', 'Nhập trạch', 'Khởi công'], bad: ['Kiện tụng'], desc: 'Ổn định, bền vững — rất hợp việc lập cam kết, dựng nhà, kết duyên.' },
+  { name: 'Chấp', rating: 'Trung bình', good: ['Xây dựng', 'Ký kết', 'Thu hoạch'], bad: ['Xuất hành xa', 'Chuyển nhà'], desc: 'Giữ gìn, củng cố nền móng — hợp nắm giữ hơn là xê dịch.' },
+  { name: 'Phá', rating: 'Xấu', good: ['Phá dỡ cũ', 'Khám chữa bệnh'], bad: ['Cưới hỏi', 'Khai trương', 'Khởi công', 'Ký kết', 'Xuất hành'], desc: 'Xung phá cái cũ — dân gian thường tránh việc hỷ sự, mở mang.' },
+  { name: 'Nguy', rating: 'Xấu', good: ['Tế lễ', 'Cầu an'], bad: ['Xuất hành', 'Khởi công', 'Cưới hỏi'], desc: 'Cần thận trọng cao độ, tránh mạo hiểm hay đi xa gấp gáp.' },
+  { name: 'Thành', rating: 'Rất tốt', good: ['Khai trương', 'Cưới hỏi', 'Khởi công', 'Nhập trạch', 'Ký kết', 'Xuất hành', 'Mua xe'], bad: ['Kiện tụng'], desc: 'Thành tựu, trọn vẹn — một trong những Trực đẹp nhất cho việc trọng đại.' },
+  { name: 'Thu', rating: 'Khá tốt', good: ['Thu hoạch', 'Giao dịch', 'Nhập kho', 'Mua xe'], bad: ['Khởi công mới'], desc: 'Thu gom thành quả, ký nhận lợi ích, thuận việc hoàn tất.' },
+  { name: 'Khai', rating: 'Rất tốt', good: ['Khai trương', 'Xuất hành', 'Nhập trạch', 'Ký kết', 'Cưới hỏi', 'Khởi công', 'Mua xe'], bad: ['An táng'], desc: 'Mở thông bế tắc, khai mở vận hội — rất đẹp cho mở hàng, khởi sự.' },
+  { name: 'Bế', rating: 'Xấu', good: ['Đắp đê', 'Lấp hố', 'Nghỉ ngơi'], bad: ['Khai trương', 'Cưới hỏi', 'Xuất hành', 'Ký kết'], desc: 'Đóng kín, thu mình — thích hợp nghỉ dưỡng, tránh khởi sự lớn.' },
+];
+
+function getTruc(lunarMonth, dayChiIdx) {
+  // Month 1 (Dan = 2) -> Kien at Dan (2)
+  const monthChi = (lunarMonth + 1) % 12;
+  const idx = ((dayChiIdx - monthChi) % 12 + 12) % 12;
+  return TRUC_12[idx];
+}
+
+// --- Ngày Hoàng Đạo / Hắc Đạo (12 Thần Sát) ---
+const THAN_12 = [
+  { name: 'Thanh Long', isHoangDao: true },
+  { name: 'Minh Đường', isHoangDao: true },
+  { name: 'Thiên Hình', isHoangDao: false },
+  { name: 'Chu Tước', isHoangDao: false },
+  { name: 'Kim Quỹ', isHoangDao: true },
+  { name: 'Kim Đường', isHoangDao: true },
+  { name: 'Bạch Hổ', isHoangDao: false },
+  { name: 'Ngọc Đường', isHoangDao: true },
+  { name: 'Thiên Lao', isHoangDao: false },
+  { name: 'Nguyên Vũ', isHoangDao: false },
+  { name: 'Tư Mệnh', isHoangDao: true },
+  { name: 'Câu Trần', isHoangDao: false },
+];
+
+// Starting Chi of Thanh Long for lunar months 1..12:
+// Month 1,7 -> Ty(0); 2,8 -> Dan(2); 3,9 -> Thin(4); 4,10 -> Ngo(6); 5,11 -> Than(8); 6,12 -> Tuat(10)
+function getNgayHoangDao(lunarMonth, dayChiIdx) {
+  const startChi = (((lunarMonth - 1) % 6) * 2) % 12;
+  const offset = ((dayChiIdx - startChi) % 12 + 12) % 12;
+  return THAN_12[offset];
+}
+
+// --- Giờ Hoàng Đạo (Thanh Long Khởi Lệ) ---
+// By Day Chi mod 6:
+// 0 (Tý, Ngọ): Tý(0), Sửu(1), Mão(3), Ngọ(6), Thân(8), Dậu(9)
+// 1 (Sửu, Mùi): Dần(2), Mão(3), Tỵ(5), Thân(8), Tuất(10), Hợi(11)
+// 2 (Dần, Thân): Tý(0), Sửu(1), Thìn(4), Tỵ(5), Mùi(7), Tuất(10)
+// 3 (Mão, Dậu): Tý(0), Dần(2), Mão(3), Ngọ(6), Mùi(7), Dậu(9)
+// 4 (Thìn, Tuất): Dần(2), Thìn(4), Tỵ(5), Thân(8), Dậu(9), Hợi(11)
+// 5 (Tỵ, Hợi): Sửu(1), Thìn(4), Ngọ(6), Mùi(7), Tuất(10), Hợi(11)
+const GIO_HD_TABLE = [
+  [0, 1, 3, 6, 8, 9],
+  [2, 3, 5, 8, 10, 11],
+  [0, 1, 4, 5, 7, 10],
+  [0, 2, 3, 6, 7, 9],
+  [2, 4, 5, 8, 9, 11],
+  [1, 4, 6, 7, 10, 11],
+];
+
+function getGioHoangDao(dayChiIdx) {
+  const hdSet = new Set(GIO_HD_TABLE[((dayChiIdx % 6) + 6) % 6]);
+  return CANH_GIO.map((g) => ({
+    ...g,
+    isHoangDao: hdSet.has(g.idx),
+  }));
+}
+
+// --- 28 Nhị Thập Bát Tú ---
+const TU_28 = [
+  { name: 'Giác', rating: 'Tốt', hanh: 'Mộc', desc: 'Cát tú — thuận cưới hỏi, khởi sự, đi xa.' },
+  { name: 'Cang', rating: 'Xấu', hanh: 'Kim', desc: 'Hung tú — tránh động thổ, cưới hỏi lớn.' },
+  { name: 'Đê', rating: 'Xấu', hanh: 'Thổ', desc: 'Hung tú — nên thận trọng việc đại sự.' },
+  { name: 'Phòng', rating: 'Tốt', hanh: 'Thái Dương', desc: 'Đại cát — thuận khai trương, nhập trạch, cưới hỏi.' },
+  { name: 'Tâm', rating: 'Xấu', hanh: 'Thái Âm', desc: 'Hung tú — hợp tế lễ, tránh khởi công.' },
+  { name: 'Vĩ', rating: 'Tốt', hanh: 'Hỏa', desc: 'Cát tú — tốt cho xây dựng, cưới hỏi, mở mang.' },
+  { name: 'Cơ', rating: 'Tốt', hanh: 'Thủy', desc: 'Cát tú — thuận khai trương, xuất hành, ký kết.' },
+  { name: 'Đẩu', rating: 'Tốt', hanh: 'Mộc', desc: 'Cát tú — tốt cho dựng nhà, giao dịch, mở rộng.' },
+  { name: 'Ngưu', rating: 'Xấu', hanh: 'Kim', desc: 'Hung tú — tránh cưới hỏi, mở hàng.' },
+  { name: 'Nữ', rating: 'Xấu', hanh: 'Thổ', desc: 'Hung tú — hợp việc thường nhật, tránh đại sự.' },
+  { name: 'Hư', rating: 'Xấu', hanh: 'Thái Dương', desc: 'Hung tú — tránh động thổ, cưới gả.' },
+  { name: 'Nguy', rating: 'Xấu', hanh: 'Thái Âm', desc: 'Hung tú — cẩn trọng khi di chuyển, xây dựng.' },
+  { name: 'Thất', rating: 'Tốt', hanh: 'Hỏa', desc: 'Đại cát — rất thuận khởi công, cưới hỏi, nhập trạch.' },
+  { name: 'Bích', rating: 'Tốt', hanh: 'Thủy', desc: 'Đại cát — thuận mọi việc hỷ sự, khai trương, học hành.' },
+  { name: 'Khuê', rating: 'Trung bình', hanh: 'Mộc', desc: 'Bình tú — hợp học hành, văn thư, tránh động thổ.' },
+  { name: 'Lâu', rating: 'Tốt', hanh: 'Kim', desc: 'Cát tú — thuận cưới hỏi, khởi công, giao dịch.' },
+  { name: 'Vị', rating: 'Tốt', hanh: 'Thổ', desc: 'Cát tú — thuận khai trương, xây dựng, cưới gả.' },
+  { name: 'Mão', rating: 'Xấu', hanh: 'Thái Dương', desc: 'Hung tú — tránh việc trọng đại, nên bình tâm.' },
+  { name: 'Tất', rating: 'Tốt', hanh: 'Thái Âm', desc: 'Đại cát — thuận khởi công, cưới hỏi, khai trương.' },
+  { name: 'Chủy', rating: 'Xấu', hanh: 'Hỏa', desc: 'Hung tú — nên hoãn việc khởi sự lớn.' },
+  { name: 'Sâm', rating: 'Tốt', hanh: 'Thủy', desc: 'Cát tú — tốt cho khởi công, xuất hành, ký kết.' },
+  { name: 'Tỉnh', rating: 'Tốt', hanh: 'Mộc', desc: 'Cát tú — thuận mở mang, xây dựng, học vấn.' },
+  { name: 'Quỷ', rating: 'Xấu', hanh: 'Kim', desc: 'Hung tú — tránh cưới hỏi, khai trương.' },
+  { name: 'Liễu', rating: 'Xấu', hanh: 'Thổ', desc: 'Hung tú — tránh khởi công, mở cửa hàng.' },
+  { name: 'Tinh', rating: 'Trung bình', hanh: 'Thái Dương', desc: 'Bình tú — hợp sửa sang, tránh việc hỷ lớn.' },
+  { name: 'Trương', rating: 'Tốt', hanh: 'Thái Âm', desc: 'Đại cát — thuận cưới hỏi, khai trương, xuất hành.' },
+  { name: 'Dực', rating: 'Xấu', hanh: 'Hỏa', desc: 'Hung tú — tránh cưới gả, ký kết lớn.' },
+  { name: 'Chẩn', rating: 'Tốt', hanh: 'Thủy', desc: 'Cát tú — thuận xuất hành, cưới hỏi, nhập trạch.' },
+];
+
+function getNhiThapBatTu(jd) {
+  // Công thức đã kiểm chứng 10/12/2026 (menhly/lichvannien/thientue/santajsc):
+  // (JDN + 11) % 28 với Giác = 0. VD: 10/12/2026 (JDN 2461385) -> Giác;
+  // 01/01/2026 (JDN 2461042) -> Tỉnh; 01/01/2000 (JDN 2451545) -> Vị.
+  // Công thức cũ (jd - 2451545 + 10) cho sai (10/12/2026 ra Quỷ thay vì Giác).
+  const idx = (((jd + 11) % 28) + 28) % 28;
+  return TU_28[idx];
+}
+
+// --- Ngũ Hành Relations ---
+const SINH_MAP = { Kim: 'Thủy', Thủy: 'Mộc', Mộc: 'Hỏa', Hỏa: 'Thổ', Thổ: 'Kim' };
+const KHAC_MAP = { Kim: 'Mộc', Mộc: 'Thổ', Thổ: 'Thủy', Thủy: 'Hỏa', Hỏa: 'Kim' };
+
+function getNguHanhRelation(hanhA, hanhB) {
+  if (hanhA === hanhB) return { type: 'hoa', label: 'Tương Hòa (Bình hòa)', score: 4 };
+  if (SINH_MAP[hanhA] === hanhB) return { type: 'sinh_xuat', label: `${hanhA} sinh ${hanhB} (Tương sinh)`, score: 6 };
+  if (SINH_MAP[hanhB] === hanhA) return { type: 'sinh_nhap', label: `${hanhB} sinh ${hanhA} (Được tương sinh)`, score: 8 };
+  if (KHAC_MAP[hanhA] === hanhB) return { type: 'khac_xuat', label: `${hanhA} khắc ${hanhB} (Khắc nhẹ)`, score: -3 };
+  return { type: 'khac_nhap', label: `${hanhB} khắc ${hanhA} (Tương khắc)`, score: -7 };
+}
+
+// --- Complete Day Summary ---
+function getFullDayInfo(dd, mm, yy) {
+  const lunar = convertSolar2Lunar(dd, mm, yy, 7);
+  const yearCC = getCanChiYear(lunar.year);
+  const monthCC = getCanChiMonth(lunar.month, lunar.year);
+  const dayCC = getCanChiDay(lunar.jd);
+  const truc = getTruc(lunar.month, dayCC.chiIdx);
+  const hoangDao = getNgayHoangDao(lunar.month, dayCC.chiIdx);
+  const gioHoangDao = getGioHoangDao(dayCC.chiIdx);
+  const tu = getNhiThapBatTu(lunar.jd);
+  const tietKhi = getTietKhi(lunar.jd, 7);
+  const dateObj = new Date(yy, mm - 1, dd);
+
+  // Folk taboo days
+  const tamNuongDays = [3, 7, 13, 18, 22, 27];
+  const nguyetKyDays = [5, 14, 23];
+  // Sat Chu Chi by lunar month (1..12): Ty, Ty, Mui, Mao, Than, Tuat, Suu, Hoi, Ngo, Dau, Dan, Thin
+  const satChuChiByMonth = [5, 0, 7, 3, 8, 10, 1, 11, 6, 9, 2, 4];
+  const isTamNuong = tamNuongDays.includes(lunar.day);
+  const isNguyetKy = nguyetKyDays.includes(lunar.day);
+  const isSatChu = dayCC.chiIdx === satChuChiByMonth[(lunar.month - 1) % 12];
+
+  return {
+    solar: { day: dd, month: mm, year: yy, weekday: dateObj.getDay() },
+    lunar,
+    jd: lunar.jd,
+    yearCC,
+    monthCC,
+    dayCC,
+    truc,
+    hoangDao,
+    gioHoangDao,
+    tu,
+    tietKhi,
+    taboos: {
+      isTamNuong,
+      isNguyetKy,
+      isSatChu,
+    },
+  };
+}
+
+// ==========================================================================
+// MÀU SẮC CHỦ ĐẠO & NGŨ HÀNH PALETTE ENGINE
+// Editorial curated swatches grounded in traditional Ngũ Hành Tương Sinh / Tương Khắc
+// ==========================================================================
+const NGU_HANH_SWATCHES = {
+  Kim: [
+    { name: 'Trắng Ngà', hex: '#F3EFE6', textDark: true, tone: 'Thanh lịch · Tinh gọn' },
+    { name: 'Vàng Champagne', hex: '#D8C194', textDark: true, tone: 'Sang trọng · Quý phái' },
+    { name: 'Bạc Ngọc Trai', hex: '#C7CCD1', textDark: true, tone: 'Minh bạch · Sắc sảo' },
+    { name: 'Ghi Xám Lụa', hex: '#888F96', textDark: false, tone: 'Điềm đạm · Chuẩn mực' },
+  ],
+  Mộc: [
+    { name: 'Xanh Lục Bảo', hex: '#235B46', textDark: false, tone: 'Sinh sôi · Bền chí' },
+    { name: 'Xanh Ngọc Bích', hex: '#4B7F6D', textDark: false, tone: 'Tươi mới · Hài hòa' },
+    { name: 'Xanh Rêu Trầm', hex: '#5D6E52', textDark: false, tone: 'Điềm tĩnh · Tự nhiên' },
+    { name: 'Xanh Lá Mạ', hex: '#86A37E', textDark: true, tone: 'Nhẹ nhàng · Phục hồi' },
+  ],
+  Thủy: [
+    { name: 'Xanh Lam Đêm', hex: '#1F3A56', textDark: false, tone: 'Sâu sắc · Trí tuệ' },
+    { name: 'Xanh Cổ Vịt', hex: '#2A5B68', textDark: false, tone: 'Linh hoạt · Tinh tế' },
+    { name: 'Đen Tuyền', hex: '#26282C', textDark: false, tone: 'Bản lĩnh · Kín đáo' },
+    { name: 'Xanh Khói Dịu', hex: '#6F869A', textDark: false, tone: 'Thư thái · Dịu nhẹ' },
+  ],
+  Hỏa: [
+    { name: 'Đỏ Rượu Vang', hex: '#6B1D2A', textDark: false, tone: 'Quyết đoán · Nổi bật' },
+    { name: 'Cam Đất Ấm', hex: '#B8613C', textDark: false, tone: 'Nhiệt huyết · Sáng tạo' },
+    { name: 'Hồng San Hô Trầm', hex: '#B86264', textDark: false, tone: 'Ấm áp · Duyên dáng' },
+    { name: 'Tím Mận Trầm', hex: '#6E3552', textDark: false, tone: 'Chiều sâu · Lôi cuốn' },
+  ],
+  Thổ: [
+    { name: 'Vàng Đất Cổ', hex: '#C49D5A', textDark: true, tone: 'Vững chãi · Tích lũy' },
+    { name: 'Kem Cát Ấm', hex: '#E1D2B8', textDark: true, tone: 'Bình an · Dễ phối' },
+    { name: 'Nâu Hổ Phách', hex: '#8D5C38', textDark: false, tone: 'Đáng tin · Ấm cúng' },
+    { name: 'Nâu Cacao', hex: '#5F4636', textDark: false, tone: 'Chín chắn · Kiên định' },
+  ],
+};
+
+// Element that generates X (Sinh nhập — best nurturing support)
+const GENERATED_BY = { Kim: 'Thổ', Thủy: 'Kim', Mộc: 'Thủy', Hỏa: 'Mộc', Thổ: 'Hỏa' };
+// Element that X generates (Sinh xuất)
+const GENERATES = { Kim: 'Thủy', Thủy: 'Mộc', Mộc: 'Hỏa', Hỏa: 'Thổ', Thổ: 'Kim' };
+// Element that controls X (Khắc nhập — colors to tone down)
+const CONTROLLED_BY = { Kim: 'Hỏa', Mộc: 'Kim', Thủy: 'Thổ', Hỏa: 'Thủy', Thổ: 'Mộc' };
+
+function getMenhColorProfile(hanh, napAm = '') {
+  const supportHanh = GENERATED_BY[hanh] || 'Thổ';
+  const avoidHanh = CONTROLLED_BY[hanh] || 'Hỏa';
+  return {
+    hanh,
+    napAm,
+    supportHanh,
+    avoidHanh,
+    supportSwatches: NGU_HANH_SWATCHES[supportHanh].slice(0, 2),
+    ownSwatches: NGU_HANH_SWATCHES[hanh].slice(0, 2),
+    avoidSwatches: NGU_HANH_SWATCHES[avoidHanh].slice(0, 2),
+  };
+}
+
+function computeDailyColorGuide(dayInfo, personHanh = null, personNapAm = null) {
+  const dayHanh = dayInfo.dayCC.hanh;
+  const anchorHanh = personHanh || dayHanh;
+  const supportHanh = GENERATED_BY[anchorHanh]; // Tương sinh (nuôi dưỡng bản mệnh)
+  const avoidHanh = CONTROLLED_BY[anchorHanh];  // Khắc nhập (nên tránh mặc chủ đạo)
+  const gentleHanh = GENERATES[anchorHanh];     // Dịu hòa / thư giãn
+
+  // Rotate swatch pick cleanly by Julian Day Number so daily colors refresh each day
+  const rot = dayInfo.jd % 4;
+  const pick = (h, offset = 0) => {
+    const arr = NGU_HANH_SWATCHES[h];
+    return { ...arr[(rot + offset) % arr.length], hanh: h };
+  };
+
+  // Primary daily lucky color + 4 practical everyday swatches (Career, Money, Love, Health)
+  const careerSwatch = pick(supportHanh, 0);
+  const moneySwatch = pick(anchorHanh, 1);
+  const loveSwatch = pick(
+    personHanh ? (dayHanh === avoidHanh ? supportHanh : dayHanh) : supportHanh,
+    2
+  );
+  const healthSwatch = pick(
+    gentleHanh === avoidHanh ? supportHanh : anchorHanh,
+    3
+  );
+
+  // 2 Colors to Avoid wearing as main outfit today
+  const avoidSwatches = [pick(avoidHanh, 0), pick(avoidHanh, 2)];
+
+  // Everyday plain-Vietnamese outfit suggestion ("Hôm nay ra đường nên mặc màu gì?")
+  const outfitIdea = `Ra đường hôm nay, người mệnh ${anchorHanh} nên ưu tiên mặc áo/váy màu ${careerSwatch.name} hoặc ${moneySwatch.name}; có thể phối thêm túi, khăn hoặc đồng hồ màu ${loveSwatch.name} để cả ngày gọn gàng và dễ gặp việc thuận.`;
+
+  const mainLuckySummary = `Màu may mắn nhất hôm nay (${dayInfo.dayCC.text}) cho mệnh ${anchorHanh} là ${careerSwatch.name} (hành ${careerSwatch.hanh}) và ${moneySwatch.name} (hành ${moneySwatch.hanh}).`;
+
+  const connectionNote = personHanh
+    ? `Dựa theo Mệnh ${personHanh}${personNapAm && !personNapAm.startsWith('Mệnh ') ? ` (${personNapAm})` : ''} của bạn kết hợp năng lượng ngày ${dayInfo.dayCC.text} (hành ${dayHanh}).`
+    : `Đang gợi ý theo năng lượng ngày ${dayInfo.dayCC.text} (hành ${dayHanh}). Nhập nhanh năm sinh hoặc chọn Mệnh (Kim · Mộc · Thủy · Hỏa · Thổ) để xem đúng màu hợp mệnh của bạn.`;
+
+  return {
+    dayHanh,
+    anchorHanh,
+    supportHanh,
+    avoidHanh,
+    isPersonalized: Boolean(personHanh),
+    primarySwatch: careerSwatch,
+    secondarySwatch: moneySwatch,
+    outfitIdea,
+    mainLuckySummary,
+    connectionNote,
+    luckyRoles: [
+      {
+        id: 'career',
+        role: 'Đi làm · Gặp khách',
+        icon: '❖',
+        badge: `Hợp mệnh ${anchorHanh}`,
+        swatch: careerSwatch,
+        benefit: `Mặc màu này hôm nay để đi làm, họp hành hay gặp đối tác thấy tự tin và dễ được ủng hộ hơn.`,
+      },
+      {
+        id: 'money',
+        role: 'Tiền bạc · Chốt việc',
+        icon: '◉',
+        badge: `Bản mệnh ${moneySwatch.hanh}`,
+        swatch: moneySwatch,
+        benefit: `Mặc màu này hôm nay để giữ đầu óc tỉnh táo, chốt công việc và quản lý chi tiêu chắc tay hơn.`,
+      },
+      {
+        id: 'love',
+        role: 'Hẹn hò · Giao tiếp',
+        icon: '✦',
+        badge: `Hài hòa ngày ${dayInfo.dayCC.chi}`,
+        swatch: loveSwatch,
+        benefit: `Mặc màu này hôm nay để tạo thiện cảm nhẹ nhàng, trò chuyện với người thương hay gia đình thêm ấm áp.`,
+      },
+      {
+        id: 'health',
+        role: 'Thư thái · Giữ sức',
+        icon: '✿',
+        badge: `Dịu mắt · Cân bằng`,
+        swatch: healthSwatch,
+        benefit: `Mặc màu này hôm nay để tinh thần nhẹ nhàng, bớt áp lực và giữ nhịp sinh hoạt dễ chịu cả ngày.`,
+      },
+    ],
+    avoidSwatches,
+    avoidNote: `Tránh mặc nguyên cây màu ${avoidSwatches.map((s) => s.name).join(' hoặc ')} hôm nay (hành ${avoidHanh} khắc mệnh ${anchorHanh}); nếu thích chỉ nên dùng làm điểm nhấn nhỏ như dây đeo hay họa tiết phụ.`,
+  };
+}
+
+// ===== tuvi-data.js =====
+// Thiên Thư v3.0 — Complete 109-Star Tử Vi Đẩu Số Metadata (Nam Phái)
+
+const PALACE_NAMES = [
+  'Mệnh',
+  'Phụ Mẫu',
+  'Phúc Đức',
+  'Điền Trạch',
+  'Quan Lộc',
+  'Nô Bộc',
+  'Thiên Di',
+  'Tật Ách',
+  'Tài Bạch',
+  'Tử Tức',
+  'Phu Thê',
+  'Huynh Đệ',
+];
+
+const PALACE_META = {
+  'Mệnh': {
+    domain: 'Bản tính, khí chất, xu hướng sống và nền tảng tư duy',
+    focus: 'phản ánh cốt cách tự nhiên, cách bạn nhìn nhận thế giới và chủ động kiến tạo đường đời',
+  },
+  'Phụ Mẫu': {
+    domain: 'Cha mẹ, người lớn tuổi, cấp trên và nền nếp gia đình',
+    focus: 'cho thấy tương tác với đấng sinh thành, môi trường trưởng thành và duyên với bậc tiền bối',
+  },
+  'Phúc Đức': {
+    domain: 'Đời sống tinh thần, tâm an, dòng họ và giá trị nội tại',
+    focus: 'phản ánh độ an yên trong tâm hồn, truyền thống gia tộc và nguồn năng lượng nuôi dưỡng tinh thần',
+  },
+  'Điền Trạch': {
+    domain: 'Nhà cửa, đất đai, không gian sống và tài sản tích lũy bền vững',
+    focus: 'cho thấy duyên với nơi an cư, cách bạn chăm chút tổ ấm và tích tụ tài sản lâu dài',
+  },
+  'Quan Lộc': {
+    domain: 'Sự nghiệp, chuyên môn, phong cách làm việc và vị thế xã hội',
+    focus: 'nêu bật phong cách hành động, môi trường nghề nghiệp phù hợp và nhịp độ phát triển công danh',
+  },
+  'Nô Bộc': {
+    domain: 'Bạn bè, đồng nghiệp, cộng sự và mạng lưới giao tiếp',
+    focus: 'phản ánh mối quan hệ xã giao, sự đồng hành của đội ngũ và cách bạn hợp tác với người xung quanh',
+  },
+  'Thiên Di': {
+    domain: 'Xuất hành, giao tiếp xã hội, thích nghi môi trường mới',
+    focus: 'cho thấy hình ảnh của bạn khi bước ra ngoài xã hội, cơ hội khi đi xa và khả năng thích ứng',
+  },
+  'Tật Ách': {
+    domain: 'Thể trạng, thói quen sinh hoạt và điểm cần chăm sóc sức khỏe',
+    focus: 'nhắc nhở những khía cạnh thân tâm cần chú ý điều độ, nghỉ ngơi và phòng ngừa áp lực',
+  },
+  'Tài Bạch': {
+    domain: 'Cách tạo lập thu nhập, quản lý tài chính và quan niệm tiền bạc',
+    focus: 'phản ánh phương thức kiếm tiền, thói quen chi tiêu và khả năng cân bằng tài chính cá nhân',
+  },
+  'Tử Tức': {
+    domain: 'Con cái, thế hệ kế tiếp, sáng tạo và học trò',
+    focus: 'cho thấy mối duyên với con cháu, phong cách nuôi dưỡng và khả năng truyền đạt kinh nghiệm',
+  },
+  'Phu Thê': {
+    domain: 'Hôn nhân, tình cảm gắn bó và cách đồng hành cùng bạn đời',
+    focus: 'phản ánh kỳ vọng trong tình yêu, nhịp điệu hòa hợp và điều giúp mối quan hệ bền chặt',
+  },
+  'Huynh Đệ': {
+    domain: 'Anh chị em, người thân ngang hàng và bạn hữu thân thiết',
+    focus: 'cho thấy tình cảm anh em trong nhà, sự tương trợ lẫn nhau và cách chia sẻ trách nhiệm',
+  },
+};
+
+// Brightness codes per Chi (0=Tý .. 11=Hợi): M=Miếu, V=Vượng, Đ=Đắc, B=Bình, H=Hãm
+const CHINH_TINH_META = {
+  'Tử Vi': {
+    hanh: 'Thổ',
+    type: 'chinh',
+    polarity: 'cat',
+    brightness: ['B', 'M', 'M', 'V', 'Đ', 'V', 'M', 'M', 'V', 'B', 'Đ', 'V'],
+    short: 'Đế tinh chủ tôn quý, lãnh đạo, trầm ổn và biết quy tụ.',
+    trait: 'có khí chất điềm đạm, trọng danh dự, có thiên hướng dẫn dắt và tổ chức hệ thống',
+    career: 'phù hợp vai trò quản lý, điều phối, hoạch định chiến lược hoặc chuyên gia đầu ngành',
+    wealth: 'có xu hướng tích lũy vững chắc theo uy tín và vị thế chuyên môn',
+    love: 'đề cao sự tôn trọng, chín chắn và gắn bó có nguyên tắc',
+    health: 'nên chú ý cân bằng tỳ vị, giấc ngủ và giảm áp lực ôm đồm trách nhiệm',
+  },
+  'Thiên Cơ': {
+    hanh: 'Mộc',
+    type: 'chinh',
+    polarity: 'cat',
+    brightness: ['M', 'H', 'Đ', 'V', 'Đ', 'B', 'M', 'H', 'Đ', 'V', 'Đ', 'B'],
+    short: 'Thiện tinh chủ trí tuệ, mưu lược, linh hoạt và nhân hậu.',
+    trait: 'nhanh nhạy, giàu ý tưởng, khéo phân tích và dễ thích nghi với đổi mới',
+    career: 'hợp lĩnh vực tư vấn, công nghệ, nghiên cứu, giáo dục, thiết kế hoặc hoạch định',
+    wealth: 'tạo thu nhập nhờ trí tuệ, kỹ năng chuyên sâu và sự nhạy bén thời cuộc',
+    love: 'tinh tế, coi trọng sự đồng điệu trong trò chuyện và tư duy',
+    health: 'nên chăm sóc hệ thần kinh, gan mật và tránh suy nghĩ quá độ vào ban đêm',
+  },
+  'Thái Dương': {
+    hanh: 'Hỏa',
+    type: 'chinh',
+    polarity: 'cat',
+    brightness: ['H', 'H', 'V', 'M', 'V', 'M', 'M', 'Đ', 'B', 'B', 'H', 'H'],
+    short: 'Quý tinh chủ quang minh, nhiệt huyết, cống hiến và uy tín.',
+    trait: 'rộng rãi, thẳng thắn, giàu nhiệt tâm và sẵn lòng nâng đỡ người khác',
+    career: 'tỏa sáng trong lĩnh vực cộng đồng, truyền thông, quản trị, giáo dục hoặc đối ngoại',
+    wealth: 'thiên về tạo giá trị rộng lớn, danh tiếng đi trước giúp tài lộc thuận dòng',
+    love: 'chân thành, nồng ấm, cần chú ý lắng nghe thay vì quá vội vàng quyết định',
+    health: 'cần giữ điều độ tim mạch, thị lực và tránh làm việc quá sức kéo dài',
+  },
+  'Vũ Khúc': {
+    hanh: 'Kim',
+    type: 'chinh',
+    polarity: 'cat',
+    brightness: ['V', 'M', 'Đ', 'B', 'M', 'B', 'V', 'M', 'Đ', 'B', 'M', 'B'],
+    short: 'Tài tinh chủ quyết đoán, thực tế, kỷ luật và hành động.',
+    trait: 'cứng cỏi, rõ ràng, trọng hiệu quả thực tiễn và bền bỉ với mục tiêu',
+    career: 'mạnh về tài chính, kỹ thuật, kinh doanh, vận hành hoặc quản trị dự án',
+    wealth: 'có tư duy thực tế trong hoạch định ngân sách và tạo nguồn thu chủ động',
+    love: 'thủy chung qua hành động hơn là lời hoa mỹ, nên thêm sự mềm mỏng khi sẻ chia',
+    health: 'chú ý hệ hô hấp, xương khớp và dành thời gian thư giãn để giảm căng cứng',
+  },
+  'Thiên Đồng': {
+    hanh: 'Thủy',
+    type: 'chinh',
+    polarity: 'cat',
+    brightness: ['V', 'H', 'Đ', 'M', 'B', 'M', 'H', 'H', 'V', 'B', 'B', 'M'],
+    short: 'Phúc tinh chủ hiền hòa, lạc quan, nghệ thuật và hưởng phúc.',
+    trait: 'dễ mến, giàu lòng cảm thông, yêu sự bình yên và có tâm hồn trẻ trung',
+    career: 'hợp công việc sáng tạo, dịch vụ, chăm sóc con người, văn hóa hoặc giáo dục',
+    wealth: 'thu nhập ổn định hơn khi biết kết hợp sự linh hoạt với kế hoạch kỷ luật',
+    love: 'ấm áp, lãng mạn, coi trọng cảm giác an toàn và niềm vui đời thường',
+    health: 'nên giữ thói quen vận động đều đặn, cân bằng dinh dưỡng và hệ tiêu hóa',
+  },
+  'Liêm Trinh': {
+    hanh: 'Hỏa',
+    type: 'chinh',
+    polarity: 'trung',
+    brightness: ['B', 'Đ', 'M', 'B', 'V', 'H', 'B', 'Đ', 'M', 'B', 'V', 'H'],
+    short: 'Thứ đào hoa chủ cá tính, nguyên tắc, sáng tạo và bản lĩnh.',
+    trait: 'sắc sảo, giàu cảm xúc, có gu thẩm mỹ rõ ràng và tinh thần tự trọng cao',
+    career: 'hợp lĩnh vực luật pháp, quản trị rủi ro, nghệ thuật ứng dụng, kinh doanh sáng tạo',
+    wealth: 'cần cân bằng giữa sự táo bạo và kiểm soát chi tiết để tích lũy bền vững',
+    love: 'sâu sắc và mãnh liệt, cần đối thoại minh bạch để tránh hiểu lầm vì tự ái',
+    health: 'chú ý huyết áp, nóng trong người và điều tiết cảm xúc khi chịu áp lực',
+  },
+  'Thiên Phủ': {
+    hanh: 'Thổ',
+    type: 'chinh',
+    polarity: 'cat',
+    brightness: ['M', 'M', 'M', 'B', 'V', 'Đ', 'V', 'M', 'Đ', 'B', 'M', 'Đ'],
+    short: 'Lệnh tinh chủ kho tàng, khoan hòa, chu toàn và bảo tồn.',
+    trait: 'chín chắn, điềm tĩnh, chu đáo và có khả năng giữ gìn thành quả tốt',
+    career: 'hợp quản trị nguồn lực, tài chính, bất động sản, hành chính hoặc lãnh đạo hậu phương',
+    wealth: 'thiên về tích sản thận trọng, quản lý dòng tiền chặt chẽ và chuộng sự chắc chắn',
+    love: 'chu đáo, coi trọng nền nếp gia đình và sự ổn định lâu dài',
+    health: 'nên duy trì chế độ ăn uống thanh đạm, chú ý dạ dày và nhịp sinh học',
+  },
+  'Thái Âm': {
+    hanh: 'Thủy',
+    type: 'chinh',
+    polarity: 'cat',
+    brightness: ['M', 'M', 'H', 'H', 'H', 'H', 'H', 'B', 'Đ', 'V', 'M', 'M'],
+    short: 'Phú tinh chủ dịu dàng, tinh tế, điền sản và chiều sâu nội tâm.',
+    trait: 'ôn hòa, giàu trực giác, yêu cái đẹp và khéo chăm lo cho người thân',
+    career: 'hợp tài chính, nghệ thuật, thiết kế, nhân sự, bất động sản hoặc chăm sóc sức khỏe',
+    wealth: 'có duyên tích lũy chậm mà chắc, chú trọng tài sản bền vững hơn rủi ro ngắn hạn',
+    love: 'nhẹ nhàng, lãng mạn và sâu nặng, cần sự thấu hiểu tinh tế từ người đồng hành',
+    health: 'nên giữ giấc ngủ sâu, chăm sóc thị lực, nội tiết và giữ tâm trạng thư thái',
+  },
+  'Tham Lang': {
+    hanh: 'Thủy',
+    type: 'chinh',
+    polarity: 'trung',
+    brightness: ['V', 'M', 'B', 'Đ', 'M', 'H', 'V', 'M', 'B', 'Đ', 'M', 'H'],
+    short: 'Đào hoa tinh chủ đa tài, giao tiếp, khát vọng và biến hóa.',
+    trait: 'năng động, giàu sức hút, ham học hỏi nhiều lĩnh vực và thích trải nghiệm mới',
+    career: 'mạnh về kinh doanh, đối ngoại, giải trí, sáng tạo, marketing hoặc kết nối cộng đồng',
+    wealth: 'nhạy bén cơ hội đa nguồn, càng tập trung vào mục tiêu lõi càng dễ tích lũy tốt',
+    love: 'phong phú cảm xúc và duyên dáng, hạnh phúc bền khi biết chọn lọc và giữ cam kết',
+    health: 'nên điều độ sinh hoạt, tránh thức khuya và cân bằng thận khí, tiêu hóa',
+  },
+  'Cự Môn': {
+    hanh: 'Thủy',
+    type: 'chinh',
+    polarity: 'trung',
+    brightness: ['V', 'H', 'M', 'M', 'H', 'H', 'V', 'H', 'Đ', 'Đ', 'H', 'V'],
+    short: 'Ám tinh chủ ngôn từ, phân tích, phản biện và chiều sâu học thuật.',
+    trait: 'sắc bén trong lập luận, tỉ mỉ, có tinh thần tìm đến gốc rễ vấn đề',
+    career: 'rất hợp giảng dạy, luật, báo chí, nghiên cứu, tư vấn chuyên môn hoặc đàm phán',
+    wealth: 'kiếm tiền bằng uy tín lời nói, tri thức chuyên sâu và phân tích chuẩn xác',
+    love: 'cần đặt sự tin tưởng lên trước nghi ngại, giao tiếp nhẹ nhàng giúp tăng gắn kết',
+    health: 'chú ý cổ họng, tiêu hóa và tránh giữ căng thẳng âm ỉ trong lòng',
+  },
+  'Thiên Tướng': {
+    hanh: 'Thủy',
+    type: 'chinh',
+    polarity: 'cat',
+    brightness: ['M', 'M', 'M', 'H', 'Đ', 'Đ', 'V', 'Đ', 'M', 'H', 'Đ', 'Đ'],
+    short: 'Ấn tinh chủ công minh, trung hậu, trọng nghĩa và trợ lực.',
+    trait: 'lịch thiệp, ngay thẳng, có tinh thần trách nhiệm và hay giúp đỡ mọi người',
+    career: 'phù hợp quản lý cấp trung/cao, cố vấn, nhân sự, dịch vụ chuyên nghiệp hoặc đối ngoại',
+    wealth: 'ổn định nhờ chữ tín và sự hợp tác minh bạch với đối tác tin cậy',
+    love: 'trọng tình nghĩa, chu toàn và thích cùng nhau xây dựng tổ ấm êm đẹp',
+    health: 'chú ý da liễu, hệ bài tiết và duy trì thói quen uống đủ nước, tập luyện nhẹ',
+  },
+  'Thiên Lương': {
+    hanh: 'Mộc',
+    type: 'chinh',
+    polarity: 'cat',
+    brightness: ['V', 'V', 'M', 'M', 'V', 'H', 'M', 'V', 'Đ', 'H', 'Đ', 'H'],
+    short: 'Ấm tinh chủ che chở, đạo đức, giải ách và học thức.',
+    trait: 'điềm đạm, giàu lòng trắc ẩn, sống có nguyên tắc và thích hướng dẫn người khác',
+    career: 'hợp giáo dục, y dược, cố vấn, giám sát chất lượng, công tác xã hội hoặc nghiên cứu',
+    wealth: 'chuộng đồng tiền minh bạch, chú trọng giá trị lâu dài và sự an tâm',
+    love: 'ân cần, có thiên hướng chăm sóc và bảo bọc người thương',
+    health: 'có sức đề kháng tinh thần tốt, nên tránh lo nghĩ thay cho quá nhiều người',
+  },
+  'Thất Sát': {
+    hanh: 'Kim',
+    type: 'chinh',
+    polarity: 'trung',
+    brightness: ['V', 'M', 'M', 'H', 'Đ', 'B', 'V', 'M', 'M', 'H', 'Đ', 'B'],
+    short: 'Tướng tinh chủ độc lập, dũng mãnh, tiên phong và đột phá.',
+    trait: 'mạnh mẽ, dám nghĩ dám làm, giàu nghị lực và không ngại thử thách khó',
+    career: 'tỏa sáng ở vai trò tiên phong, khởi nghiệp, kỹ thuật, điều hành biến chuyển nhanh',
+    wealth: 'thường tạo bước ngoặt nhờ quyết tâm cao, nên có quỹ dự phòng cho giai đoạn biến động',
+    love: 'thẳng thắn và sâu sắc, hài hòa nhất khi đôi bên tôn trọng không gian độc lập của nhau',
+    health: 'chú ý hô hấp, va chạm khi vận động mạnh và tập thả lỏng sau giai đoạn áp lực',
+  },
+  'Phá Quân': {
+    hanh: 'Thủy',
+    type: 'chinh',
+    polarity: 'trung',
+    brightness: ['M', 'V', 'H', 'H', 'Đ', 'H', 'M', 'V', 'H', 'H', 'Đ', 'H'],
+    short: 'Hao tinh chủ khai phá, đổi mới, sáng tạo lại từ đầu.',
+    trait: 'cá tính mạnh, không ngại thay đổi lối mòn, giàu năng lượng tiên phong',
+    career: 'hợp cải tổ, sáng tạo sản phẩm mới, xây dựng, kỹ thuật hoặc kinh doanh năng động',
+    wealth: 'dòng tiền hay gắn với đầu tư đổi mới, nên quản trị kỷ luật để giữ thành quả',
+    love: 'chân thành và giàu năng lượng, bền vững hơn khi cả hai cùng lớn lên qua đổi thay',
+    health: 'nên cân bằng nhịp sống, tránh kiệt sức vì lao vào quá nhiều dự án cùng lúc',
+  },
+};
+
+// All 95 Phụ Tinh metadata (making 14 + 95 = 109 total stars)
+const PHU_TINH_META = {
+  // Vòng Thái Tuế (12)
+  'Thái Tuế': { group: 'Thái Tuế', hanh: 'Hỏa', polarity: 'trung', short: 'Chủ chính trực, nguyên tắc, ngôn luận và dấu mốc quan trọng.' },
+  'Thiếu Dương': { group: 'Thái Tuế', hanh: 'Hỏa', polarity: 'cat', short: 'Thông minh, sáng sủa, dễ gặp cơ hội mở mang.' },
+  'Tang Môn': { group: 'Thái Tuế', hanh: 'Mộc', polarity: 'hung', short: 'Hay lo nghĩ sâu, dễ nhạy cảm với biến động tình cảm.' },
+  'Thiếu Âm': { group: 'Thái Tuế', hanh: 'Thủy', polarity: 'cat', short: 'Nhân hậu, ôn hòa, hay được quý nhân âm thầm hỗ trợ.' },
+  'Quan Phù': { group: 'Thái Tuế', hanh: 'Hỏa', polarity: 'hung', short: 'Cần cẩn trọng giấy tờ, quy định và tránh tranh luận không cần thiết.' },
+  'Tử Phù': { group: 'Thái Tuế', hanh: 'Hỏa', polarity: 'hung', short: 'Dễ phát sinh trở ngại nhỏ, nhắc nhở sự điềm tĩnh xử lý.' },
+  'Tuế Phá': { group: 'Thái Tuế', hanh: 'Hỏa', polarity: 'hung', short: 'Chủ phản biện, không thích khuôn sáo, dễ đổi ý giữa chừng.' },
+  'Long Đức': { group: 'Thái Tuế', hanh: 'Thủy', polarity: 'cat', short: 'Cát tinh hóa giải, chủ hiền lành, thiện tâm và thuận hòa.' },
+  'Bạch Hổ': { group: 'Thái Tuế', hanh: 'Kim', polarity: 'hung', short: 'Chủ nghị lực mạnh mẽ nhưng cũng nhắc giữ gìn sức khỏe, tránh nóng nảy.' },
+  'Phúc Đức': { group: 'Thái Tuế', hanh: 'Thổ', polarity: 'cat', short: 'Chủ phúc hậu, hướng thiện, đem lại sự bình an trong gia đạo.' },
+  'Điếu Khách': { group: 'Thái Tuế', hanh: 'Hỏa', polarity: 'hung', short: 'Thích giao du, phóng khoáng, cần kiểm soát chi tiêu và lời hứa.' },
+  'Trực Phù': { group: 'Thái Tuế', hanh: 'Hỏa', polarity: 'trung', short: 'Thẳng thắn, dễ gặp việc ngoài dự kiến, nên chuẩn bị kế hoạch dự phòng.' },
+
+  // Vòng Lộc Tồn & Bác Sĩ (13)
+  'Lộc Tồn': { group: 'Lộc Tồn', hanh: 'Thổ', polarity: 'cat', short: 'Đại cát tinh chủ tài lộc tích lũy, cẩn trọng và nguồn lực vững.' },
+  'Bác Sĩ': { group: 'Bác Sĩ', hanh: 'Thủy', polarity: 'cat', short: 'Thông tuệ, ham học hỏi, giải trừ nhiều rắc rối nhờ tri thức.' },
+  'Lực Sĩ': { group: 'Bác Sĩ', hanh: 'Hỏa', polarity: 'cat', short: 'Giàu sức bền, quyết tâm và hỗ trợ thực thi mục tiêu.' },
+  'Thanh Long': { group: 'Bác Sĩ', hanh: 'Thủy', polarity: 'cat', short: 'Cát tinh chủ tin vui, văn nhã, hanh thông trong giao tiếp.' },
+  'Tiểu Hao': { group: 'Bác Sĩ', hanh: 'Hỏa', polarity: 'hung', short: 'Dễ chi tiêu lặt vặt hoặc thay đổi sở thích, cần lập ngân sách.' },
+  'Tướng Quân': { group: 'Bác Sĩ', hanh: 'Mộc', polarity: 'cat', short: 'Bản lĩnh, uy tín, có tinh thần xông xáo và bảo vệ tập thể.' },
+  'Tấu Thư': { group: 'Bác Sĩ', hanh: 'Kim', polarity: 'cat', short: 'Khéo ăn nói, tinh tế về văn chương, hồ sơ và cảm thụ nghệ thuật.' },
+  'Phi Liêm': { group: 'Bác Sĩ', hanh: 'Hỏa', polarity: 'trung', short: 'Nhanh nhẹn, hành động gọn, cần tránh vội vàng nghe tin đồn.' },
+  'Hỷ Thần': { group: 'Bác Sĩ', hanh: 'Hỏa', polarity: 'cat', short: 'Chủ niềm vui, tin mừng, tăng nét duyên và không khí ấm áp.' },
+  'Bệnh Phù': { group: 'Bác Sĩ', hanh: 'Thổ', polarity: 'hung', short: 'Nhắc nhở chăm sóc thể lực, ngủ đủ giấc và tránh làm việc quá sức.' },
+  'Đại Hao': { group: 'Bác Sĩ', hanh: 'Hỏa', polarity: 'hung', short: 'Chủ chi tiêu lớn hoặc luân chuyển mạnh, hợp đầu tư có kế hoạch rõ.' },
+  'Phục Binh': { group: 'Bác Sĩ', hanh: 'Hỏa', polarity: 'hung', short: 'Nhắc nhở thận trọng trước chi tiết ẩn khuất trong giao kèo.' },
+  'Quan Phủ': { group: 'Bác Sĩ', hanh: 'Hỏa', polarity: 'hung', short: 'Cần minh bạch hồ sơ, sổ sách và giữ thái độ hòa nhã.' },
+
+  // Vòng Tràng Sinh (12)
+  'Tràng Sinh': { group: 'Tràng Sinh', hanh: 'Thủy', polarity: 'cat', short: 'Khởi đầu sinh sôi, giàu sức sống, bền bỉ và nhân ái.' },
+  'Mộc Dục': { group: 'Tràng Sinh', hanh: 'Thủy', polarity: 'trung', short: 'Ưa cái đẹp, dễ rung động, thích làm mới bản thân.' },
+  'Quan Đới': { group: 'Tràng Sinh', hanh: 'Kim', polarity: 'cat', short: 'Trưởng thành, trọng danh dự và có chí tiến thân.' },
+  'Lâm Quan': { group: 'Tràng Sinh', hanh: 'Kim', polarity: 'cat', short: 'Chín muồi năng lực, tự tin và dễ đảm nhận trọng trách.' },
+  'Đế Vượng': { group: 'Tràng Sinh', hanh: 'Kim', polarity: 'cat', short: 'Khí vượng mạnh mẽ, hào sảng, năng lượng dồi dào.' },
+  'Suy': { group: 'Tràng Sinh', hanh: 'Thủy', polarity: 'trung', short: 'Chậm rãi, thận trọng, hợp giữ gìn hơn là mở rộng quá nhanh.' },
+  'Bệnh': { group: 'Tràng Sinh', hanh: 'Hỏa', polarity: 'hung', short: 'Cần lắng nghe cơ thể và giữ nhịp sinh hoạt điều độ.' },
+  'Tử': { group: 'Tràng Sinh', hanh: 'Hỏa', polarity: 'trung', short: 'Trầm tĩnh, sâu sắc, hợp chiêm nghiệm và gạn lọc điều cốt lõi.' },
+  'Mộ': { group: 'Tràng Sinh', hanh: 'Thổ', polarity: 'cat', short: 'Kho tích trữ, kín đáo, biết giữ gìn tài sản và kinh nghiệm.' },
+  'Tuyệt': { group: 'Tràng Sinh', hanh: 'Thổ', polarity: 'trung', short: 'Khép lại chu kỳ cũ để chuyển sang hướng mới tinh gọn hơn.' },
+  'Thai': { group: 'Tràng Sinh', hanh: 'Thổ', polarity: 'trung', short: 'Ươm mầm ý tưởng mới, giàu trí tưởng tượng và hy vọng.' },
+  'Dưỡng': { group: 'Tràng Sinh', hanh: 'Mộc', polarity: 'cat', short: 'Nuôi dưỡng, chăm chút, bền tâm tích lũy từng bước.' },
+
+  // Lục Cát (6)
+  'Tả Phù': { group: 'Lục Cát', hanh: 'Thổ', polarity: 'cat', short: 'Quý nhân trợ lực trực tiếp, tăng sự đồng hành và nâng đỡ.' },
+  'Hữu Bật': { group: 'Lục Cát', hanh: 'Thủy', polarity: 'cat', short: 'Trợ tinh khéo léo, đa tài, hỗ trợ tinh tế trong công việc.' },
+  'Văn Xương': { group: 'Lục Cát', hanh: 'Kim', polarity: 'cat', short: 'Văn tinh chủ học vấn chính quy, tư duy mạch lạc và thi cử.' },
+  'Văn Khúc': { group: 'Lục Cát', hanh: 'Thủy', polarity: 'cat', short: 'Tài hoa nghệ thuật, hùng biện, tinh tế trong giao tiếp.' },
+  'Thiên Khôi': { group: 'Lục Cát', hanh: 'Hỏa', polarity: 'cat', short: 'Dương quý nhân — hay gặp cơ hội nổi bật và người nâng đỡ rõ rệt.' },
+  'Thiên Việt': { group: 'Lục Cát', hanh: 'Hỏa', polarity: 'cat', short: 'Âm quý nhân — dễ gặp duyên lành và hỗ trợ đúng lúc cần.' },
+
+  // Lục Sát (6)
+  'Kình Dương': { group: 'Lục Sát', hanh: 'Kim', polarity: 'hung', short: 'Quyết liệt, nhanh nhạy nhưng cần tiết chế nóng nảy và va chạm.' },
+  'Đà La': { group: 'Lục Sát', hanh: 'Kim', polarity: 'hung', short: 'Bền bỉ nghiên cứu sâu nhưng dễ chậm trễ nếu do dự quá lâu.' },
+  'Địa Không': { group: 'Lục Sát', hanh: 'Hỏa', polarity: 'hung', short: 'Tư duy khác biệt, sáng tạo táo bạo nhưng dễ gặp biến động bất ngờ.' },
+  'Địa Kiếp': { group: 'Lục Sát', hanh: 'Hỏa', polarity: 'hung', short: 'Dám thử thách giới hạn, nhắc nhở quản trị rủi ro thật chặt.' },
+  'Hỏa Tinh': { group: 'Lục Sát', hanh: 'Hỏa', polarity: 'hung', short: 'Bùng nổ nhanh, nhiệt huyết cao, cần giữ bình tĩnh khi áp lực.' },
+  'Linh Tinh': { group: 'Lục Sát', hanh: 'Hỏa', polarity: 'hung', short: 'Sâu sắc, bền bỉ ngầm, tránh dồn nén cảm xúc quá lâu.' },
+
+  // Tứ Hóa (4)
+  'Hóa Lộc': { group: 'Tứ Hóa', hanh: 'Mộc', polarity: 'cat', short: 'Tứ Hóa chủ duyên tài lộc, sự hanh thông và cảm giác trọn vẹn.' },
+  'Hóa Quyền': { group: 'Tứ Hóa', hanh: 'Mộc', polarity: 'cat', short: 'Tứ Hóa chủ chủ động, năng lực điều hành và vị thế vững vàng.' },
+  'Hóa Khoa': { group: 'Tứ Hóa', hanh: 'Mộc', polarity: 'cat', short: 'Tứ Hóa chủ học thức, uy tín, thanh danh và khả năng hóa giải.' },
+  'Hóa Kỵ': { group: 'Tứ Hóa', hanh: 'Thủy', polarity: 'hung', short: 'Tứ Hóa chủ sự lưu tâm sâu, thử thách cần tháo gỡ bằng tỉnh táo.' },
+
+  // Sao theo Địa Chi năm sinh & Cố định (18)
+  'Thiên Mã': { group: 'Chi Năm', hanh: 'Hỏa', polarity: 'cat', short: 'Năng động, xê dịch, mở rộng cơ hội qua hành động và đi xa.' },
+  'Đào Hoa': { group: 'Chi Năm', hanh: 'Mộc', polarity: 'cat', short: 'Duyên dáng, giàu thẩm mỹ, dễ tạo thiện cảm trong giao tiếp.' },
+  'Hồng Loan': { group: 'Chi Năm', hanh: 'Thủy', polarity: 'cat', short: 'Chủ nhân duyên đẹp, tin hỷ, khéo léo và có gu nghệ thuật.' },
+  'Thiên Hỷ': { group: 'Chi Năm', hanh: 'Thủy', polarity: 'cat', short: 'Lạc quan, vui vẻ, hay mang lại không khí hòa thuận cho gia đình.' },
+  'Hoa Cái': { group: 'Chi Năm', hanh: 'Kim', polarity: 'cat', short: 'Thanh tao, yêu văn hóa nghệ thuật, có phong thái riêng biệt.' },
+  'Kiếp Sát': { group: 'Chi Năm', hanh: 'Hỏa', polarity: 'hung', short: 'Nhắc nhở cẩn trọng trong di chuyển và quyết định vội vàng.' },
+  'Long Trì': { group: 'Chi Năm', hanh: 'Thủy', polarity: 'cat', short: 'Thanh lịch, có duyên với nhà cửa đẹp và đời sống tinh tế.' },
+  'Phượng Các': { group: 'Chi Năm', hanh: 'Thổ', polarity: 'cat', short: 'Sang nhã, am hiểu nghệ thuật, tăng cát khí cho công danh.' },
+  'Giải Thần': { group: 'Chi Năm', hanh: 'Mộc', polarity: 'cat', short: 'Cát tinh hóa giải hiểu lầm, giảm nhẹ trắc trở trong cung vị.' },
+  'Thiên Khốc': { group: 'Chi Năm', hanh: 'Kim', polarity: 'hung', short: 'Giàu cảm xúc, dễ xúc động, khi đắc cách lại có giọng nói truyền cảm.' },
+  'Thiên Hư': { group: 'Chi Năm', hanh: 'Thủy', polarity: 'hung', short: 'Dễ lo âu vô cớ, cần giữ nền tảng thực tế để tăng sự vững tâm.' },
+  'Thiên Đức': { group: 'Chi Năm', hanh: 'Hỏa', polarity: 'cat', short: 'Phúc tinh chủ nhân hậu, hóa giải điều bất lợi nhờ đức độ.' },
+  'Nguyệt Đức': { group: 'Chi Năm', hanh: 'Hỏa', polarity: 'cat', short: 'Hiền hòa, từ ái, đem lại sự thuận lợi mềm mại trong ứng xử.' },
+  'Cô Thần': { group: 'Chi Năm', hanh: 'Thổ', polarity: 'trung', short: 'Ưa độc lập, sâu sắc, đôi khi thích không gian riêng để suy ngẫm.' },
+  'Quả Tú': { group: 'Chi Năm', hanh: 'Thổ', polarity: 'trung', short: 'Kín đáo, tiết kiệm, nên chủ động mở lòng chia sẻ với người thân.' },
+  'Phá Toái': { group: 'Chi Năm', hanh: 'Hỏa', polarity: 'hung', short: 'Dễ gặp lặt vặt làm gián đoạn, cần kiên nhẫn hoàn tất việc nhỏ.' },
+  'Thiên Không': { group: 'Chi Năm', hanh: 'Hỏa', polarity: 'trung', short: 'Thông minh sắc sảo, hướng tới tư duy triết lý và buông bỏ chấp niệm.' },
+  'Lưu Hà': { group: 'Can Năm', hanh: 'Thủy', polarity: 'trung', short: 'Hoạt ngôn, lưu loát, nhắc nhở cẩn trọng khi di chuyển vùng sông nước.' },
+
+  // Sao theo Thiên Can năm sinh (6)
+  'Thiên Quan': { group: 'Can Năm', hanh: 'Hỏa', polarity: 'cat', short: 'Quý nhân trợ giúp trong công việc, đề cao đức hạnh và công tâm.' },
+  'Thiên Phúc': { group: 'Can Năm', hanh: 'Thổ', polarity: 'cat', short: 'Phúc tinh chủ thiện lương, hay gặp may mắn bất ngờ khi sống chân thành.' },
+  'Văn Tinh': { group: 'Can Năm', hanh: 'Hỏa', polarity: 'cat', short: 'Lưu Niên Văn Tinh — tăng duyên học hành, sáng tạo và thi cử.' },
+  'Quốc Ấn': { group: 'Can Năm', hanh: 'Thổ', polarity: 'cat', short: 'Chủ ấn tín, uy tín nghề nghiệp, thuận lợi trong tổ chức và giấy tờ.' },
+  'Đường Phù': { group: 'Can Năm', hanh: 'Mộc', polarity: 'cat', short: 'Chủ nơi ở khang trang, công đường chỉnh tề và phong thái đĩnh đạc.' },
+  'Thiên Trù': { group: 'Can Năm', hanh: 'Thổ', polarity: 'cat', short: 'Lộc ẩm thực, hiếu khách, khéo chăm lo đời sống vật chất ấm cúng.' },
+
+  // Sao theo Tháng sinh (8)
+  'Thiên Hình': { group: 'Tháng Sinh', hanh: 'Hỏa', polarity: 'trung', short: 'Nghiêm minh, kỷ luật cao, hợp luật pháp, y kỹ thuật; tránh quá khắt khe.' },
+  'Thiên Riêu': { group: 'Tháng Sinh', hanh: 'Thủy', polarity: 'trung', short: 'Đa cảm, có khiếu nghệ thuật và trực giác mạnh, cần giữ lý trí tỉnh táo.' },
+  'Thiên Y': { group: 'Tháng Sinh', hanh: 'Thủy', polarity: 'cat', short: 'Có duyên chăm sóc sức khỏe, y dược và hồi phục thể chất tốt.' },
+  'Thiên Giải': { group: 'Tháng Sinh', hanh: 'Hỏa', polarity: 'cat', short: 'Cát tinh giải hạn, giúp tìm ra lối thoát sáng suốt khi gặp khó.' },
+  'Địa Giải': { group: 'Tháng Sinh', hanh: 'Thổ', polarity: 'cat', short: 'Hóa giải trở ngại thực tế, nâng đỡ bình an trong đời sống.' },
+  'Âm Sát': { group: 'Tháng Sinh', hanh: 'Thủy', polarity: 'hung', short: 'Nhắc nhở sống ngay thẳng, tránh nghi kỵ hoặc suy diễn quá đà.' },
+  'Thiên Nguyệt': { group: 'Tháng Sinh', hanh: 'Thổ', polarity: 'hung', short: 'Nhắc giữ ấm cơ thể, điều độ sinh hoạt khi thời tiết thay đổi.' },
+  'Thiên Vu': { group: 'Tháng Sinh', hanh: 'Thổ', polarity: 'cat', short: 'Chủ sự kế thừa, thăng tiến hoặc tiếp nhận trách nhiệm đáng quý.' },
+
+  // Sao theo Giờ sinh & Ngày sinh (6)
+  'Thai Phụ': { group: 'Giờ & Ngày', hanh: 'Kim', polarity: 'cat', short: 'Hỗ trợ học vị, bằng cấp và sự công nhận chuyên môn.' },
+  'Phong Cáo': { group: 'Giờ & Ngày', hanh: 'Thổ', polarity: 'cat', short: 'Chủ khen thưởng, uy tín và ghi nhận đóng góp.' },
+  'Tam Thai': { group: 'Giờ & Ngày', hanh: 'Thủy', polarity: 'cat', short: 'Quang minh, thanh nhã, tăng sự thuận lợi trong giao tế.' },
+  'Bát Tọa': { group: 'Giờ & Ngày', hanh: 'Mộc', polarity: 'cat', short: 'Ổn định, điềm tĩnh, tạo phong thái đáng tin cậy.' },
+  'Ân Quang': { group: 'Giờ & Ngày', hanh: 'Mộc', polarity: 'cat', short: 'Ân đức, quý nhân che chở, hay nhận được sự tử tế từ đời.' },
+  'Thiên Quý': { group: 'Giờ & Ngày', hanh: 'Thổ', polarity: 'cat', short: 'Trọng nghĩa, gặp dịp thuận lợi nhờ uy tín và lòng chân thành.' },
+
+  // Sao theo Mệnh/Thân/Cung cố định (4)
+  'Thiên Tài': { group: 'Mệnh Thân', hanh: 'Thổ', polarity: 'cat', short: 'Chủ tài năng tự nhiên, khéo ứng biến và ham học hỏi.' },
+  'Thiên Thọ': { group: 'Mệnh Thân', hanh: 'Thổ', polarity: 'cat', short: 'Chủ điềm đạm, bền bỉ, sống chừng mực và trường thọ.' },
+  'Thiên Thương': { group: 'Mệnh Thân', hanh: 'Thổ', polarity: 'hung', short: 'An tại Nô Bộc — nhắc nhở chọn bạn kỹ và rạch ròi trong hợp tác.' },
+  'Thiên Sứ': { group: 'Mệnh Thân', hanh: 'Thủy', polarity: 'hung', short: 'An tại Tật Ách — nhắc nhở lắng nghe tín hiệu sức khỏe sớm.' },
+};
+
+// Tứ Hóa lookup by birth year Can index (0=Giáp .. 9=Quý)
+const TU_HOA_BY_CAN = [
+  { loc: 'Liêm Trinh', quyen: 'Phá Quân', khoa: 'Vũ Khúc', ky: 'Thái Dương' }, // Giáp
+  { loc: 'Thiên Cơ', quyen: 'Thiên Lương', khoa: 'Tử Vi', ky: 'Thái Âm' }, // Ất
+  { loc: 'Thiên Đồng', quyen: 'Thiên Cơ', khoa: 'Văn Xương', ky: 'Liêm Trinh' }, // Bính
+  { loc: 'Thái Âm', quyen: 'Thiên Đồng', khoa: 'Thiên Cơ', ky: 'Cự Môn' }, // Đinh
+  { loc: 'Tham Lang', quyen: 'Thái Âm', khoa: 'Hữu Bật', ky: 'Thiên Cơ' }, // Mậu
+  { loc: 'Vũ Khúc', quyen: 'Tham Lang', khoa: 'Thiên Lương', ky: 'Văn Khúc' }, // Kỷ
+  { loc: 'Thái Dương', quyen: 'Vũ Khúc', khoa: 'Thái Âm', ky: 'Thiên Đồng' }, // Canh
+  { loc: 'Cự Môn', quyen: 'Thái Dương', khoa: 'Văn Khúc', ky: 'Văn Xương' }, // Tân
+  { loc: 'Thiên Lương', quyen: 'Tử Vi', khoa: 'Tả Phù', ky: 'Vũ Khúc' }, // Nhâm
+  { loc: 'Phá Quân', quyen: 'Cự Môn', khoa: 'Thái Âm', ky: 'Tham Lang' }, // Quý
+];
+
+const BRIGHTNESS_LABEL = {
+  M: 'Miếu địa',
+  V: 'Vượng địa',
+  Đ: 'Đắc địa',
+  B: 'Bình hòa',
+  H: 'Hãm địa',
+};
+
+const CUC_META = {
+  2: { name: 'Thủy Nhị Cục', hanh: 'Thủy' },
+  3: { name: 'Mộc Tam Cục', hanh: 'Mộc' },
+  4: { name: 'Kim Tứ Cục', hanh: 'Kim' },
+  5: { name: 'Thổ Ngũ Cục', hanh: 'Thổ' },
+  6: { name: 'Hỏa Lục Cục', hanh: 'Hỏa' },
+};
+
+// ===== tuvi-engine.js =====
+// Thiên Thư v3.0 — Full 109-Star Tử Vi Đẩu Số Calculation Engine
+// Includes 14 Chính Tinh + 95 Phụ Tinh (109 stars total), Tứ Hóa, Tuần/Triệt,
+// Đại Vận (10-year), Tiểu Vận (yearly), Lưu Niên & Lưu Nguyệt + Transiting Lưu Tinh.
+
+
+function getTamHopGroup(chiIdx) {
+  // 0: Dan-Ngo-Tuat (2,6,10), 1: Than-Ty-Thin (8,0,4), 2: Ty-Dau-Suu (5,9,1), 3: Hoi-Mao-Mui (11,3,7)
+  if ([2, 6, 10].includes(chiIdx)) return 0;
+  if ([8, 0, 4].includes(chiIdx)) return 1;
+  if ([5, 9, 1].includes(chiIdx)) return 2;
+  return 3;
+}
+
+function computeTuViIndex(lunarDay, cucNum) {
+  let x = 0;
+  while ((lunarDay + x) % cucNum !== 0) x++;
+  const q = (lunarDay + x) / cucNum;
+  if (x === 0) return mod12(2 + q - 1);
+  if (x % 2 === 1) return mod12(2 + q - 1 - x);
+  return mod12(2 + q - 1 + x);
+}
+
+// Compute Tuần Không (2 adjacent branches) from birth year Can & Chi
+function computeTuanKhong(yearCan, yearChi) {
+  const start = mod12(yearChi - yearCan - 2);
+  return [start, mod12(start + 1)];
+}
+
+// Compute Triệt Lộ (2 adjacent branches) from birth year Can
+function computeTrietLo(yearCan) {
+  // Giap/Ky: Than-Dau (8,9); At/Canh: Ngo-Mui (6,7); Binh/Tan: Thin-Ty (4,5); Dinh/Nham: Dan-Mao (2,3); Mau/Quy: Ty-Suu (0,1)
+  const map = [
+    [8, 9],
+    [6, 7],
+    [4, 5],
+    [2, 3],
+    [0, 1],
+  ];
+  return map[yearCan % 5];
+}
+
+// Compute transiting stars (Lưu Niên) for a viewing year
+function computeLuuNien(chart, viewYear, viewMonth = 1) {
+  const targetCC = getCanChiYear(viewYear);
+  const tCan = targetCC.canIdx;
+  const tChi = targetCC.chiIdx;
+  const lunarAge = viewYear - chart.lunar.year + 1;
+
+  // 1. Active Đại Vận
+  let activeDaiVan = chart.daiVanList.find(
+    (dv) => lunarAge >= dv.startAge && lunarAge <= dv.endAge
+  );
+  if (!activeDaiVan) {
+    activeDaiVan = lunarAge < chart.cuc.number ? chart.daiVanList[0] : chart.daiVanList[chart.daiVanList.length - 1];
+  }
+
+  // 2. Tiểu Vận (Yearly cycle by birth year Tam Hợp & gender)
+  // Dan-Ngo-Tuat -> Thin(4); Than-Ty-Thin -> Tuat(10); Ty-Dau-Suu -> Mui(7); Hoi-Mao-Mui -> Suu(1)
+  const tvStartMap = [4, 10, 7, 1];
+  const birthGroup = getTamHopGroup(chart.pillars.year.chiIdx);
+  const tvStart = tvStartMap[birthGroup];
+  const tvDir = chart.gender === 'nam' ? 1 : -1;
+  const ageStep = Math.max(0, lunarAge - 1);
+  const tieuVanChi = mod12(tvStart + tvDir * ageStep);
+
+  // 3. Lưu Thái Tuế at viewing year's Chi
+  const luuThaiTueChi = tChi;
+
+  // 4. Lưu Nguyệt (Monthly palace 1..12 via Đẩu Quân rule)
+  // From Lưu Thái Tuế, count back to birth lunar month, forward to birth hour -> Month 1, then clockwise
+  const thang1Chi = mod12(luuThaiTueChi - (chart.lunar.month - 1) + chart.hourIdx);
+  const luuNguyetChi = mod12(thang1Chi + (viewMonth - 1));
+
+  // 5. Transiting Lưu Tinh (13 key transiting stars including Lưu Tứ Hóa)
+  const locTonMap = [2, 3, 5, 6, 5, 6, 8, 9, 11, 0];
+  const luuLocTon = locTonMap[tCan];
+  const luuKinh = mod12(luuLocTon + 1);
+  const luuDa = mod12(luuLocTon - 1);
+  const maMap = [8, 2, 11, 5]; // Dan-Ngo-Tuat->Than(8), Than-Ty-Thin->Dan(2), Ty-Dau-Suu->Hoi(11), Hoi-Mao-Mui->Ty(5)
+  const luuMa = maMap[getTamHopGroup(tChi)];
+  const luuTangMon = mod12(tChi + 2);
+  const luuBachHo = mod12(tChi + 8);
+  const luuThienKhoc = mod12(6 - tChi);
+  const luuThienHu = mod12(6 + tChi);
+
+  const byChi = Array.from({ length: 12 }, () => []);
+  const addLuu = (chi, name, polarity = 'trung') => {
+    byChi[mod12(chi)].push({ name, polarity, isLuu: true });
+  };
+
+  addLuu(luuThaiTueChi, 'L.Thái Tuế', 'trung');
+  addLuu(luuLocTon, 'L.Lộc Tồn', 'cat');
+  addLuu(luuMa, 'L.Thiên Mã', 'cat');
+  addLuu(luuKinh, 'L.Kình Dương', 'hung');
+  addLuu(luuDa, 'L.Đà La', 'hung');
+  addLuu(luuTangMon, 'L.Tang Môn', 'hung');
+  addLuu(luuBachHo, 'L.Bạch Hổ', 'hung');
+  addLuu(luuThienKhoc, 'L.Thiên Khốc', 'hung');
+  addLuu(luuThienHu, 'L.Thiên Hư', 'hung');
+
+  // Lưu Tứ Hóa by viewing year's Thiên Can
+  const luuTuHoaDef = TU_HOA_BY_CAN[tCan];
+  const findStarChi = (starName) => chart.starPositions[starName];
+  const lLocChi = findStarChi(luuTuHoaDef.loc);
+  const lQuyenChi = findStarChi(luuTuHoaDef.quyen);
+  const lKhoaChi = findStarChi(luuTuHoaDef.khoa);
+  const lKyChi = findStarChi(luuTuHoaDef.ky);
+  if (lLocChi !== undefined) addLuu(lLocChi, 'L.Hóa Lộc', 'cat');
+  if (lQuyenChi !== undefined) addLuu(lQuyenChi, 'L.Hóa Quyền', 'cat');
+  if (lKhoaChi !== undefined) addLuu(lKhoaChi, 'L.Hóa Khoa', 'cat');
+  if (lKyChi !== undefined) addLuu(lKyChi, 'L.Hóa Kỵ', 'hung');
+
+  return {
+    viewYear,
+    viewMonth,
+    yearCC: targetCC,
+    lunarAge,
+    activeDaiVan,
+    tieuVanChi,
+    tieuVanPalace: chart.palaces[tieuVanChi].name,
+    luuThaiTueChi,
+    luuThaiTuePalace: chart.palaces[luuThaiTueChi].name,
+    luuNguyetChi,
+    luuNguyetPalace: chart.palaces[luuNguyetChi].name,
+    thang1Chi,
+    luuTuHoa: {
+      loc: { target: luuTuHoaDef.loc, chi: lLocChi, palace: chart.palaces[lLocChi]?.name },
+      quyen: { target: luuTuHoaDef.quyen, chi: lQuyenChi, palace: chart.palaces[lQuyenChi]?.name },
+      khoa: { target: luuTuHoaDef.khoa, chi: lKhoaChi, palace: chart.palaces[lKhoaChi]?.name },
+      ky: { target: luuTuHoaDef.ky, chi: lKyChi, palace: chart.palaces[lKyChi]?.name },
+    },
+    starsByChi: byChi,
+  };
+}
+
+function generateTuViChart({
+  name = 'Đương số',
+  day,
+  month,
+  year,
+  calendarType = 'solar',
+  lunarLeap = false,
+  hourIdx = 0,
+  gender = 'nam',
+  viewYear = new Date().getFullYear(),
+  viewMonth = new Date().getMonth() + 1,
+}) {
+  let solar, lunar;
+  if (calendarType === 'lunar') {
+    const s = convertLunar2Solar(day, month, year, lunarLeap, 7) || { day, month, year };
+    solar = s;
+    lunar = { day, month, year, leap: lunarLeap, jd: jdFromDate(s.day, s.month, s.year) };
+  } else {
+    solar = { day, month, year };
+    lunar = convertSolar2Lunar(day, month, year, 7);
+  }
+
+  const yearCC = getCanChiYear(lunar.year);
+  const monthCC = getCanChiMonth(lunar.month, lunar.year);
+  const dayCC = getCanChiDay(lunar.jd);
+  const hourCC = getCanChiHour(hourIdx, dayCC.canIdx);
+
+  const yearCan = yearCC.canIdx;
+  const yearChi = yearCC.chiIdx;
+  const lMonth = lunar.month;
+  const lDay = lunar.day;
+
+  // Âm/Dương Nam/Nữ
+  const isYangYear = yearCan % 2 === 0;
+  const isMale = gender === 'nam';
+  const amDuongLabel = `${isYangYear ? 'Dương' : 'Âm'} ${isMale ? 'Nam' : 'Nữ'}`;
+  const isThuan = (isYangYear && isMale) || (!isYangYear && !isMale);
+  const dir = isThuan ? 1 : -1;
+
+  // Cung Mệnh & Cung Thân
+  const menhIdx = mod12(2 + (lMonth - 1) - hourIdx);
+  const thanIdx = mod12(2 + (lMonth - 1) + hourIdx);
+
+  // Ngũ Hành Cục (Ngũ Hổ Độn on Mệnh)
+  const danCan = ((yearCan % 5) * 2 + 2) % 10;
+  const menhCan = (danCan + mod12(menhIdx - 2)) % 10;
+  const menhPillar = getHoaGiap(menhCan, menhIdx);
+  const hanhToCuc = { Thủy: 2, Mộc: 3, Kim: 4, Thổ: 5, Hỏa: 6 };
+  const cucNum = hanhToCuc[menhPillar.hanh];
+  const cuc = { number: cucNum, ...CUC_META[cucNum] };
+
+  // Build 12 palace shells indexed by Chi (0=Tý .. 11=Hợi)
+  const palaces = Array.from({ length: 12 }, (_, chiIdx) => {
+    const offset = mod12(chiIdx - menhIdx);
+    const palaceCan = (danCan + mod12(chiIdx - 2)) % 10;
+    return {
+      chiIdx,
+      chiName: DIA_CHI[chiIdx],
+      canName: THIEN_CAN[palaceCan],
+      canChi: `${THIEN_CAN[palaceCan]} ${DIA_CHI[chiIdx]}`,
+      name: PALACE_NAMES[offset],
+      palaceOrder: offset,
+      isMenh: chiIdx === menhIdx,
+      isThan: chiIdx === thanIdx,
+      daiVan: null,
+      tuan: false,
+      triet: false,
+      chinhTinh: [],
+      phuTinh: [],
+    };
+  });
+
+  // Đại Vận (10-year cycles starting from Mệnh)
+  const daiVanList = [];
+  for (let i = 0; i < 12; i++) {
+    const chiIdx = mod12(menhIdx + dir * i);
+    const startAge = cucNum + i * 10;
+    const endAge = startAge + 9;
+    const startYear = lunar.year + startAge - 1;
+    const endYear = lunar.year + endAge - 1;
+    const dv = {
+      index: i,
+      chiIdx,
+      chiName: DIA_CHI[chiIdx],
+      palaceName: palaces[chiIdx].name,
+      startAge,
+      endAge,
+      startYear,
+      endYear,
+    };
+    palaces[chiIdx].daiVan = dv;
+    daiVanList.push(dv);
+  }
+
+  // Tuần Không & Triệt Lộ
+  const tuanPair = computeTuanKhong(yearCan, yearChi);
+  const trietPair = computeTrietLo(yearCan);
+  tuanPair.forEach((c) => { palaces[c].tuan = true; });
+  trietPair.forEach((c) => { palaces[c].triet = true; });
+
+  // Helper to place stars and track positions
+  const starPositions = {};
+  let totalStarsPlaced = 0;
+
+  function placeChinh(starName, chi) {
+    const c = mod12(chi);
+    const meta = CHINH_TINH_META[starName];
+    const brightness = meta.brightness[c];
+    palaces[c].chinhTinh.push({
+      name: starName,
+      brightness,
+      hanh: meta.hanh,
+      polarity: meta.polarity,
+      short: meta.short,
+    });
+    starPositions[starName] = c;
+    totalStarsPlaced++;
+  }
+
+  function placePhu(starName, chi) {
+    const c = mod12(chi);
+    const meta = PHU_TINH_META[starName];
+    if (!meta) throw new Error(`Missing metadata for star: ${starName}`);
+    palaces[c].phuTinh.push({
+      name: starName,
+      group: meta.group,
+      hanh: meta.hanh,
+      polarity: meta.polarity,
+      short: meta.short,
+    });
+    starPositions[starName] = c;
+    totalStarsPlaced++;
+  }
+
+  // === 1. 14 CHÍNH TINH ===
+  const tuViIdx = computeTuViIndex(lDay, cucNum);
+  placeChinh('Tử Vi', tuViIdx);
+  placeChinh('Thiên Cơ', tuViIdx - 1);
+  placeChinh('Thái Dương', tuViIdx - 3);
+  placeChinh('Vũ Khúc', tuViIdx - 4);
+  placeChinh('Thiên Đồng', tuViIdx - 5);
+  placeChinh('Liêm Trinh', tuViIdx - 8);
+
+  const thienPhuIdx = mod12(4 - tuViIdx);
+  placeChinh('Thiên Phủ', thienPhuIdx);
+  placeChinh('Thái Âm', thienPhuIdx + 1);
+  placeChinh('Tham Lang', thienPhuIdx + 2);
+  placeChinh('Cự Môn', thienPhuIdx + 3);
+  placeChinh('Thiên Tướng', thienPhuIdx + 4);
+  placeChinh('Thiên Lương', thienPhuIdx + 5);
+  placeChinh('Thất Sát', thienPhuIdx + 6);
+  placeChinh('Phá Quân', thienPhuIdx + 10);
+
+  // === 2. VÒNG THÁI TUẾ (12) ===
+  const thaiTueSeq = [
+    'Thái Tuế', 'Thiếu Dương', 'Tang Môn', 'Thiếu Âm', 'Quan Phù', 'Tử Phù',
+    'Tuế Phá', 'Long Đức', 'Bạch Hổ', 'Phúc Đức', 'Điếu Khách', 'Trực Phù',
+  ];
+  thaiTueSeq.forEach((s, i) => placePhu(s, yearChi + i));
+
+  // === 3. LỘC TỒN & VÒNG BÁC SĨ (13) ===
+  const locTonMap = [2, 3, 5, 6, 5, 6, 8, 9, 11, 0];
+  const locTonIdx = locTonMap[yearCan];
+  placePhu('Lộc Tồn', locTonIdx);
+  const bacSiSeq = [
+    'Bác Sĩ', 'Lực Sĩ', 'Thanh Long', 'Tiểu Hao', 'Tướng Quân', 'Tấu Thư',
+    'Phi Liêm', 'Hỷ Thần', 'Bệnh Phù', 'Đại Hao', 'Phục Binh', 'Quan Phủ',
+  ];
+  bacSiSeq.forEach((s, i) => placePhu(s, locTonIdx + dir * i));
+
+  // === 4. VÒNG TRÀNG SINH (12) ===
+  const trangSinhStartMap = { 2: 8, 3: 11, 4: 5, 5: 8, 6: 2 };
+  const tsStart = trangSinhStartMap[cucNum];
+  const trangSinhSeq = [
+    'Tràng Sinh', 'Mộc Dục', 'Quan Đới', 'Lâm Quan', 'Đế Vượng', 'Suy',
+    'Bệnh', 'Tử', 'Mộ', 'Tuyệt', 'Thai', 'Dưỡng',
+  ];
+  trangSinhSeq.forEach((s, i) => placePhu(s, tsStart + dir * i));
+
+  // === 5. LỤC CÁT (6) ===
+  const taPhuIdx = mod12(4 + (lMonth - 1));
+  const huuBatIdx = mod12(10 - (lMonth - 1));
+  const vanXuongIdx = mod12(10 - hourIdx);
+  const vanKhucIdx = mod12(4 + hourIdx);
+  const khoiMap = [1, 0, 11, 11, 1, 0, 6, 6, 3, 3];
+  const vietMap = [7, 8, 9, 9, 7, 8, 2, 2, 5, 5];
+  placePhu('Tả Phù', taPhuIdx);
+  placePhu('Hữu Bật', huuBatIdx);
+  placePhu('Văn Xương', vanXuongIdx);
+  placePhu('Văn Khúc', vanKhucIdx);
+  placePhu('Thiên Khôi', khoiMap[yearCan]);
+  placePhu('Thiên Việt', vietMap[yearCan]);
+
+  // === 6. LỤC SÁT (6) ===
+  placePhu('Kình Dương', locTonIdx + 1);
+  placePhu('Đà La', locTonIdx - 1);
+  placePhu('Địa Không', 11 - hourIdx);
+  placePhu('Địa Kiếp', 11 + hourIdx);
+  const yGroup = getTamHopGroup(yearChi);
+  const hoaStartMap = [1, 2, 3, 9]; // Dan-Ngo-Tuat:Suu, Than-Ty-Thin:Dan, Ty-Dau-Suu:Mao, Hoi-Mao-Mui:Dau
+  const linhStartMap = [3, 10, 10, 10]; // Dan-Ngo-Tuat:Mao, others:Tuat
+  placePhu('Hỏa Tinh', hoaStartMap[yGroup] + dir * hourIdx);
+  placePhu('Linh Tinh', linhStartMap[yGroup] - dir * hourIdx);
+
+  // === 7. TỨ HÓA (4) ===
+  const tuHoaDef = TU_HOA_BY_CAN[yearCan];
+  const tuHoa = {
+    loc: { target: tuHoaDef.loc, chi: starPositions[tuHoaDef.loc] },
+    quyen: { target: tuHoaDef.quyen, chi: starPositions[tuHoaDef.quyen] },
+    khoa: { target: tuHoaDef.khoa, chi: starPositions[tuHoaDef.khoa] },
+    ky: { target: tuHoaDef.ky, chi: starPositions[tuHoaDef.ky] },
+  };
+  placePhu('Hóa Lộc', tuHoa.loc.chi);
+  placePhu('Hóa Quyền', tuHoa.quyen.chi);
+  placePhu('Hóa Khoa', tuHoa.khoa.chi);
+  placePhu('Hóa Kỵ', tuHoa.ky.chi);
+
+  // === 8. SAO THEO ĐỊA CHI NĂM SINH & LƯU HÀ (18) ===
+  const maMap = [8, 2, 11, 5];
+  const daoHoaMap = [3, 9, 6, 0]; // Dan-Ngo-Tuat->Mao, Than-Ty-Thin->Dau, Ty-Dau-Suu->Ngo, Hoi-Mao-Mui->Ty
+  const hoaCaiMap = [10, 4, 1, 7];
+  const kiepSatMap = [11, 5, 2, 8];
+  const coThanMap = [2, 2, 5, 5, 5, 8, 8, 8, 11, 11, 11, 2]; // Hoi-Ty-Suu:Dan, Dan-Mao-Thin:Ty, Ty-Ngo-Mui:Than, Than-Dau-Tuat:Hoi
+  const quaTuMap = [10, 10, 1, 1, 1, 4, 4, 4, 7, 7, 7, 10];
+  const phaToaiMap = [5, 1, 9]; // Ty-Ngo-Mao-Dau->Ty(5), Thin-Tuat-Suu-Mui->Suu(1), Dan-Than-Ty-Hoi->Dau(9)
+  const luuHaMap = [9, 10, 7, 4, 5, 6, 8, 3, 11, 2]; // by yearCan
+
+  placePhu('Thiên Mã', maMap[yGroup]);
+  placePhu('Đào Hoa', daoHoaMap[yGroup]);
+  placePhu('Hồng Loan', 3 - yearChi);
+  placePhu('Thiên Hỷ', 9 - yearChi);
+  placePhu('Hoa Cái', hoaCaiMap[yGroup]);
+  placePhu('Kiếp Sát', kiepSatMap[yGroup]);
+  placePhu('Long Trì', 4 + yearChi);
+  const phuongCacIdx = mod12(10 - yearChi);
+  placePhu('Phượng Các', phuongCacIdx);
+  placePhu('Giải Thần', phuongCacIdx);
+  placePhu('Thiên Khốc', 6 - yearChi);
+  placePhu('Thiên Hư', 6 + yearChi);
+  placePhu('Thiên Đức', 9 + yearChi);
+  placePhu('Nguyệt Đức', 5 + yearChi);
+  placePhu('Cô Thần', coThanMap[yearChi]);
+  placePhu('Quả Tú', quaTuMap[yearChi]);
+  placePhu('Phá Toái', phaToaiMap[yearChi % 3]);
+  placePhu('Thiên Không', yearChi + 1);
+  placePhu('Lưu Hà', luuHaMap[yearCan]);
+
+  // === 9. SAO THEO THIÊN CAN NĂM SINH (6) ===
+  const thienQuanMap = [7, 4, 5, 2, 3, 9, 11, 9, 10, 6];
+  const thienPhucMap = [9, 8, 0, 11, 3, 2, 6, 5, 6, 5];
+  const vanTinhMap = [5, 6, 8, 9, 8, 9, 11, 0, 2, 3];
+  const thienTruMap = [5, 6, 0, 5, 6, 8, 2, 6, 9, 10];
+  placePhu('Thiên Quan', thienQuanMap[yearCan]);
+  placePhu('Thiên Phúc', thienPhucMap[yearCan]);
+  placePhu('Văn Tinh', vanTinhMap[yearCan]);
+  placePhu('Quốc Ấn', locTonIdx + 8);
+  placePhu('Đường Phù', locTonIdx - 7);
+  placePhu('Thiên Trù', thienTruMap[yearCan]);
+
+  // === 10. SAO THEO THÁNG SINH (8) ===
+  const thienHinhIdx = mod12(9 + (lMonth - 1));
+  const thienRieuIdx = mod12(1 + (lMonth - 1));
+  const amSatMap = [2, 0, 10, 8, 6, 4, 2, 0, 10, 8, 6, 4];
+  const thienNguyetMap = [10, 5, 4, 2, 7, 3, 11, 7, 2, 6, 10, 2];
+  const thienVuMap = [5, 8, 2, 11]; // Tỵ, Thân, Dần, Hợi repeating
+  placePhu('Thiên Hình', thienHinhIdx);
+  placePhu('Thiên Riêu', thienRieuIdx);
+  placePhu('Thiên Y', thienRieuIdx);
+  placePhu('Thiên Giải', 8 + (lMonth - 1));
+  placePhu('Địa Giải', 7 + (lMonth - 1));
+  placePhu('Âm Sát', amSatMap[(lMonth - 1) % 12]);
+  placePhu('Thiên Nguyệt', thienNguyetMap[(lMonth - 1) % 12]);
+  placePhu('Thiên Vu', thienVuMap[(lMonth - 1) % 4]);
+
+  // === 11. SAO THEO GIỜ SINH & NGÀY SINH (6) ===
+  placePhu('Thai Phụ', 6 + hourIdx);
+  placePhu('Phong Cáo', 2 + hourIdx);
+  placePhu('Tam Thai', taPhuIdx + (lDay - 1));
+  placePhu('Bát Tọa', huuBatIdx - (lDay - 1));
+  placePhu('Ân Quang', vanXuongIdx + (lDay - 2));
+  placePhu('Thiên Quý', vanKhucIdx - (lDay - 2));
+
+  // === 12. SAO THEO MỆNH - THÂN - CUNG CỐ ĐỊNH (4) ===
+  const noBocIdx = mod12(menhIdx + 5);
+  const tatAchIdx = mod12(menhIdx + 7);
+  placePhu('Thiên Tài', menhIdx + yearChi);
+  placePhu('Thiên Thọ', thanIdx + yearChi);
+  placePhu('Thiên Thương', noBocIdx);
+  placePhu('Thiên Sứ', tatAchIdx);
+
+  // Sort phụ tinh inside each palace so Tứ Hóa & Lục Cát / Lục Sát appear prominently first
+  const groupPriority = {
+    'Tứ Hóa': 1,
+    'Lộc Tồn': 2,
+    'Lục Cát': 3,
+    'Lục Sát': 4,
+    'Chi Năm': 5,
+    'Can Năm': 6,
+    'Tháng Sinh': 7,
+    'Giờ & Ngày': 8,
+    'Mệnh Thân': 9,
+    'Thái Tuế': 10,
+    'Bác Sĩ': 11,
+    'Tràng Sinh': 12,
+  };
+  palaces.forEach((p) => {
+    p.phuTinh.sort((a, b) => (groupPriority[a.group] || 99) - (groupPriority[b.group] || 99));
+  });
+
+  // Add palace names to Tứ Hóa summary
+  Object.values(tuHoa).forEach((item) => {
+    item.palace = palaces[item.chi].name;
+    item.chiName = DIA_CHI[item.chi];
+  });
+
+  const chart = {
+    name,
+    gender,
+    genderLabel: isMale ? 'Nam' : 'Nữ',
+    amDuongLabel,
+    isThuan,
+    solar,
+    lunar,
+    hourIdx,
+    hourInfo: CANH_GIO[hourIdx],
+    pillars: {
+      year: yearCC,
+      month: monthCC,
+      day: dayCC,
+      hour: hourCC,
+    },
+    banMenh: {
+      napAm: yearCC.napAm,
+      hanh: yearCC.hanh,
+      meaning: yearCC.meaning,
+    },
+    cuc,
+    menhIdx,
+    thanIdx,
+    menhChi: DIA_CHI[menhIdx],
+    thanChi: DIA_CHI[thanIdx],
+    thanPalaceName: palaces[thanIdx].name,
+    tuanPair: tuanPair.map((c) => DIA_CHI[c]),
+    trietPair: trietPair.map((c) => DIA_CHI[c]),
+    tuHoa,
+    totalStars: totalStarsPlaced,
+    palaces,
+    daiVanList,
+    starPositions,
+  };
+
+  chart.luuNien = computeLuuNien(chart, viewYear, viewMonth);
+  return chart;
+}
+
+// Traditional 4x4 grid coordinates (row 0..3, col 0..3)
+// Top: Ty(5), Ngo(6), Mui(7), Than(8)
+// Mid-1: Thin(4), [center], Dau(9)
+// Mid-2: Mao(3), [center], Tuat(10)
+// Bot: Dan(2), Suu(1), Ty(0), Hoi(11)
+const GRID_4X4_POSITIONS = [
+  { chi: 5, area: 'ty5' },
+  { chi: 6, area: 'ngo' },
+  { chi: 7, area: 'mui' },
+  { chi: 8, area: 'than' },
+  { chi: 4, area: 'thin' },
+  { chi: 9, area: 'dau' },
+  { chi: 3, area: 'mao' },
+  { chi: 10, area: 'tuat' },
+  { chi: 2, area: 'dan' },
+  { chi: 1, area: 'suu' },
+  { chi: 0, area: 'ty0' },
+  { chi: 11, area: 'hoi' },
+];
+
+const $=s=>document.querySelector(s),dlg=$('dialog'),view=$('#view')
+const today=()=>new Date(new Date(Date.now()+7*36e5).toISOString().slice(0,10)+'T00:00:00Z')
+let date=today(),info,chart,deck,month,year
+const iso=d=>d.toISOString().slice(0,10), vn=d=>iso(d).split('-').reverse().join('/')
+const label={home:'Hôm nay',lich:'Lịch âm',ngaytot:'Ngày tốt',xuathanh:'Xuất hành',tuvi:'Tử Vi',tuonghop:'Tương hợp',xemtuoi:'Xem tuổi',phongthuy:'Phong thủy',tarot:'Tarot',thansohoc:'Thần số học',giacmo:'Giấc mơ',kinhdich:'Kinh Dịch',tienich:'Tiện ích',hoso:'Hồ sơ',more:'Tất cả tiện ích'}
+const groups=[[0,4],[4,8],[8,9],[9,14]]
+const btn=(id,t=label[id],cls='')=>'<button type="button" class="'+cls+'" data-go="'+id+'">'+t+'</button>'
+function show(title,html){
+ $('#heading').textContent=title;view.innerHTML=html;watchReading()
+ if(!dlg.open)dlg.showModal()
+ dlg.scrollTop=0
+}
+const birth='<label>Ngày sinh dương lịch<input required name="birth" type="date" min="1800-01-01" max="'+iso(today())+'"></label>'
+const gender=k=>'<label>Giới tính<select name="'+k+'"><option value="nam">Nam</option><option value="nu">Nữ</option></select></label>'
+const yr=(key,title)=>'<label>'+title+'<input type="number" required min="1800" max="2199" name="'+key+'"></label>'
+function form(id,fields,action,callback){
+ show(label[id],'<form autocomplete="off">'+fields+'<button class="primary">'+action+'</button></form><section id="result" aria-live="polite"></section>')
+ $('form').onsubmit=e=>{e.preventDefault();callback(Object.fromEntries(new FormData(e.target)),$('#result'))}
+}
+// ===== tuvi-readings.js =====
+// Thiên Thư v3.0 — Deep Readings Synthesizer
+// 5 Core Chapters + 12 Dynamic Per-Palace Essays + Đại Vận / Lưu Niên Interpretation
+// Responsible framing: reflective, culturally grounded, no fatalistic destiny scores,
+// no definitive health or financial predictions.
+
+
+
+function getPalaceByName(chart, name) {
+  return chart.palaces.find((p) => p.name === name) || chart.palaces[0];
+}
+
+function getTamHopPalaces(chart, chiIdx) {
+  return [
+    chart.palaces[chiIdx],
+    chart.palaces[mod12(chiIdx + 4)],
+    chart.palaces[mod12(chiIdx + 8)],
+  ];
+}
+
+function getXungChieuPalace(chart, chiIdx) {
+  return chart.palaces[mod12(chiIdx + 6)];
+}
+
+function summarizeStarsInPalace(chart, palace) {
+  const chinh = palace.chinhTinh;
+  const xung = getXungChieuPalace(chart, palace.chiIdx);
+  const isVCD = chinh.length === 0;
+  const effectiveChinh = isVCD ? xung.chinhTinh : chinh;
+
+  const tuHoa = palace.phuTinh.filter((s) => s.group === 'Tứ Hóa');
+  const lucCat = palace.phuTinh.filter((s) => s.group === 'Lục Cát' || s.name === 'Lộc Tồn' || s.name === 'Thiên Mã');
+  const lucSat = palace.phuTinh.filter((s) => s.group === 'Lục Sát');
+  const notableCat = palace.phuTinh.filter(
+    (s) =>
+      s.polarity === 'cat' &&
+      !['Lục Cát', 'Tứ Hóa', 'Lộc Tồn'].includes(s.group) &&
+      ['Đào Hoa', 'Hồng Loan', 'Thiên Hỷ', 'Long Trì', 'Phượng Các', 'Thiên Quan', 'Thiên Phúc', 'Quốc Ấn', 'Thiên Giải', 'Địa Giải', 'Thiên Y', 'Ân Quang', 'Thiên Quý', 'Thanh Long', 'Tấu Thư'].includes(s.name)
+  );
+  const notableAlert = palace.phuTinh.filter(
+    (s) =>
+      s.polarity === 'hung' &&
+      !['Lục Sát', 'Tứ Hóa'].includes(s.group) &&
+      ['Tang Môn', 'Bạch Hổ', 'Đại Hao', 'Tiểu Hao', 'Bệnh Phù', 'Thiên Khốc', 'Thiên Hư', 'Cô Thần', 'Quả Tú', 'Thiên Hình'].includes(s.name)
+  );
+
+  return { chinh, xung, isVCD, effectiveChinh, tuHoa, lucCat, lucSat, notableCat, notableAlert };
+}
+
+// Công thức chấm điểm cung minh bạch (công bố công khai trên giao diện):
+// +1 mỗi cát tinh phụ tinh & Hóa Lộc / Hóa Quyền / Hóa Khoa;
+// −1 mỗi hung/sát tinh phụ tinh & Hóa Kỵ (không tính vòng Tràng Sinh ở chân ô).
+// Điểm ≥ 2: Thuận lợi · 0..1: Trung bình · ≤ −1: Cần lưu ý.
+function computePalaceVerdict(palace) {
+  let catCount = 0;
+  let hungCount = 0;
+  palace.phuTinh.forEach((s) => {
+    if (s.group === 'Tràng Sinh') return;
+    if (s.polarity === 'cat') catCount++;
+    else if (s.polarity === 'hung') hungCount++;
+  });
+  const score = catCount - hungCount;
+  let level = 'mid';
+  let label = 'Trung bình';
+  if (score >= 2) {
+    level = 'good';
+    label = 'Thuận lợi';
+  } else if (score <= -1) {
+    level = 'bad';
+    label = 'Cần lưu ý';
+  }
+  return { score, catCount, hungCount, level, label };
+}
+
+function computeTamPhuongTuChinh(chart, chiIdx) {
+  const indices = [chiIdx, mod12(chiIdx + 4), mod12(chiIdx + 8), mod12(chiIdx + 6)];
+  const items = indices.map((c, idx) => {
+    const p = chart.palaces[c];
+    const v = computePalaceVerdict(p);
+    const role = idx === 0 ? 'Bản cung' : idx === 3 ? 'Xung chiếu' : 'Tam hợp';
+    return { palace: p, verdict: v, role };
+  });
+  const totalScore = items.reduce((sum, it) => sum + it.verdict.score, 0);
+  const avgScore = Math.round((totalScore / 4) * 10) / 10;
+  let level = 'mid';
+  let label = 'Trung bình';
+  if (totalScore >= 6) {
+    level = 'good';
+    label = 'Thuận lợi';
+  } else if (totalScore <= -2) {
+    level = 'bad';
+    label = 'Cần lưu ý';
+  }
+  return { items, totalScore, avgScore, level, label };
+}
+
+function getPalaceTrangSinh(palace) {
+  return palace.phuTinh.find((s) => s.group === 'Tràng Sinh') || null;
+}
+
+function generateVanNamSentences(chart) {
+  const ln = chart.luuNien;
+  const tvPalace = chart.palaces[ln.tieuVanChi];
+  const ttPalace = chart.palaces[ln.luuThaiTueChi];
+  const tvStars = tvPalace.chinhTinh.length
+    ? describeBrightness(tvPalace.chinhTinh)
+    : `Vô Chính Diệu (chiếu từ ${getXungChieuPalace(chart, tvPalace.chiIdx).name})`;
+  const ttStars = ttPalace.chinhTinh.length
+    ? describeBrightness(ttPalace.chinhTinh)
+    : `Vô Chính Diệu (chiếu từ ${getXungChieuPalace(chart, ttPalace.chiIdx).name})`;
+
+  const tieuHan = `Tiểu hạn năm ${ln.viewYear} (${ln.lunarAge} tuổi âm) đáo cung ${tvPalace.name} (${tvPalace.canChi}) với ${tvStars}, đưa trọng tâm hành động của năm xoay quanh ${PALACE_META[tvPalace.name].domain.toLowerCase()}.`;
+  const luuThaiTue = `Lưu Thái Tuế nhập cung ${ttPalace.name} (${ttPalace.canChi}) có ${ttStars}, làm nổi bật các sự kiện và mối quan tâm về ${PALACE_META[ttPalace.name].domain.toLowerCase()} trong năm ${ln.yearCC.text}.`;
+  const luuTuHoa = `Lưu Tứ Hóa can ${ln.yearCC.can} mở duyên thuận tại ${ln.luuTuHoa.loc.palace || '—'} (L.Hóa Lộc), tăng chủ động ở ${ln.luuTuHoa.quyen.palace || '—'} (L.Hóa Quyền), trợ trí tại ${ln.luuTuHoa.khoa.palace || '—'} (L.Hóa Khoa) và nhắc thận trọng ở ${ln.luuTuHoa.ky.palace || '—'} (L.Hóa Kỵ).`;
+  return { tieuHan, luuThaiTue, luuTuHoa };
+}
+
+function buildLuuNienAgeTable(chart, startAge = 13, endAge = 60) {
+  const rows = [];
+  const birthYear = chart.lunar.year;
+  const currentAge = chart.luuNien.lunarAge;
+  for (let age = startAge; age <= endAge; age++) {
+    const yr = birthYear + age - 1;
+    const ln = computeLuuNien(chart, yr, 1);
+    rows.push({
+      age,
+      year: yr,
+      yearCC: ln.yearCC.text,
+      daiVan: `${ln.activeDaiVan.palaceName} (${ln.activeDaiVan.startAge}–${ln.activeDaiVan.endAge})`,
+      tieuVan: `${ln.tieuVanPalace} (${DIA_CHI[ln.tieuVanChi]})`,
+      luuThaiTue: `${ln.luuThaiTuePalace} (${DIA_CHI[ln.luuThaiTueChi]})`,
+      luuLoc: ln.luuTuHoa.loc.palace || '—',
+      luuKy: ln.luuTuHoa.ky.palace || '—',
+      isCurrent: age === currentAge,
+    });
+  }
+  return rows;
+}
+
+function describeBrightness(chinhList) {
+  if (!chinhList.length) return '';
+  return chinhList
+    .map((s) => `${s.name} (${BRIGHTNESS_LABEL[s.brightness] || s.brightness})`)
+    .join(' và ');
+}
+
+// Generate 12 rich per-palace essays based on the actual stars in each palace
+function generatePalaceEssays(chart) {
+  // Ordered cleanly starting from Mệnh -> Phụ Mẫu -> ... -> Huynh Đệ
+  const orderedPalaces = [...chart.palaces].sort((a, b) => a.palaceOrder - b.palaceOrder);
+
+  return orderedPalaces.map((palace) => {
+    const meta = PALACE_META[palace.name];
+    const info = summarizeStarsInPalace(chart, palace);
+    const sentences = [];
+
+    // 1. Opening with Palace position, Chính Tinh (or Vô Chính Diệu + Xung Chiếu)
+    if (!info.isVCD) {
+      const chinhDesc = describeBrightness(info.chinh);
+      const traits = info.chinh.map((s) => CHINH_TINH_META[s.name].short.replace(/\.$/, '')).join('; ');
+      sentences.push(
+        `Cung ${palace.name} tọa tại ${palace.canChi} có Chính tinh ${chinhDesc} thủ chiếu — ${traits}.`
+      );
+      const hasStrong = info.chinh.some((s) => ['M', 'V', 'Đ'].includes(s.brightness));
+      const hasHam = info.chinh.some((s) => s.brightness === 'H');
+      if (hasStrong && !hasHam) {
+        sentences.push(
+          `Chính tinh ở vị trí sáng sủa giúp khía cạnh ${meta.domain.toLowerCase()} thể hiện khá rõ nét, dễ phát huy điểm mạnh tự nhiên khi giữ được sự nhất quán.`
+        );
+      } else if (hasHam) {
+        sentences.push(
+          `Do có sao ở thế Hãm địa, phương diện ${meta.domain.toLowerCase()} thường đòi hỏi sự kiên nhẫn rèn luyện, tránh vội vàng và nên lắng nghe góc nhìn đa chiều trước quyết định lớn.`
+        );
+      } else {
+        sentences.push(
+          `Khí tượng Chính tinh ở mức bình hòa, cho thấy phương diện ${meta.domain.toLowerCase()} phát triển theo nhịp bền bỉ, phụ thuộc nhiều vào lựa chọn chủ động của đương số.`
+        );
+      }
+    } else {
+      const xungStars = info.xung.chinhTinh.length
+        ? describeBrightness(info.xung.chinhTinh)
+        : 'các sao tam hợp chiếu về';
+      sentences.push(
+        `Cung ${palace.name} tại ${palace.canChi} thuộc thế Vô Chính Diệu (không có Chính tinh tọa thủ), mượn năng lượng từ cung xung chiếu ${info.xung.name} (${info.xung.chiName}) với ${xungStars}.`
+      );
+      sentences.push(
+        `Theo cổ thư, cung Vô Chính Diệu thường linh hoạt, dễ thích nghi với hoàn cảnh xung quanh; phương diện ${meta.domain.toLowerCase()} sẽ rõ nét hơn khi bạn chủ động đặt mục tiêu và chọn môi trường phù hợp.`
+      );
+    }
+
+    // 2. Tứ Hóa impact
+    if (info.tuHoa.length) {
+      const thNotes = info.tuHoa.map((s) => {
+        if (s.name === 'Hóa Lộc') return 'Hóa Lộc đem lại duyên thuận lợi và cảm giác hanh thông';
+        if (s.name === 'Hóa Quyền') return 'Hóa Quyền tăng tinh thần chủ động và sức ảnh hưởng';
+        if (s.name === 'Hóa Khoa') return 'Hóa Khoa bổ trợ uy tín, tri thức và khả năng tháo gỡ khó khăn';
+        return 'Hóa Kỵ khiến bạn đặc biệt để tâm vào lĩnh vực này, dễ sinh trăn trở nhưng cũng là động lực đào sâu và hoàn thiện';
+      });
+      sentences.push(`Điểm nhấn Tứ Hóa tại cung: ${thNotes.join('; ')}.`);
+    }
+
+    // 3. Cát tinh & Sát tinh balance
+    const catNames = [...info.lucCat, ...info.notableCat].slice(0, 5).map((s) => s.name);
+    const satNames = [...info.lucSat, ...info.notableAlert].slice(0, 4).map((s) => s.name);
+
+    if (catNames.length) {
+      sentences.push(
+        `Các cát tinh hội tụ như ${catNames.join(', ')} đóng vai trò trợ lực, giúp quá trình vun đắp ${meta.domain.toLowerCase()} có thêm sự nâng đỡ và thiện duyên.`
+      );
+    }
+    if (satNames.length) {
+      sentences.push(
+        `Bên cạnh đó, sự hiện diện của ${satNames.join(', ')} là lời nhắc giữ sự điềm tĩnh, rà soát kỹ chi tiết và cân bằng cảm xúc khi phát sinh biến động.`
+      );
+    }
+
+    // 4. Thân / Tuần / Triệt special markers
+    const markers = [];
+    if (palace.isThan && !palace.isMenh) {
+      markers.push(`Đây đồng thời là cung An Thân, nên từ trung vận trở đi phương diện ${palace.name} càng có ảnh hưởng sâu sắc đến định hướng sống.`);
+    }
+    if (palace.tuan || palace.triet) {
+      const tt = [palace.tuan ? 'Tuần Không' : '', palace.triet ? 'Triệt Lộ' : ''].filter(Boolean).join(' và ');
+      markers.push(
+        `Cung gặp ${tt} — trong Tử Vi dân gian, yếu tố này tạo nhịp chậm lại ở giai đoạn đầu để thử thách bản lĩnh, đồng thời giúp giảm bớt độ gắt của sát tinh nếu có.`
+      );
+    }
+    if (markers.length) sentences.push(markers.join(' '));
+
+    return {
+      chiIdx: palace.chiIdx,
+      chiName: palace.chiName,
+      canChi: palace.canChi,
+      palaceName: palace.name,
+      domain: meta.domain,
+      isMenh: palace.isMenh,
+      isThan: palace.isThan,
+      isVCD: info.isVCD,
+      keyStars: [
+        ...palace.chinhTinh.map((s) => `${s.name} (${s.brightness})`),
+        ...info.tuHoa.map((s) => s.name),
+        ...info.lucCat.slice(0, 3).map((s) => s.name),
+        ...info.lucSat.slice(0, 2).map((s) => s.name),
+      ],
+      essay: sentences.join(' '),
+    };
+  });
+}
+
+// Generate 5 Core Reading Chapters
+function generateFiveChapters(chart) {
+  const menh = getPalaceByName(chart, 'Mệnh');
+  const than = chart.palaces[chart.thanIdx];
+  const quan = getPalaceByName(chart, 'Quan Lộc');
+  const tai = getPalaceByName(chart, 'Tài Bạch');
+  const dien = getPalaceByName(chart, 'Điền Trạch');
+  const phuThe = getPalaceByName(chart, 'Phu Thê');
+  const phuc = getPalaceByName(chart, 'Phúc Đức');
+  const tat = getPalaceByName(chart, 'Tật Ách');
+
+  const menhInfo = summarizeStarsInPalace(chart, menh);
+  const quanInfo = summarizeStarsInPalace(chart, quan);
+  const taiInfo = summarizeStarsInPalace(chart, tai);
+  const phuInfo = summarizeStarsInPalace(chart, phuThe);
+  const tatInfo = summarizeStarsInPalace(chart, tat);
+
+  const cucMenhRel = getNguHanhRelation(chart.banMenh.hanh, chart.cuc.hanh);
+
+  // Chapter 1: Tổng Quan Mệnh Cục
+  const menhPrimary = menhInfo.effectiveChinh[0];
+  const menhPrimaryMeta = menhPrimary ? CHINH_TINH_META[menhPrimary.name] : null;
+  const tamHopMenh = getTamHopPalaces(chart, menh.chiIdx);
+  const tamHopStars = tamHopMenh.flatMap((p) => p.chinhTinh.map((s) => s.name));
+
+  const ch1Paragraphs = [
+    `Đương số tuổi ${chart.pillars.year.text} (${chart.amDuongLabel}), Bản mệnh nạp âm ${chart.banMenh.napAm} (hành ${chart.banMenh.hanh}) kết hợp với ${chart.cuc.name} (hành ${chart.cuc.hanh}). Quan hệ Mệnh – Cục ở thế ${cucMenhRel.label.toLowerCase()}, ${cucMenhRel.score >= 4 ? 'cho thấy môi trường sống và khí chất bản thân có nhiều điểm tương hỗ, dễ hòa nhịp với hoàn cảnh' : 'cho thấy đương số thường trưởng thành mạnh mẽ qua việc chủ động thích nghi và rèn luyện nghị lực trước môi trường'}.`,
+    menhInfo.isVCD
+      ? `Cung Mệnh tại ${menh.canChi} thuộc cách Vô Chính Diệu, tiếp nhận năng lượng chính từ cung Thiên Di xung chiếu (${describeBrightness(menhInfo.effectiveChinh)}). Người có cách cục này thường linh hoạt, biết quan sát bối cảnh và phát huy rõ tài năng khi chọn được môi trường đồng điệu.`
+      : `Cung Mệnh tại ${menh.canChi} có ${describeBrightness(menh.chinhTinh)} tọa thủ. ${menhPrimaryMeta ? `Nổi bật là khí chất ${menhPrimaryMeta.trait}.` : ''} Bộ tam hợp Mệnh – Tài – Quan quy tụ các Chính tinh ${tamHopStars.length ? tamHopStars.join(', ') : 'linh hoạt theo chiếu hợp'}, tạo nên phong cách sống đặc trưng xuyên suốt lá số.`,
+    `Cung Thân an tại ${than.name} (${than.chiName}), cho thấy càng về giai đoạn trưởng thành và trung vận, các giá trị thuộc cung ${than.name} sẽ càng định hình rõ lựa chọn của bạn. Bốn dấu mốc Tứ Hóa của năm ${chart.pillars.year.can} gồm: Hóa Lộc tại ${chart.tuHoa.loc.palace} (${chart.tuHoa.loc.target}), Hóa Quyền tại ${chart.tuHoa.quyen.palace} (${chart.tuHoa.quyen.target}), Hóa Khoa tại ${chart.tuHoa.khoa.palace} (${chart.tuHoa.khoa.target}) và Hóa Kỵ tại ${chart.tuHoa.ky.palace} (${chart.tuHoa.ky.target}).`,
+  ];
+
+  // Chapter 2: Sự Nghiệp & Công Danh
+  const quanPrimary = quanInfo.effectiveChinh[0];
+  const quanMeta = quanPrimary ? CHINH_TINH_META[quanPrimary.name] : null;
+  const quanCat = [...quanInfo.lucCat, ...quanInfo.tuHoa.filter((s) => s.name !== 'Hóa Kỵ')].map((s) => s.name);
+  const ch2Paragraphs = [
+    quanInfo.isVCD
+      ? `Cung Quan Lộc tại ${quan.canChi} là cung Vô Chính Diệu, mượn chiếu từ cung Phu Thê (${describeBrightness(quanInfo.effectiveChinh)}). Xu hướng nghề nghiệp linh hoạt, có thể đảm nhiệm nhiều vai trò khác nhau hoặc kết hợp đa kỹ năng thay vì bó hẹp trong một khuôn mẫu cứng nhắc.`
+      : `Cung Quan Lộc tại ${quan.canChi} có ${describeBrightness(quan.chinhTinh)} tọa thủ. ${quanMeta ? `Trong công việc, đương số ${quanMeta.career}.` : ''}`,
+    quanCat.length
+      ? `Các sao trợ lực tại cung như ${quanCat.join(', ')} củng cố thêm năng lực chuyên môn, khả năng phối hợp tập thể và cơ hội khẳng định uy tín nghề nghiệp.`
+      : `Sự phát triển sự nghiệp đi theo hướng thực lực tích lũy từng bước; việc trau dồi kỹ năng nền tảng và giữ chữ tín với đồng nghiệp sẽ là đòn bẩy bền vững nhất.`,
+    `Xét cùng vị trí Hóa Quyền tại cung ${chart.tuHoa.quyen.palace} và Hóa Khoa tại cung ${chart.tuHoa.khoa.palace}, đương số nên tận dụng thế mạnh học hỏi liên tục và chủ động nhận trách nhiệm ở đúng lĩnh vực sở trường để xây dựng con đường công danh dài hạn.`,
+  ];
+
+  // Chapter 3: Tài Chính & Tích Lũy (no definitive money predictions!)
+  const taiPrimary = taiInfo.effectiveChinh[0];
+  const taiMeta = taiPrimary ? CHINH_TINH_META[taiPrimary.name] : null;
+  const hasLocTai = tai.phuTinh.some((s) => ['Lộc Tồn', 'Hóa Lộc', 'Thiên Mã'].includes(s.name));
+  const hasHaoTai = tai.phuTinh.some((s) => ['Đại Hao', 'Tiểu Hao', 'Địa Không', 'Địa Kiếp'].includes(s.name));
+  const ch3Paragraphs = [
+    taiInfo.isVCD
+      ? `Cung Tài Bạch tại ${tai.canChi} Vô Chính Diệu, mượn năng lượng từ cung Phúc Đức (${describeBrightness(taiInfo.effectiveChinh)}). Quan niệm tài chính thường gắn chặt với sự an tâm tinh thần và giá trị lâu dài hơn là chạy theo lợi ích ngắn hạn.`
+      : `Cung Tài Bạch tại ${tai.canChi} có ${describeBrightness(tai.chinhTinh)}. ${taiMeta ? `Về phong cách quản lý tài chính, lá số gợi ý xu hướng ${taiMeta.wealth}.` : ''}`,
+    hasLocTai
+      ? `Sự hiện diện của sao tài khí (như Lộc Tồn, Hóa Lộc hoặc Thiên Mã) tại cung Tài Bạch là tín hiệu tích cực về khả năng xoay xở và tìm kiếm cơ hội thu nhập khi chủ động hành động.`
+      : `Cung Tài Bạch phối chiếu với Điền Trạch tại ${dien.chiName} (${dien.chinhTinh.map((s) => s.name).join(', ') || 'Vô Chính Diệu'}) cho thấy nền tảng tài chính bền vững đến từ thói quen tiết kiệm kỷ luật và đầu tư vào giá trị thực.`,
+    hasHaoTai
+      ? `Do có sao chủ biến động chi tiêu (như Hao tinh hoặc Không Kiếp), lời khuyên tham khảo là luôn duy trì quỹ dự phòng rõ ràng, tránh quyết định tài chính theo cảm tính và kiểm tra kỹ rủi ro trước mọi cam kết lớn.`
+      : `Nhìn chung, việc phân bổ ngân sách cân đối giữa tích lũy an toàn và phát triển năng lực bản thân sẽ giúp dòng tài chính duy trì sự ổn định lâu dài. (Lưu ý: Nội dung mang tính chiêm nghiệm văn hóa, không phải lời khuyên đầu tư tài chính.)`,
+  ];
+
+  // Chapter 4: Tình Duyên & Gia Đạo
+  const phuPrimary = phuInfo.effectiveChinh[0];
+  const phuMeta = phuPrimary ? CHINH_TINH_META[phuPrimary.name] : null;
+  const loveStars = phuThe.phuTinh
+    .filter((s) => ['Đào Hoa', 'Hồng Loan', 'Thiên Hỷ', 'Hóa Lộc', 'Hóa Kỵ', 'Cô Thần', 'Quả Tú', 'Tả Phù', 'Hữu Bật'].includes(s.name))
+    .map((s) => s.name);
+  const ch4Paragraphs = [
+    phuInfo.isVCD
+      ? `Cung Phu Thê tại ${phuThe.canChi} Vô Chính Diệu, chịu ảnh hưởng chiếu hợp từ cung Quan Lộc (${describeBrightness(phuInfo.effectiveChinh)}). Chuyện tình cảm thường có sự gắn kết chặt chẽ với nhịp sống công việc và mục tiêu chung của hai người.`
+      : `Cung Phu Thê tại ${phuThe.canChi} có ${describeBrightness(phuThe.chinhTinh)}. ${phuMeta ? `Trong chuyện tình cảm, lá số phản ánh xu hướng ${phuMeta.love}.` : ''}`,
+    loveStars.length
+      ? `Các phụ tinh đáng chú ý tại cung gồm ${loveStars.join(', ')}, tạo thêm sắc thái cảm xúc đặc trưng và nhắc nhở cách cân bằng giữa sự lãng mạn, không gian cá nhân và trách nhiệm gia đình.`
+      : `Cấu trúc phụ tinh tại cung Phu Thê tương đối bình hòa, cho thấy sự bền chặt của hôn nhân phụ thuộc lớn vào thói quen lắng nghe, chia sẻ việc nhà và tôn trọng nhịp điệu riêng của bạn đời.`,
+    `Kết hợp với cung Phúc Đức tại ${phuc.chiName} (${phuc.chinhTinh.map((s) => s.name).join(', ') || 'Vô Chính Diệu'}), việc nuôi dưỡng không khí ấm áp, bao dung với hai bên gia đình sẽ giúp đời sống tình cảm ngày càng sâu sắc.`,
+  ];
+
+  // Chapter 5: Sức Khỏe & Cân Bằng Thân Tâm (explicitly non-medical)
+  const tatPrimary = tatInfo.effectiveChinh[0];
+  const tatMeta = tatPrimary ? CHINH_TINH_META[tatPrimary.name] : null;
+  const hasGiai = tat.phuTinh.some((s) => ['Thiên Giải', 'Địa Giải', 'Giải Thần', 'Thiên Y', 'Hóa Khoa', 'Thiên Đức', 'Nguyệt Đức'].includes(s.name));
+  const ch5Paragraphs = [
+    `Theo quan niệm Ngũ hành phương Đông, Bản mệnh hành ${chart.banMenh.hanh} kết hợp với cung Tật Ách tại ${tat.canChi} (${tat.chinhTinh.length ? describeBrightness(tat.chinhTinh) : 'Vô Chính Diệu, chiếu từ Phụ Mẫu'}). ${tatMeta ? `Về lối sống điều độ, đương số ${tatMeta.health}.` : 'Đương số nên chú trọng duy trì giờ giấc sinh hoạt đều đặn và vận động phù hợp thể trạng.'}`,
+    hasGiai
+      ? `Cung Tật Ách có cát tinh trợ giải (như Thiên Y, Giải Thần, Hóa Khoa hoặc Đức tinh), là biểu tượng văn hóa tốt cho khả năng hồi phục khi biết lắng nghe cơ thể và chăm sóc kịp thời.`
+      : `Các sao tại cung Tật Ách nhắc nhở không nên chủ quan với những dấu hiệu mệt mỏi kéo dài hay căng thẳng tinh thần tích tụ từ công việc.`,
+    `Thói quen khám sức khỏe định kỳ, ngủ đủ giấc, ăn uống cân bằng và dành thời gian thư giãn tinh thần luôn là nền tảng thiết thực nhất. (Lưu ý: Thông tin chỉ mang tính tham khảo văn hóa dân gian, tuyệt đối không thay thế chẩn đoán hay chỉ định y khoa.)`,
+  ];
+
+  return [
+    { id: 'overview', title: '1. Tổng Quan Mệnh Cục', icon: '◈', paragraphs: ch1Paragraphs },
+    { id: 'career', title: '2. Sự Nghiệp & Công Danh', icon: '❖', paragraphs: ch2Paragraphs },
+    { id: 'wealth', title: '3. Tài Chính & Tích Lũy', icon: '◉', paragraphs: ch3Paragraphs },
+    { id: 'love', title: '4. Tình Duyên & Gia Đạo', icon: '✦', paragraphs: ch4Paragraphs },
+    { id: 'health', title: '5. Sức Khỏe & Cân Bằng Thân Tâm', icon: '✿', paragraphs: ch5Paragraphs },
+  ];
+}
+
+// Generate Đại Vận / Tiểu Vận / Lưu Niên reading for the currently selected year & month
+function generateTransitReading(chart) {
+  const ln = chart.luuNien;
+  const dvPalace = chart.palaces[ln.activeDaiVan.chiIdx];
+  const tvPalace = chart.palaces[ln.tieuVanChi];
+  const ttPalace = chart.palaces[ln.luuThaiTueChi];
+  const lmPalace = chart.palaces[ln.luuNguyetChi];
+
+  const dvStars = dvPalace.chinhTinh.length
+    ? describeBrightness(dvPalace.chinhTinh)
+    : `Vô Chính Diệu (chiếu từ ${getXungChieuPalace(chart, dvPalace.chiIdx).name})`;
+
+  const tvStars = tvPalace.chinhTinh.length
+    ? describeBrightness(tvPalace.chinhTinh)
+    : 'Vô Chính Diệu';
+
+  const dvText = `Giai đoạn Đại vận ${ln.activeDaiVan.startAge}–${ln.activeDaiVan.endAge} tuổi (${ln.activeDaiVan.startYear}–${ln.activeDaiVan.endYear}) đi qua cung ${dvPalace.name} (${dvPalace.canChi}) với ${dvStars}. Trọng tâm 10 năm này hướng nhiều về chủ đề ${PALACE_META[dvPalace.name].domain.toLowerCase()}, khuyến khích đương số đầu tư thời gian xây dựng nền tảng vững chắc ở phương diện này.`;
+
+  const yearText = `Năm ${ln.viewYear} (${ln.yearCC.text}, ${ln.lunarAge} tuổi âm lịch): Tiểu vận lưu tại cung ${tvPalace.name} (${DIA_CHI[ln.tieuVanChi]} · ${tvStars}), trong khi Lưu Thái Tuế đáo cung ${ttPalace.name} (${DIA_CHI[ln.luuThaiTueChi]}). Bộ Lưu Tứ Hóa năm ${ln.yearCC.can} kích hoạt: Lưu Hóa Lộc tại ${ln.luuTuHoa.loc.palace || '—'} (theo ${ln.luuTuHoa.loc.target}), Lưu Hóa Quyền tại ${ln.luuTuHoa.quyen.palace || '—'} (${ln.luuTuHoa.quyen.target}), Lưu Hóa Khoa tại ${ln.luuTuHoa.khoa.palace || '—'} (${ln.luuTuHoa.khoa.target}), và Lưu Hóa Kỵ tại ${ln.luuTuHoa.ky.palace || '—'} (${ln.luuTuHoa.ky.target}) — gợi ý điểm thuận lợi để nắm bắt và điểm cần lưu tâm thận trọng trong năm.`;
+
+  const monthText = `Tháng ${ln.viewMonth} âm lịch (Lưu Nguyệt) tọa tại cung ${lmPalace.name} (${DIA_CHI[ln.luuNguyetChi]}). Trong tháng này, các vấn đề liên quan đến ${PALACE_META[lmPalace.name].domain.toLowerCase()} dễ trở thành điểm nhấn cần ưu tiên sắp xếp hợp lý.`;
+
+  return { dvText, yearText, monthText };
+}
+
+const vipName='Tổng Quan Tử Vi 1 Năm'
+function vipLink(c){
+ const d=c.solar
+ const q=new URLSearchParams({d:d.year+'-'+pad2(d.month)+'-'+pad2(d.day),h:c.hourIdx,g:c.gender,y:c.luuNien.viewYear})
+ return 'https://thien-thu-universe.pages.dev/#tuvi?'+q
+}
+function vipEntry(i){
+ const y=chart.luuNien.viewYear
+ show('Mở Khóa '+vipName+' ('+y+')',btn('board'+i,'← Lá số')+
+ '<article id="vip-yearly-section"><div class="label">✦ Phiên bản chuyên sâu VIP</div><h3>50.000đ / trọn năm '+y+'</h3><p>Luận giải 12 tháng âm lịch và 4 chủ đề Sự nghiệp, Tài chính, Tình cảm, Sức khỏe.</p><p>Mở lá số trên Thiên Thư bằng ngày sinh, giờ sinh, giới tính và năm xem vừa chọn. Tại mục Tổng Quan Tử Vi 1 Năm, chọn “Mở Khóa Bản VIP 1 Năm” để nhận mã QR. Thiên Thư sẽ kiểm tra giao dịch và mở khóa trên trang chính thức.</p><a class="pay" id="vip-upgrade-btn" target="_blank" rel="noopener noreferrer" href="'+vipLink(chart)+'">✦ Mở Khóa Bản VIP 1 Năm · 50.000đ ↗</a></article>')
+}
+function chartForm(){
+ form('tuvi','<label>Họ tên (tùy chọn)<input maxlength="48" name="person" autocomplete="off"></label>'+birth+gender('sex')+'<label>Giờ sinh<select name="hour">'+CANH_GIO.map(h=>'<option value="'+h.idx+'">'+h.label+'</option>').join('')+'</select></label>','Lập lá số 109 sao',d=>{
+ const [year,month,day]=d.birth.split('-').map(Number)
+ chart=generateTuViChart({name:d.person.trim()||'Đương số',day,month,year,gender:d.sex,hourIdx:+d.hour})
+ drawLines=true;board(chart.menhIdx)})
+ $('#result').innerHTML='<article class="vip-note"><b>VIP · '+vipName+'</b><br>50.000 VNĐ / trọn năm · Mở khóa bằng mã QR sau khi lập lá số.</article>'
+}
+let selectedPalace,drawLines=true
+function aspects(i){
+ const pts=['74,99','26,99','1,99','1,74','1,26','1,1','26,1','74,1','99,1','99,26','99,74','99,99']
+ const point=j=>pts[j%12]
+ return '<svg aria-label="Tam hợp và xung chiếu" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" stroke="#e8b967"><path vector-effect="non-scaling-stroke" d="M'+point(i)+' L'+point(i+4)+' '+point(i+8)+' Z"/><path vector-effect="non-scaling-stroke" d="M'+point(i)+' L'+point(i+6)+'" stroke-dasharray="4 3"/></svg>'
+}
+const element=['Thủy','Thổ','Mộc','Mộc','Thổ','Hỏa','Hỏa','Thổ','Kim','Kim','Thổ','Thủy']
+const hoaLabels={loc:'Lộc',quyen:'Quyền',khoa:'Khoa',ky:'Kỵ'}
+function mark(s){
+ const h=Object.keys(chart.tuHoa).find(k=>chart.tuHoa[k].target===s.name)
+ return h?'<i class="hoa" title="Hóa '+hoaLabels[h]+'">'+hoaLabels[h]+'</i>':''
+}
+function palaceData(a){
+ const l=chart.luuNien,i=a.chiIdx
+ const ring=['Thái Tuế','Bác Sĩ','Tràng Sinh'].map(g=>a.phuTinh.find(s=>s.group===g))
+ const aux=a.phuTinh.filter(s=>!ring.includes(s)&&s.group!=='Tứ Hóa')
+ const left=aux.filter(s=>s.polarity==='cat'),right=aux.filter(s=>s.polarity==='hung')
+ aux.filter(s=>s.polarity==='trung').forEach(s=>(left.length<=right.length?left:right).push(s))
+ const th=DIA_CHI[mod12(l.yearCC.chiIdx+(i-l.tieuVanChi)*(chart.gender==='nam'?1:-1))]
+ return {ring,left,right,th,month:mod12(i-l.thang1Chi)+1,active:l.activeDaiVan.chiIdx===i}
+}
+function palace(a,n,idx){
+ const i=a.chiIdx,{ring,left,right,th,month,active}=palaceData(a)
+ const badges=[a.isThan?'Thân':'',a.tuan?'Tuần':'',a.triet?'Triệt':''].filter(Boolean)
+ const tag=(str,cl='')=>'<span class="fit '+cl+'" title="'+str+'">'+str+'</span>'
+ const star=s=>'<span class="star '+s.polarity+'">'+tag(s.name)+mark(s)+'</span>'
+ const moving=chart.luuNien.starsByChi[i].map(s=>'<span class="transit '+s.polarity+'">'+s.name+'</span>').join('')
+ const main=a.chinhTinh.map(s=>'<span class="major">'+tag(s.name)+'<em title="'+BRIGHTNESS_LABEL[s.brightness]+'">('+s.brightness+')</em>'+mark(s)+'</span>').join('')||'<span class="major">'+tag('Vô chính diệu')+'</span>'
+ return '<button style="grid-area:'+(1+Math.floor(n/4))+'/'+(n%4+1)+'" class="palace '+(active?'current ':'')+(i===idx?'chosen':'')+'" data-go="cell'+i+'" aria-label="'+a.name+' · '+a.canChi+'">'+
+ '<span class="can"><span>'+a.canChi+'<br>'+element[i]+'</span><span>'+a.daiVan.startAge+'<br>T'+month+'</span></span><span class="compactcan"><span>'+a.canName[0]+'.'+a.chiName+' '+['Th','T','M','M','T','H','H','T','K','K','T','Th'][i]+'</span><span>'+a.daiVan.startAge+' T'+month+'</span></span><b>'+a.name+'</b>'+
+ (badges.length?'<span class="badges">'+badges.map(t=>'<i title="'+t+'">'+t+'</i>').join('')+'</span>':'')+
+ '<span class="mains">'+main+'</span><span class="aux"><span>'+left.map(star).join('')+'</span><span>'+right.map(star).join('')+'</span></span>'+
+ '<span class="moving">'+moving+'</span><span class="rings"><span>'+tag(ring[0].name,ring[0].polarity)+tag(ring[1].name,ring[1].polarity)+'</span>'+tag(ring[2].name,'stage')+
+ '<span>'+tag('ĐV '+a.daiVan.startAge)+tag('TH '+th)+'</span></span><span class="tinyfoot"><span>'+a.daiVan.startAge+'</span>'+tag(ring[2].name)+'<span>'+th+'</span></span></button>'
+}
+function fitBoard(){
+ const b=$('.board');if(!b)return
+ b.classList.remove('compact','tight','mini','noMoves')
+ for(const e of b.querySelectorAll('.moving'))e.style.display='none'
+ const items=[...b.querySelectorAll('.fit,.hoa,.badges i')]
+ for(const e of items)e.textContent=e.matches('.hoa')?e.title.slice(4):e.title||e.textContent
+ if(b.offsetHeight>window.innerHeight-46)b.classList.add('noMoves')
+ if(b.offsetHeight>window.innerHeight-46)b.classList.add('compact')
+ if(b.offsetHeight>window.innerHeight-46)b.classList.add('tight')
+ if(b.offsetHeight>window.innerHeight-46)b.classList.add('mini')
+ for(const e of b.querySelectorAll('.moving:not(:empty)')){
+ const aux=e.previousElementSibling
+ const used=Math.max(...[...aux.querySelectorAll('.star')].map(star=>star.getBoundingClientRect().bottom),aux.getBoundingClientRect().top)
+ const space=aux.getBoundingClientRect().bottom-used
+ if(space>e.childElementCount*parseFloat(getComputedStyle(e).lineHeight)+8)e.style.display='block'
+ }
+ for(let j=0;j<4;j++){
+ const wide=items.filter(e=>e.getClientRects().length&&(e.scrollWidth>e.clientWidth||e.parentElement.scrollWidth>e.parentElement.clientWidth))
+ if(!wide.length)break
+ for(const e of wide){
+ const t=e.title||e.textContent,words=t.split(' ')
+ if(e.matches('.hoa')){e.textContent=t.endsWith('Kỵ')?'Kỵ':t.slice(4,5);continue}
+ if(e.matches('.badges i')){e.textContent=t.slice(0,2);continue}
+ if(words.length<2)continue
+ if(j===0&&e.parentElement.querySelector('.hoa')){e.parentElement.querySelector('.hoa').textContent=e.parentElement.querySelector('.hoa').title.endsWith('Kỵ')?'Kỵ':e.parentElement.querySelector('.hoa').title[4];continue}
+ if(t==='Vô chính diệu'){e.textContent='Vô C.D.';continue}
+ if(j===0||j===1&&e.parentElement.querySelector('.hoa'))e.textContent=words[0][0]+'.'+words.slice(1).join(' ')
+ else if(j===1)e.textContent=words[0][0]+'.'+words[1].slice(0,3)
+ else e.textContent=words.map(w=>w[0]).join('.')
+ }
+ }
+}
+window.addEventListener('resize',fitBoard)
+document.fonts.ready.then(fitBoard)
+function board(idx){
+ const c=chart,order=[5,6,7,8,4,null,null,9,3,null,null,10,2,1,0,11]
+ const cm=['Tham Lang','Cự Môn','Lộc Tồn','Văn Khúc','Liêm Trinh','Vũ Khúc','Phá Quân','Vũ Khúc','Liêm Trinh','Văn Khúc','Lộc Tồn','Cự Môn'][c.menhIdx]
+ const ct=['Hỏa Tinh','Thiên Tướng','Thiên Lương','Thiên Đồng','Văn Xương','Thiên Cơ'][c.pillars.year.chiIdx%6]
+ selectedPalace=idx
+ const l=c.luuNien,dt=d=>pad2(d.day)+'/'+pad2(d.month)+'/'+d.year
+ const cells=order.map((i,n)=>i===null?'':palace(c.palaces[i],n,idx)).join('')
+ const center='<div class="center"><div id="lines">'+(drawLines?aspects(idx):'')+'</div><div class="paper"><b>THIÊN BÀN</b><strong>'+escapeHtml(c.name)+'</strong><div>'+c.amDuongLabel+' · '+c.pillars.year.name+'</div><div>DL '+dt(c.solar)+'</div><div>ÂL '+dt(c.lunar)+(c.lunar.leap?' nhuận':'')+'</div><div>Giờ '+c.pillars.hour.name+'</div><hr><b>'+c.banMenh.napAm+'</b><div>'+c.cuc.name+'</div><div>Mệnh tại '+c.menhChi+' · Thân tại '+c.thanChi+'</div><div>Thân cư '+c.thanPalaceName+'</div><div>Mệnh chủ · '+cm+'</div><div>Thân chủ · '+ct+'</div><hr><b>'+l.viewYear+' · '+l.yearCC.name+'</b><div>'+l.lunarAge+' tuổi âm</div></div></div>'
+ show('Lá số Tử Vi','<div class="board">'+cells+center+'</div><div class="key"><b>Chính tinh</b> · <span class="cat">Cát tinh</span> · <span class="hung">Hung tinh</span> · <i class="hoa">Tứ Hóa</i> · Viền vàng chỉ đại hạn hiện tại.<br>M miếu · V vượng · Đ đắc · B bình · H hãm. Số góc phải là tuổi đầu đại hạn và tháng hạn. ĐV đại vận · TH tiểu hạn · L. sao lưu niên. Tứ Hóa ghi Lộc, Quyền, Khoa, Kỵ hoặc L, Q, K, Kỵ. Chân cung theo thứ tự Thái Tuế, Bác Sĩ và Tràng Sinh. Ở chế độ gọn, hàng cuối ghi tuổi đại vận, Tràng Sinh và chi tiểu hạn. K, M, Th, H, T chỉ Kim, Mộc, Thủy, Hỏa, Thổ. Chạm cung để đọc tên đầy đủ.</div><div class="tabs" id="tabs"></div><section id="reading"></section><article class="vip-note"><h3>VIP · '+vipName+'</h3><p>50.000 VNĐ / trọn năm '+l.viewYear+'</p>'+btn('vip'+idx,'✦ Mở Khóa Bản VIP 1 Năm · 50.000đ','primary')+'<p>Thanh toán qua mã QR trên Thiên Thư.</p></article>')
+ $('#heading').innerHTML='Lá số 109 sao '+btn('toggle',drawLines?'Ẩn đường chiếu':'Hiện đường chiếu')+btn('tuvi','Nhập lại')
+ fitBoard()
+ reading(0)
+}
+function reading(tab){
+ const c=chart,a=c.palaces[selectedPalace],l=c.luuNien,v=generateTransitReading(c)
+ $('#tabs').innerHTML=['Tổng quan','Đại hạn','Vận năm','12 cung'].map((t,i)=>btn('tab'+i,t,tab===i?'selected':'')).join('')
+ let html=''
+ if(tab===0){const chapter=generateFiveChapters(c)[0];html='<h3>Tổng quan Mệnh Cục</h3>'+chapter.paragraphs.map(t=>'<p>'+escapeHtml(t)+'</p>').join('')}
+ if(tab===1)html='<h3>Đại hạn · '+l.activeDaiVan.palaceName+'</h3><p>'+v.dvText+'</p>'+c.daiVanList.map(d=>'<div>'+d.startAge+'–'+d.endAge+' tuổi · '+d.palaceName+' · '+d.startYear+'–'+d.endYear+'</div>').join('')
+ if(tab===2)html='<h3>Vận năm '+l.viewYear+'</h3><p>'+v.yearText+'</p>'+Object.values(generateVanNamSentences(c)).map(t=>'<p>'+t+'</p>').join('')
+ if(tab===3){
+ const {ring,th,month}=palaceData(a)
+ html='<h3>'+a.name+' · '+a.canChi+' · '+element[selectedPalace]+'</h3><p>'+[a.isThan?'Thân':'',a.tuan?'Tuần':'',a.triet?'Triệt':'','Đại hạn '+a.daiVan.startAge+'–'+a.daiVan.endAge,'Tháng '+month,'Tiểu hạn '+th].filter(Boolean).join(' · ')+'</p><div class="expanded">'+(a.chinhTinh.map(s=>'<b>'+s.name+' ('+s.brightness+') '+mark(s)+'</b>').join(' ')||'Vô chính diệu')+'<p>'+a.phuTinh.map(s=>'<span class="'+s.polarity+'">'+s.name+' '+mark(s)+'</span>').join(' · ')+'</p></div><p>'+l.starsByChi[selectedPalace].map(s=>s.name).join(' · ')+'</p><p>'+generatePalaceEssays(c).find(x=>x.chiIdx===selectedPalace).essay+'</p><p>Tam hợp cùng '+c.palaces[mod12(selectedPalace+4)].name+', '+c.palaces[mod12(selectedPalace+8)].name+' · Xung chiếu với '+c.palaces[mod12(selectedPalace+6)].name+'</p>'+btn('top','↑ Lá số')+'<div class="group">'+c.palaces.map(p=>btn('cell'+p.chiIdx,p.name,p===a?'selected':'')).join('')+'</div>'
+ }
+ $('#reading').innerHTML='<article>'+html+'</article>'
+}
+function go(id){
+ if(id==='top'){dlg.scrollTop=0;return}
+ if(id==='toggle'){drawLines=!drawLines;$('#lines').innerHTML=drawLines?aspects(selectedPalace):'';$('[data-go=toggle]').textContent=drawLines?'Ẩn đường chiếu':'Hiện đường chiếu';return}
+ if(id.startsWith('cell')){
+ selectedPalace=+id.slice(4)
+ $('.chosen').classList.remove('chosen')
+ $('[data-go="'+id+'"]').classList.add('chosen')
+ if(drawLines)$('#lines').innerHTML=aspects(selectedPalace)
+ reading(3);$('#tabs').scrollIntoView({block:'start'});return
+ }
+ if(id.startsWith('tab')){reading(+id.slice(3));return}
+ if(id.startsWith('board'))return board(+id.slice(5))
+ if(id.startsWith('vip'))return vipEntry(selectedPalace)
+ if(id==='tuvi')chartForm()
+ if(id==='close')dlg.close()
+}
+document.addEventListener('click',e=>{let b=e.target.closest('[data-go]');if(b)go(b.dataset.go)})
+// Observe only the compass, below-fold sections and the current Tarot reading.
+const motionPref=matchMedia('(prefers-reduced-motion: reduce)')
+let watcher,observedCard
+function watchReading(){
+ if(!watcher)return
+ if(observedCard)watcher.unobserve(observedCard)
+ observedCard=view.querySelector('.card-face')
+ if(observedCard)watcher.observe(observedCard)
+}
+function prepareMotion(){
+ watcher?.disconnect()
+ watcher=null
+ document.querySelectorAll('.fx,.onscreen,.rise,.below').forEach(el=>el.classList.remove('fx','onscreen','rise','below'))
+ document.querySelectorAll('.glint').forEach(el=>el.remove())
+ if(motionPref.matches||!('IntersectionObserver' in window))return
+ watcher=new IntersectionObserver(entries=>{
+  for(const {target:el,isIntersecting:seen} of entries){
+   if(!el.isConnected)continue
+   el.classList.toggle('onscreen',seen)
+   if(!seen)continue
+   if(el.matches('.wheel,.card-face'))el.classList.add('fx')
+   else if(el.classList.contains('below'))el.classList.add('fx','rise')
+  }
+ })
+ const wheel=$('.wheel')
+ for(let n=0;n<3;n++){const star=document.createElement('i');star.className='glint';wheel.append(star)}
+ watcher.observe(wheel)
+ for(const el of document.querySelectorAll('.entry,.landing main>article')){
+  if(el.getBoundingClientRect().top>=innerHeight){el.classList.add('below');watcher.observe(el)}
+ }
+ watchReading()
+}
+function pauseHidden(){document.documentElement.classList.toggle('sleep',document.hidden)}
+document.addEventListener('visibilitychange',pauseHidden)
+pauseHidden()
+motionPref.addEventListener('change',prepareMotion)
+if('requestIdleCallback' in window)requestIdleCallback(prepareMotion,{timeout:1200})
+else setTimeout(prepareMotion,100)
+
+dlg.onclose=()=>{view.replaceChildren();watchReading();chart=null}
+</script>
+<style>#tt-sound{position:fixed;right:14px;bottom:86px;z-index:9999;border:1px solid #c9a86a;background:#3d0f18;color:#f5efe6;border-radius:999px;padding:9px 14px;font:600 14px system-ui;box-shadow:0 4px 18px rgba(0,0,0,.35);cursor:pointer}#tt-sound:focus-visible{outline:3px solid #c9a86a;outline-offset:2px}</style>
+<button id="tt-sound" type="button" aria-pressed="true" aria-label="Bật hoặc tắt tiếng lật lá">🔊 Tiếng</button>
+<script>
+(()=>{let on=localStorage.getItem('tt-sound')!=='off',ctx;const b=document.getElementById('tt-sound');
+const paint=()=>{b.textContent=on?'🔊 Tiếng':'🔇 Tắt tiếng';b.setAttribute('aria-pressed',on)};paint();
+b.addEventListener('click',e=>{e.stopPropagation();on=!on;localStorage.setItem('tt-sound',on?'on':'off');paint();if(on)flip()});
+function flip(){if(!on)return;try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();
+const t=ctx.currentTime,len=.28,buf=ctx.createBuffer(1,ctx.sampleRate*len,ctx.sampleRate),d=buf.getChannelData(0);
+for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.sin(Math.PI*i/d.length);
+const src=ctx.createBufferSource();src.buffer=buf;const f=ctx.createBiquadFilter();f.type='bandpass';f.Q.value=.8;
+f.frequency.setValueAtTime(500,t);f.frequency.exponentialRampToValueAtTime(2400,t+.16);f.frequency.exponentialRampToValueAtTime(700,t+len);
+const g=ctx.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+len);
+src.connect(f).connect(g).connect(ctx.destination);src.start(t);src.stop(t+len);}catch(e){}}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-go]');const id=el&&el.dataset.go||'';
+if(/^(draw|card\d+|celtic|spread)/.test(id)||e.target.closest('.card-face,.deck'))flip()},true);
+window.__ttFlipSound=flip;})();
+</script>
+</body></html>
