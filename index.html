@@ -294,6 +294,29 @@ dialog:has(.board.mini) #heading button{padding:3px}
 .board .rings,.board .tinyfoot{padding:2px 1px;font-size:clamp(11px,2.8cqw,12.5px)}
 @media(max-width:700px){.board{min-height:min(68dvh,640px)}dialog:has(.board){overflow-y:auto}}
 .board .aux>span+span{padding-left:3px}.board .rings{gap:4px}.board .star{overflow:hidden}
+
+/* 16/12: la so nen giay kem sang, tuong phan cao, do dau mat */
+.board{gap:3px}
+.board .palace{background:linear-gradient(#fffaf0,#fdf1da);color:#3d2114;border:1px solid #d9bd8a;box-shadow:inset 0 0 0 1px #fffdf6}
+.board .palace b{background:#f3ddae;color:#5c140f;border-radius:3px}
+.board .chosen b,.board .palace:hover b,.board .palace.chosen b{background:#7a1d2b;color:#fff7e6}
+.board .major{color:#7a1020}
+.board .can{color:#6b4a2f}
+.board .can span+span,.board .compactcan>span+span{color:#8a5a12}
+.board .cat{color:#0a6547;font-weight:600}
+.board .hung,.board .palace .hung{color:#b42318;font-weight:600}
+.board .star{color:#3d2114}
+.board .badges{color:#7a4a08}
+.board .badges i{border-color:#b98a3e;background:#fff3d6}
+.board .rings,.board .tinyfoot,.board .palace .rings,.board .palace .tinyfoot{background:#f7e8c8;color:#5a3a1e;border-top:1px solid #d9bd8a}
+.board .stage{color:#7a1020}
+.board .moving{color:#8a5a12}
+.board .center{background:#fffaf0;color:#3d2114;border:1px solid #d9bd8a}
+.board .center strong{color:#7a1020}
+.board .center hr{border-top-color:#d9bd8a}
+.board .paper{background:#fffaf0e8;color:#3d2114}
+.board.compact .palace .compactcan,.board.compact .palace .tinyfoot{color:#6b4a2f}
+.board .current{outline-color:#b42318}
 </style></head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <linearGradient id="metal" x2=".65" y2="1"><stop stop-color="#fff6c0"/><stop offset=".38" stop-color="#ffce74"/><stop offset=".65" stop-color="#c26a27"/><stop offset=".86" stop-color="#ffdc8c"/><stop offset="1" stop-color="#aa4e21"/></linearGradient>
