@@ -3919,7 +3919,11 @@ function reading(tab){
  const c=chart,a=c.palaces[selectedPalace],l=c.luuNien,v=generateTransitReading(c)
  $('#tabs').innerHTML=['Tổng quan','Đại hạn','Vận năm','12 cung'].map((t,i)=>btn('tab'+i,t,tab===i?'selected':'')).join('')
  let html=''
- if(tab===0){const chapter=generateFiveChapters(c)[0];html='<h3>Tổng quan Mệnh Cục</h3>'+chapter.paragraphs.map(t=>'<p>'+escapeHtml(t)+'</p>').join('')}
+ if(tab===0){const chapter=generateFiveChapters(c)[0];const tv=c.palaces[l.tieuVanChi],tt=c.palaces[l.luuThaiTueChi];html='<h3>Tổng quan Mệnh Cục</h3>'+chapter.paragraphs.map(t=>'<p>'+escapeHtml(t)+'</p>').join('')
+ +'<h3>Tổng quan 1 năm '+l.viewYear+' ('+l.yearCC.text+') · Miễn phí</h3>'
+ +'<p>Năm '+l.viewYear+' ('+l.lunarAge+' tuổi âm), tiểu hạn đáo cung <b>'+tv.name+'</b> — trọng tâm năm xoay quanh '+PALACE_META[tv.name].domain.toLowerCase()+'. Lưu Thái Tuế nhập cung <b>'+tt.name+'</b>, các việc liên quan '+PALACE_META[tt.name].domain.toLowerCase()+' dễ nổi bật hơn thường lệ.</p>'
+ +'<p><b>Điểm thuận:</b> Lưu Hóa Lộc tại '+(l.luuTuHoa.loc.palace||'—')+', Lưu Hóa Quyền tại '+(l.luuTuHoa.quyen.palace||'—')+', Lưu Hóa Khoa tại '+(l.luuTuHoa.khoa.palace||'—')+' — nên chủ động nắm cơ hội ở các phương diện này. <b>Điểm lưu tâm:</b> Lưu Hóa Kỵ tại '+(l.luuTuHoa.ky.palace||'—')+', việc thuộc cung này nên chậm rãi, kiểm tra kỹ trước khi quyết.</p>'
+ +'<p>Đây là bản tổng quan 1 năm miễn phí, ngắn gọn. Xem chi tiết hơn ở tab “Vận năm”; bản VIP luận sâu từng chủ đề trong năm '+l.viewYear+'.</p>'}
  if(tab===1)html='<h3>Đại hạn · '+l.activeDaiVan.palaceName+'</h3><p>'+v.dvText+'</p>'+c.daiVanList.map(d=>'<div>'+d.startAge+'–'+d.endAge+' tuổi · '+d.palaceName+' · '+d.startYear+'–'+d.endYear+'</div>').join('')
  if(tab===2)html='<h3>Vận năm '+l.viewYear+'</h3><p>'+v.yearText+'</p>'+Object.values(generateVanNamSentences(c)).map(t=>'<p>'+t+'</p>').join('')
  if(tab===3){
