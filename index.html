@@ -59,7 +59,7 @@ header button,.bare{background:none;border:none;padding:0}
 .brand{gap:12px;font:700 29px var(--serif);color:var(--gold)}
 .brand img,.portrait img{display:block;border-radius:12px;border:2px solid #e1af68;object-fit:contain;background:#5c1220}
 nav{gap:12px;height:100%}
-nav button{height:100%;position:relative;padding:0 20px;font-weight:600;border-radius:0}
+nav button{height:100%;position:relative;padding:0 13px;font-weight:600;border-radius:0;white-space:nowrap}
 nav button.active{color:var(--gold)}
 nav button.active:after{content:'';position:absolute;inset:auto 10% 0;height:3px;background:var(--gold)}
 .portrait{margin-left:115px;border-radius:12px}
@@ -113,6 +113,9 @@ article p,dialog p{margin:10px 0}
 .deck{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}
 .deck button{padding:5px;font-size:13px}
 .deck img{display:block;width:100%;height:auto;margin-bottom:6px}
+.deck.facedown{grid-template-columns:repeat(auto-fill,minmax(74px,1fr))}
+.card-back{display:block;aspect-ratio:2/3;border-radius:8px;border:3px double #efc47f;background:radial-gradient(circle,#ffdb8d 0 4%,#671126 5% 15%,#dfaf60 16% 17%,#60152a 18% 34%,#edbd74 35% 36%,#3a0b19 37%);margin-bottom:6px}
+.deck.facedown button small{display:block;color:var(--muted,#cbb)}
 .read img{width:min(45%,200px);height:auto;border-radius:10px}
 .read{display:flex;align-items:center;gap:20px}
 .month{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:3px}
@@ -131,7 +134,7 @@ article p,dialog p{margin:10px 0}
 @media(max-width:700px){
 header .wrap{height:62px}.brand{font-size:23px;gap:8px}.brand img,.portrait img{width:38px;height:38px}
 nav{position:fixed;bottom:0;left:0;right:0;height:auto;z-index:4;background:#310a17;border-top:1px solid var(--line);gap:0;padding-bottom:env(safe-area-inset-bottom)}
-nav button{height:58px;flex:1;padding:0;font-size:14px}
+nav button{height:58px;flex:1;padding:0 2px;font-size:13px}
 nav button.active:after{top:0}
 main{padding-top:16px}.top{display:block;padding:22px 18px 18px}.label{font-size:11px}.controls{gap:5px;margin:10px 0;justify-content:space-between}.controls .pick{font-size:15px}.controls button{width:34px;height:34px}
 .wheel{position:absolute;width:31%;right:3%;top:92px;z-index:-1}.cloud{width:85%;bottom:36%}
@@ -299,7 +302,7 @@ dialog:has(.board.mini) #heading button{padding:3px}
 <g id="back"><rect x="-22" y="-34" width="44" height="68" rx="6" fill="url(#metal)" stroke="#ffeaaf"/><rect x="-18" y="-30" width="36" height="60" rx="4" fill="url(#red)"/><path stroke="#ffdf89" fill="none" d="M0-26 15 0 0 26-15 0Z"/><path fill="#ffe598" d="M0-18Q1-2 14 0Q1 2 0 18Q-1 2-14 0Q-1-2 0-18"/></g></defs></svg>
 <header><div class="wrap">
 <button class="brand" data-go="home"><img src="/assets/logo-cong-ty.png" width="48" height="48" alt="">Thiên Thư</button>
-<nav aria-label="Điều hướng chính"><button class="active" data-go="home">Hôm nay</button><button data-go="tuvi">Tử Vi</button><button data-go="tarot">Tarot</button><button data-go="more">Thêm ⌄</button></nav>
+<nav aria-label="Điều hướng chính"><button class="active" data-go="home">Hôm nay</button><button data-go="lich">Lịch âm</button><button data-go="ngaytot">Ngày tốt</button><button data-go="tuvi">Tử Vi</button><button data-go="tarot">Tarot</button><button data-go="more">Thêm ⌄</button></nav>
 <button class="portrait" data-go="hoso" aria-label="Hồ sơ"><img width="42" height="42" src="/assets/logo-cong-ty.png" alt=""></button>
 </div></header>
 <main class="wrap">
@@ -2116,13 +2119,13 @@ function hoangOcInfo(tuoi) {
   var map = {
     1: { name: 'Nhất Cát', good: true, desc: 'Làm nhà tốt, gia đạo hanh thông.' },
     2: { name: 'Nhị Nghi', good: true, desc: 'Làm nhà tốt, có lợi cho gia đình.' },
-    3: { name: 'Tam Địa Sát', good: false, desc: 'Phạm Hoang Ốc xấu, dân gian kiêng làm nhà.' },
-    4: { name: 'Tứ Tấn Tài', good: true, desc: 'Làm nhà tốt, đón tài lộc.' },
-    5: { name: 'Ngũ Thọ Tử', good: false, desc: 'Phạm Hoang Ốc xấu, dân gian kiêng làm nhà.' },
-    0: { name: 'Lục Hoang Ốc', good: false, desc: 'Phạm Hoang Ốc xấu, dân gian kiêng làm nhà.' },
+    3: { name: 'Tam Địa Sát', good: false, desc: 'Phạm Tam Địa Sát trong Hoang Ốc — dân gian kiêng khởi công làm nhà năm này.' },
+    4: { name: 'Tứ Tấn Tài', good: true, desc: 'Làm nhà tốt, đón tài lộc, gia đạo tấn tới.' },
+    5: { name: 'Ngũ Thọ Tử', good: false, desc: 'Phạm Ngũ Thọ Tử trong Hoang Ốc — dân gian kiêng khởi công làm nhà năm này.' },
+    0: { name: 'Lục Hoang Ốc', good: false, desc: 'Phạm Lục Hoang Ốc — dân gian kiêng khởi công làm nhà năm này, nên chờ năm khác hoặc mượn tuổi.' },
   };
   var m = map[r];
-  return { pham: !m.good, name: m.name, good: m.good, desc: m.desc };
+  return { pham: !m.good, name: m.name, good: m.good, tuoi: tuoi, remainder: r, desc: 'Tuổi âm ' + tuoi + ' chia 6 dư ' + r + ' — ' + m.name + '. ' + m.desc + ' Hoang Ốc tính theo tuổi âm của gia chủ trong năm làm nhà, không tính theo ngày.' };
 }
 // Tam Tai theo nhóm Địa Chi tuổi: Dần–Ngọ–Tuất, Thân–Tý–Thìn, Tỵ–Dậu–Sửu, Hợi–Mão–Mùi.
 var TAM_TAI_GROUPS = [
@@ -3891,11 +3894,29 @@ function reading(tab){
  }
  $('#reading').innerHTML='<article>'+html+'</article>'
 }
-function card(i){
+let shuffled=[]
+function shuffleDeck(){
+ shuffled=deck.map((_,i)=>i)
+ const rnd=new Uint32Array(shuffled.length);crypto.getRandomValues(rnd)
+ for(let i=shuffled.length-1;i>0;i--){const j=rnd[i]%(i+1);[shuffled[i],shuffled[j]]=[shuffled[j],shuffled[i]]}
+}
+function tarotDraw(){
+ deck??=JSON.parse($('#cards').textContent);shuffleDeck()
+ show('Rút bài Tarot','<p>Bài đã xào úp. Tĩnh tâm nghĩ câu hỏi, rồi chọn một lá úp bất kỳ — lật lên mới biết lá gì.</p><div class="group">'+btn('shuffle','Xào bài lại')+btn('library','Xem bộ bài 78 lá')+'</div><div class="deck facedown">'+shuffled.map((_,pos)=>'<button type="button" data-go="pick'+pos+'" aria-label="Lá bài úp '+(pos+1)+'"><span class="card-back" aria-hidden="true"></span><small>Lá '+(pos+1)+'</small></button>').join('')+'</div>')
+}
+function tarotLibrary(){
+ deck??=JSON.parse($('#cards').textContent)
+ show('Bộ bài 78 lá','<p>Đây là thư viện để tra cứu ý nghĩa từng lá. Muốn rút bài, hãy xào úp rồi chọn lá.</p><div class="group">'+btn('draw','Xào bài rút lá','primary')+'</div><div class="deck">'+deck.map((c,i)=>btn('card'+i,'<img width="600" height="900" loading="lazy" decoding="async" alt="" src="'+c.at(-1)+'">'+c[1])).join('')+'</div>')
+}
+function card(i,reversed){
  let [key,name,suit,pos,neg,words,rev,meaning,reverse]=deck[i]
- show(name,'<article class="read"><span class="card-face"><img width="600" height="900" loading="lazy" decoding="async" alt="'+name+'" src="'+deck[i].at(-1)+'"></span><div><b>'+words+'</b><p>'+meaning+'</p><b>Lá ngược</b><p>'+reverse+'</p></div></article><div class="group">'+btn('draw','Rút một lá','primary')+btn('tarot','Bộ bài 78 lá')+'</div>')
+ const drawn=reversed!==undefined
+ const title=drawn?name+(reversed?' · Lá ngược':' · Lá xuôi'):name
+ const body=drawn?'<b>'+(reversed?rev:words)+'</b><p>'+(reversed?reverse:meaning)+'</p>':'<b>'+words+'</b><p>'+meaning+'</p><b>Lá ngược</b><p>'+reverse+'</p>'
+ show(title,'<article class="read"><span class="card-face"><img width="600" height="900" loading="lazy" decoding="async" alt="'+name+'"'+(reversed?' style="transform:rotate(180deg)"':'')+' src="'+deck[i].at(-1)+'"></span><div>'+body+'</div></article><div class="group">'+btn('draw','Xào bài rút lá khác','primary')+btn('library','Bộ bài 78 lá')+'</div>')
 }
 function go(id){
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.go===id))
  if(id.startsWith('day')){date=new Date(id.slice(3));render();dlg.close();return}
  if(id==='top'){dlg.scrollTop=0;return}
  if(id==='toggle'){drawLines=!drawLines;$('#lines').innerHTML=drawLines?aspects(selectedPalace):'';$('[data-go=toggle]').textContent=drawLines?'Ẩn đường chiếu':'Hiện đường chiếu';return}
@@ -3910,6 +3931,9 @@ function go(id){
  if(id.startsWith('board'))return board(+id.slice(5))
  if(id.startsWith('vip'))return vipEntry(selectedPalace)
  if(id.startsWith('card'))return card(+id.slice(4))
+ if(id.startsWith('pick')){const pos=+id.slice(4);if(shuffled[pos]===undefined)return tarotDraw();return card(shuffled[pos],crypto.getRandomValues(new Uint8Array(1))[0]<64)}
+ if(id==='shuffle'||id==='draw')return tarotDraw()
+ if(id==='library')return tarotLibrary()
  switch(id){
  case 'close':dlg.close();break
  case 'home':date=today();render();dlg.close();break
@@ -3919,12 +3943,14 @@ function go(id){
  case 'nextMonth':case 'backMonth':{let d=new Date(Date.UTC(year,month+(id==='nextMonth'?1:-1),1));year=d.getUTCFullYear();month=d.getUTCMonth();calendar();break}
  case 'ngaytot':case 'xuathanh':{
  let t=info.truc,h=info.hoangDao,k=info.dayCC.can
- show(label[id]+' · '+vn(date),'<article><h3>'+info.dayCC.name+' · '+h.name+'</h3><p>'+(id==='ngaytot'?'Trực '+t.name+' · '+t.desc+'</p><p>Nên làm — '+t.good.join(', ')+'</p><p>Nên tránh — '+t.bad.join(', '):'Hỷ thần — '+HY_THAN[k]+'</p><p>Tài thần — '+TAI_THAN[k]+'</p><p>Giờ hoàng đạo — '+info.gioHoangDao.filter(h=>h.isHoangDao).map(h=>h.label).join(', '))+'</p></article>'+btn('lich','Đổi ngày'));break}
+ const taboo=[info.taboos.isTamNuong?'Tam Nương':null,info.taboos.isNguyetKy?'Nguyệt Kỵ':null,info.taboos.isSatChu?'Sát Chủ':null].filter(Boolean)
+ const warn=taboo.length?'<p><b>Ngày này phạm '+taboo.join(', ')+'</b> — dân gian kiêng việc lớn (cưới hỏi, khởi công, khai trương) dù ngày có là hoàng đạo. Nên chọn ngày khác.</p>':'<p>Ngày này không phạm Tam Nương, Nguyệt Kỵ hay Sát Chủ.</p>'
+ show(label[id]+' · '+vn(date),'<article><h3>'+info.dayCC.name+' · '+h.name+'</h3><p>'+(id==='ngaytot'?'Trực '+t.name+' · '+t.desc+'</p><p>Nên làm — '+t.good.join(', ')+'</p><p>Nên tránh — '+t.bad.join(', '):'Hỷ thần — '+HY_THAN[k]+'</p><p>Tài thần — '+TAI_THAN[k]+'</p><p>Giờ hoàng đạo — '+info.gioHoangDao.filter(h=>h.isHoangDao).map(h=>h.label).join(', '))+'</p>'+(id==='ngaytot'?warn:'')+'</article>'+(id==='ngaytot'?'<article><h3>Làm nhà: kiểm Hoang Ốc theo tuổi</h3><p>Hoang Ốc xét tuổi âm của gia chủ trong năm làm nhà, không xét theo ngày. Ngày đẹp không xoá được phạm Hoang Ốc của năm.</p><form id="hoangoc-form" autocomplete="off"><label>Năm sinh âm lịch<input type="number" required min="1800" max="2199" name="birthYear"></label><label>Năm làm nhà<input type="number" required min="1800" max="2199" name="buildYear" value="'+info.lunar.year+'"></label><button class="primary">Kiểm Hoang Ốc</button></form><section id="hoangoc-result" aria-live="polite"></section></article>':'')+btn('lich','Đổi ngày'))
+ const hf=$('#hoangoc-form');if(hf)hf.onsubmit=e=>{e.preventDefault();const d=Object.fromEntries(new FormData(e.target));const r=$('#hoangoc-result');if(+d.buildYear<+d.birthYear){r.textContent='Năm làm nhà phải từ năm sinh trở đi.';return}const age=tuoiAm(+d.birthYear,+d.buildYear);r.innerHTML=[hoangOcInfo(age),kimLauInfo(age),tamTaiInfo(getCanChiYear(+d.birthYear).chiIdx,getCanChiYear(+d.buildYear).chiIdx)].map(m=>'<article><b>'+m.name+(m.pham?' — phạm':' — không phạm')+'</b><p>'+m.desc+'</p></article>').join('')}
+ break}
  case 'tienich':form(id,'<label>Ngày dương lịch<input name="date" type="date" required min="1800-01-01" max="2199-12-31" value="'+iso(date)+'"></label>','Đổi sang âm lịch',d=>go('day'+d.date));break
  case 'tuvi':chartForm();break
- case 'tarot':deck??=JSON.parse($('#cards').textContent)
- show('Tarot · 78 lá',btn('draw','Rút một lá','primary')+'<div class="deck">'+deck.map((c,i)=>btn('card'+i,'<img width="600" height="900" loading="lazy" decoding="async" alt="" src="'+c.at(-1)+'">'+c[1])).join('')+'</div>');break
- case 'draw':card(Math.floor(Math.random()*deck.length));break
+ case 'tarot':tarotDraw();break
  case 'thansohoc':form(id,birth,'Xem số chủ đạo',(d,r)=>{const p=numerology(d.birth);r.innerHTML='<article><h3>Số '+p.lifePath+' · '+p.lifeInfo.title+'</h3><p>'+p.lifePathFormula+'</p>'+p.lifeInfo.summary+'</article>'});break
  case 'giacmo':show('Giải mã giấc mơ','<label>Tìm hình ảnh trong mơ<input type="search" placeholder="Ví dụ: rắn, biển, hoa…" autocomplete="off"></label><div id="results"></div>')
  $('input').oninput=e=>{const q=removeDiacritics(e.target.value),hits=DREAMS_DATA.filter(x=>removeDiacritics(x.title+' '+x.aliases).includes(q))
@@ -3996,7 +4022,7 @@ f.frequency.setValueAtTime(500,t);f.frequency.exponentialRampToValueAtTime(2400,
 const g=ctx.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.05);g.gain.exponentialRampToValueAtTime(.0001,t+len);
 src.connect(f).connect(g).connect(ctx.destination);src.start(t);src.stop(t+len);}catch(e){}}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-go]');const id=el&&el.dataset.go||'';
-if(/^(draw|card\d+|celtic|spread)/.test(id)||e.target.closest('.card-face,.deck'))flip()},true);
+if(/^(draw|shuffle|pick\d+|card\d+|celtic|spread)/.test(id)||e.target.closest('.card-face,.deck'))flip()},true);
 window.__ttFlipSound=flip;})();
 </script>
 </body></html>
