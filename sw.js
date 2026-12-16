@@ -3,8 +3,8 @@
    chỉ dùng cache khi mất mạng (để mở app offline vẫn chạy). Cache key là URL đầy
    đủ — kể cả query ?v=... — nên bản deploy mới không bao giờ bị trả về file cũ
    đã lưu. Đổi CACHE khi có bản mới để dọn cache cũ. */
-const CACHE = "thien-thu-v12";
-const CORE = ["./", "./index.html", "./app.bundle.js?v=3.10.0", "./lichviet-features.js?v=1.0.0", "./css/styles.css?v=3.10.0", "./manifest.json", "./icon-192.png", "./icon-512.png", "./am-duong.png"];
+const CACHE = "thien-thu-v14";
+const CORE = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./am-duong.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(

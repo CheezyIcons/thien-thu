@@ -3793,11 +3793,45 @@ function vipEntry(i){
  '<article id="vip-yearly-section"><div class="label">✦ Phiên bản chuyên sâu VIP</div><h3>50.000đ / trọn năm '+y+'</h3><p>Luận giải 12 tháng âm lịch và 4 chủ đề Sự nghiệp, Tài chính, Tình cảm, Sức khỏe.</p><p>Mở lá số trên Thiên Thư bằng ngày sinh, giờ sinh, giới tính và năm xem vừa chọn. Tại mục Tổng Quan Tử Vi 1 Năm, chọn “Mở Khóa Bản VIP 1 Năm” để nhận mã QR. Thiên Thư sẽ kiểm tra giao dịch và mở khóa trên trang chính thức.</p><a class="pay" id="vip-upgrade-btn" target="_blank" rel="noopener noreferrer" href="'+vipLink(chart)+'">✦ Mở Khóa Bản VIP 1 Năm · 50.000đ ↗</a></article>')
 }
 function chartForm(){
- form('tuvi','<label>Họ tên (tùy chọn)<input maxlength="48" name="person" autocomplete="off"></label>'+birth+gender('sex')+'<label>Giờ sinh<select name="hour">'+CANH_GIO.map(h=>'<option value="'+h.idx+'">'+h.label+'</option>').join('')+'</select></label>','Lập lá số 109 sao',d=>{
+ const places='<option value="">Không chọn / sinh ngoài Việt Nam (nhập kinh độ bên dưới)</option>'+BIRTHPLACE_TABLE.map(p=>'<option value="'+p.code+'">'+p.province+' — '+p.capital+' ('+String(p.lon).replace('.',',')+'°Đ)</option>').join('')
+ let tzs='';for(let z=-12;z<=14;z++)tzs+='<option value="'+z+'"'+(z===7?' selected':'')+'>UTC'+(z>=0?'+':'')+z+(z===7?' (Việt Nam)':'')+'</option>'
+ form('tuvi','<label>Họ tên (tùy chọn)<input maxlength="48" name="person" autocomplete="off"></label>'+
+ '<label>Loại lịch của ngày sinh<select name="cal"><option value="solar">Dương lịch</option><option value="lunar">Âm lịch</option></select></label>'+
+ '<label>Ngày sinh (theo loại lịch đã chọn)<input required name="birth" type="date" min="1800-01-01"></label>'+
+ '<label>Tháng nhuận (chỉ khi nhập âm lịch)<select name="leap"><option value="">Không nhuận</option><option value="1">Tháng nhuận</option></select></label>'+gender('sex')+
+ '<label>Giờ sinh theo đồng hồ nơi sinh (biết phút thì nhập)<input name="clock" type="time"></label>'+
+ '<label>Hoặc giờ địa chi (khi không nhớ phút)<select name="hour">'+CANH_GIO.map(h=>'<option value="'+h.idx+'">'+h.label+'</option>').join('')+'</select></label>'+
+ '<label>Nơi sinh (tỉnh/thành)<select name="place">'+places+'</select></label>'+
+ '<label>Kinh độ nơi sinh nếu ngoài danh sách (°Đ)<input name="lon" type="number" step="0.01" min="-180" max="180" placeholder="Để trống nếu đã chọn tỉnh"></label>'+
+ '<label>Múi giờ nơi sinh<select name="tz">'+tzs+'</select></label>'+
+ '<label>Hiệu chỉnh giờ mặt trời thật<select name="solarfix"><option value="1">Có — theo nơi sinh (chuẩn khi biết giờ phút)</option><option value="0">Không — dùng giờ đồng hồ / địa chi</option></select></label>'+
+ '<label>Giờ Tý 23:00–23:59<select name="ty"><option value="keep">Giữ ngày đã nhập (Tý muộn, mặc định)</option><option value="next">Tính sang ngày hôm sau</option></select></label>'+
+ '<label>Trường phái<select name="school"><option value="nam">Nam phái Tam Hợp — 109 sao (đang dùng)</option><option value="bac">Bắc phái Phi Tinh (chưa hỗ trợ)</option><option value="trungchau">Trung Châu phái (chưa hỗ trợ)</option></select></label>',
+ 'Lập lá số 109 sao',d=>{
+ const warn=m=>{$('#result').innerHTML='<article class="vip-note"><b>Chưa lập lá số:</b> '+m+'</article>'}
+ if(d.school!=='nam')return warn('Thiên Thư hiện chỉ an sao theo Nam phái Tam Hợp. Bắc phái Phi Tinh và Trung Châu có dị bản Tứ Hóa/an sao khác, chưa hỗ trợ nên không giả lập để tránh sai lá số.')
  const [year,month,day]=d.birth.split('-').map(Number)
- chart=generateTuViChart({name:d.person.trim()||'Đương số',day,month,year,gender:d.sex,hourIdx:+d.hour})
+ const leap=d.cal==='lunar'&&d.leap==='1'
+ let solar={day,month,year}
+ if(d.cal==='lunar'){const s=convertLunar2Solar(day,month,year,leap,7);if(!s)return warn('Ngày âm lịch/tháng nhuận không hợp lệ với năm đã nhập. Kiểm tra lại tháng nhuận.');solar=s}
+ const clock=parseClockTime(d.clock)
+ let hourIdx=+d.hour,effMinutes=clock,dayShift=0,fixNote='không hiệu chỉnh giờ mặt trời'
+ const place=BIRTHPLACE_BY_CODE[d.place]
+ const lon=d.lon!==''?+d.lon:(place?place.lon:null)
+ if(d.solarfix==='1'){
+  if(clock===null||lon===null||Number.isNaN(lon))return warn('Muốn hiệu chỉnh giờ mặt trời thật cần nhập giờ phút và nơi sinh hoặc kinh độ. Nếu không nhớ, chọn “Không — dùng giờ đồng hồ / địa chi”.')
+  const lonMin=4*(lon-15*(+d.tz)),eot=equationOfTimeMinutes(solar.year,solar.month,solar.day),total=Math.round(lonMin+eot),raw=clock+total
+  dayShift=Math.floor(raw/1440);effMinutes=((raw%1440)+1440)%1440;hourIdx=chiIdxFromMinutes(effMinutes)
+  fixNote=(place?place.province:'kinh độ '+String(lon).replace('.',',')+'°Đ')+', đồng hồ '+formatClockMinutes(clock)+' → mặt trời '+formatClockMinutes(effMinutes)+' ('+fmtSignedMinutes(total)+')'
+ }else if(clock!==null){hourIdx=chiIdxFromMinutes(clock);fixNote='giờ đồng hồ '+formatClockMinutes(clock)+', không hiệu chỉnh mặt trời'}
+ let tyNote='Tý tính theo ngày đã nhập'
+ const is23=effMinutes!==null?effMinutes>=1380:hourIdx===0
+ if(d.ty==='next'&&is23){dayShift+=1;tyNote='Tý 23h tính sang ngày hôm sau'}
+ if(dayShift){const dt=new Date(Date.UTC(solar.year,solar.month-1,solar.day+dayShift));solar={day:dt.getUTCDate(),month:dt.getUTCMonth()+1,year:dt.getUTCFullYear()}}
+ chart=generateTuViChart({name:d.person.trim()||'Đương số',day:solar.day,month:solar.month,year:solar.year,gender:d.sex,hourIdx})
+ chart.convention=(d.cal==='lunar'?'Nhập âm lịch'+(leap?' nhuận':''):'Nhập dương lịch')+' · '+fixNote+' · '+tyNote+' · Nam phái Tam Hợp'
  drawLines=true;board(chart.menhIdx)})
- $('#result').innerHTML='<article class="vip-note"><b>VIP · '+vipName+'</b><br>50.000 VNĐ / trọn năm · Mở khóa bằng mã QR sau khi lập lá số.</article><a class="vip-note" href="/tu-vi/">Hướng dẫn lập lá số và câu hỏi thường gặp →</a>'
+ $('#result').innerHTML='<article class="vip-note"><b>Quy ước chuẩn Thiên Thư:</b> chọn đúng âm/dương lịch; biết giờ phút thì nhập nơi sinh để hiệu chỉnh giờ mặt trời thật (kinh độ + phương trình thời gian) — gần ranh giới hai giờ, hiệu chỉnh có thể đổi giờ địa chi và Mệnh. Giờ Tý 23h mặc định giữ ngày đã nhập, chọn “sang ngày hôm sau” nếu theo trường phái đó. An sao Nam phái Tam Hợp 109 sao; trang khác cho Mệnh khác thường do khác các quy ước này.</article>'
 }
 let selectedPalace,drawLines=true
 function aspects(i){
@@ -3875,7 +3909,7 @@ function board(idx){
  selectedPalace=idx
  const l=c.luuNien,dt=d=>pad2(d.day)+'/'+pad2(d.month)+'/'+d.year
  const cells=order.map((i,n)=>i===null?'':palace(c.palaces[i],n,idx)).join('')
- const center='<div class="center"><div id="lines">'+(drawLines?aspects(idx):'')+'</div><div class="paper"><b>THIÊN BÀN</b><strong>'+escapeHtml(c.name)+'</strong><div>'+c.amDuongLabel+' · '+c.pillars.year.name+'</div><div>DL '+dt(c.solar)+'</div><div>ÂL '+dt(c.lunar)+(c.lunar.leap?' nhuận':'')+'</div><div>Giờ '+c.pillars.hour.name+'</div><hr><b>'+c.banMenh.napAm+'</b><div>'+c.cuc.name+'</div><div>Mệnh tại '+c.menhChi+' · Thân tại '+c.thanChi+'</div><div>Thân cư '+c.thanPalaceName+'</div><div>Mệnh chủ · '+cm+'</div><div>Thân chủ · '+ct+'</div><hr><b>'+l.viewYear+' · '+l.yearCC.name+'</b><div>'+l.lunarAge+' tuổi âm</div></div></div>'
+ const center='<div class="center"><div id="lines">'+(drawLines?aspects(idx):'')+'</div><div class="paper"><b>THIÊN BÀN</b><strong>'+escapeHtml(c.name)+'</strong><div>'+c.amDuongLabel+' · '+c.pillars.year.name+'</div><div>DL '+dt(c.solar)+'</div><div>ÂL '+dt(c.lunar)+(c.lunar.leap?' nhuận':'')+'</div><div>Giờ '+c.pillars.hour.name+'</div><hr><b>'+c.banMenh.napAm+'</b><div>'+c.cuc.name+'</div><div>Mệnh tại '+c.menhChi+' · Thân tại '+c.thanChi+'</div><div>Thân cư '+c.thanPalaceName+'</div><div>Mệnh chủ · '+cm+'</div><div>Thân chủ · '+ct+'</div><hr><b>'+l.viewYear+' · '+l.yearCC.name+'</b><div>'+l.lunarAge+' tuổi âm</div>'+(c.convention?'<hr><div>'+escapeHtml(c.convention)+'</div>':'')+'</div></div>'
  show('Lá số Tử Vi','<div class="board">'+cells+center+'</div><div class="key"><b>Chính tinh</b> · <span class="cat">Cát tinh</span> · <span class="hung">Hung tinh</span> · <i class="hoa">Tứ Hóa</i> · Viền vàng chỉ đại hạn hiện tại.<br>M miếu · V vượng · Đ đắc · B bình · H hãm. Số góc phải là tuổi đầu đại hạn và tháng hạn. ĐV đại vận · TH tiểu hạn · L. sao lưu niên. Tứ Hóa ghi Lộc, Quyền, Khoa, Kỵ hoặc L, Q, K, Kỵ. Chân cung theo thứ tự Thái Tuế, Bác Sĩ và Tràng Sinh. Ở chế độ gọn, hàng cuối ghi tuổi đại vận, Tràng Sinh và chi tiểu hạn. K, M, Th, H, T chỉ Kim, Mộc, Thủy, Hỏa, Thổ. Chạm cung để đọc tên đầy đủ.</div><div class="tabs" id="tabs"></div><section id="reading"></section><article class="vip-note"><h3>VIP · '+vipName+'</h3><p>50.000 VNĐ / trọn năm '+l.viewYear+'</p>'+btn('vip'+idx,'✦ Mở Khóa Bản VIP 1 Năm · 50.000đ','primary')+'<p>Thanh toán qua mã QR trên Thiên Thư.</p></article>')
  $('#heading').innerHTML='Lá số 109 sao '+btn('toggle',drawLines?'Ẩn đường chiếu':'Hiện đường chiếu')+btn('tuvi','Nhập lại')
  fitBoard()
